@@ -1,0 +1,2 @@
+pcoroutine.wrap(function() coroutine.yield(1) end) co()
+print(xpcall(error"nope"))

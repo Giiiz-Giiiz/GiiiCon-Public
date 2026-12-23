@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://giiicon.dev/schema/contributes-1.json",
+  "title": "GiiiCon extension contributions (contributes.json, schema 1)",
+  "description": "What a package adds to the device's behaviour (#25). The device applies the same rules in components/giii_ext; the code is an ordinary Lua app of the package, started by the OS for the point. See docs/os/extensions.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "contributes"],
+  "$defs": {
+    "name": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"ja": {"type": "string", "maxLength": 47}, "en": {"type": "string", "maxLength": 47}}
+    },
+    "type": {"type": "string", "maxLength": 31, "pattern": "^[a-z0-9.+-]+/([a-z0-9.+-]+|\\*)$"}
+  },
+  "properties": {
+    "$comment": {"type": "string"},
+    "schema": {"const": 1},
+    "contributes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["point", "id"],
+        "properties": {
+          "$comment": {"type": "string"},
+          "point": {
+            "enum": ["home.widget", "launcher.provider", "settings.page", "file.viewer",
+                     "share.target", "input.method", "background.job"]
+          },
+          "api": {"type": "integer", "minimum": 1, "maximum": 1},
+          "id": {"type": "string", "pattern": "^[a-z0-9_-]{1,32}$"},
+          "name": {"$ref": "#/$defs/name"},
+          "entry": {"type": "string", "maxLength": 63, "pattern": "^(?!/)(?!.*\\.\\.)[A-Za-z0-9._/-]+$"},
+          "types": {"type": "array", "minItems": 1, "maxItems": 4, "items": {"$ref": "#/$defs/type"}},
+          "size": {"enum": ["1x1", "2x1"]},
+          "fps": {"type": "integer", "minimum": 1, "maximum": 4},
+          "languages": {"type": "array", "maxItems": 2, "items": {"type": "string", "maxLength": 7}},
+          "every_s": {"type": "integer", "minimum": 300, "maximum": 86400},
+          "priority": {"type": "integer", "minimum": 0, "maximum": 10}
+        },
+        "allOf": [
+          {"if": {"properties": {"point": {"enum": ["file.viewer", "share.target"]}}},
+           "then": {"required": ["types"]}},
+          {"if": {"properties": {"point": {"const": "background.job"}}},
+           "then": {"required": ["every_s"]}}
+        ]
+      }
+    }
+  }
+}

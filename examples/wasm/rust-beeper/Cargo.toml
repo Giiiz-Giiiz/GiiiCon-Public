@@ -1,0 +1,17 @@
+[package]
+name = "rust-beeper"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+giii = { path = "../../../sdk/rust/giii" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+panic = "abort"

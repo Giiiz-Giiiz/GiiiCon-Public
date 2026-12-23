@@ -1,0 +1,14 @@
+{
+  "manifest_version": 1,
+  "id": "dev.giiicon.ext.music",
+  "type": "widget",
+  "name": {"en": "Music controls", "ja": "音楽の操作"},
+  "version": "1.0.0",
+  "publisher": "giiicon-examples",
+  "sdk": {"min": "0.2.0"},
+  "runtime": "lua",
+  "entry": "widget.lua",
+  "permissions": [],
+  "resources": {"memory_min": 32768, "memory_request": 131072},
+  "license": "MIT"
+}

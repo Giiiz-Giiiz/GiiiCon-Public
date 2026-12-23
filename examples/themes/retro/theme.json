@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "$comment": "Warm CRT colours, a bold pixel font, a cartridge grid on Home, chiptune clicks.",
+  "colors": {
+    "background": "#2b1a0e",
+    "surface": "#3d2614",
+    "text": "#ffe9c4",
+    "subtext": "#d2b48a",
+    "accent": "#ff8800",
+    "danger": "#ff6050",
+    "on": "#8cc63f",
+    "button": "#ff8800",
+    "button_text": "#1a0f05",
+    "focus": "#ffb347"
+  },
+  "spacing": {"row": 30, "padding": 6},
+  "corner": 0,
+  "typography": {"font": "fonts/giii-12b.gft"},
+  "icons": {"app": "images/app.bmp"},
+  "wallpaper": "images/wallpaper.bmp",
+  "sounds": {"tap": "sounds/tap.wav", "back": "sounds/back.wav", "notify": "sounds/notify.wav"},
+  "animation": {"transition": "slide", "ms": 120},
+  "layout": {"home": "grid", "separators": true}
+}

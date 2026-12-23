@@ -1,0 +1,9 @@
+{
+  "$comment": "A 3.3 V BH1750 module on Port A, driven by the BH1750 driver package.",
+  "schema": 1,
+  "ports": {
+    "A": {"use": "i2c", "clock_hz": 100000, "power": true, "devices": [
+      {"name": "light", "address": 35, "driver": "dev.giiicon.drivers.bh1750", "ma": 1,
+       "logic_mv": 3300}]}
+  }
+}

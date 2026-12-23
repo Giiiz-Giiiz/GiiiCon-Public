@@ -1,0 +1,28 @@
+menu "GiiiCon build"
+
+    choice GIII_PROFILE
+        prompt "Build profile"
+        default GIII_PROFILE_DEVELOPMENT
+        help
+            Selected by firmware/profiles/<name>.defaults. Never change it by hand
+            in a committed sdkconfig; use `giii fw build --profile <name>`.
+
+        config GIII_PROFILE_DEVELOPMENT
+            bool "development"
+        config GIII_PROFILE_HARDWARE_TEST
+            bool "hardware-test"
+        config GIII_PROFILE_RELEASE
+            bool "release"
+    endchoice
+
+    config GIII_PROFILE_NAME
+        string
+        default "development" if GIII_PROFILE_DEVELOPMENT
+        default "hardware-test" if GIII_PROFILE_HARDWARE_TEST
+        default "release" if GIII_PROFILE_RELEASE
+
+    config GIII_BOARD_NAME
+        string "Board identifier"
+        default "m5stack-cores3-lite"
+
+endmenu

@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "$comment": "Back / HOME and row controls on the other side. Needs a trial: the owner confirms it works.",
+  "settings": {
+    "input.left_handed": true
+  }
+}

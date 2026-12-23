@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../sdk/schema/package-manifest.schema.json",
+  "manifest_version": 1,
+  "id": "dev.giiicon.examples.lua.camera",
+  "type": "app",
+  "name": { "en": "Camera View", "ja": "カメラビュー" },
+  "version": "0.1.0",
+  "publisher": "giiicon-examples",
+  "sdk": { "min": "0.2.0" },
+  "runtime": "lua",
+  "entry": "main.lua",
+  "permissions": ["camera"],
+  "required_features": ["display", "camera"],
+  "resources": { "memory_min": 524288, "memory_request": 524288 },
+  "license": "MIT"
+}

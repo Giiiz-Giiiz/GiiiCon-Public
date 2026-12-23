@@ -1,0 +1,27 @@
+menu "GiiiCon measurement"
+
+    config GIII_MEASURE_ENABLE
+        bool "Emit GIIIMEAS measurement records on the console"
+        depends on !GIII_PROFILE_RELEASE
+        default y if GIII_PROFILE_HARDWARE_TEST
+        default n
+        help
+            Prints machine-readable measurement lines that `giii measure parse`
+            converts into JSON/CSV. Never available in release builds.
+
+    config GIII_MEASURE_GPIO_MARKER
+        bool "Toggle a GPIO around measured sections"
+        depends on GIII_MEASURE_ENABLE && GIII_PROFILE_HARDWARE_TEST
+        default n
+        help
+            For external timing with a logic analyser. Only the hardware-test
+            profile can enable it so that test signals never reach other builds.
+            Confirm the pin is free on your rig before enabling.
+
+    config GIII_MEASURE_GPIO_MARKER_PIN
+        int "Marker GPIO number"
+        depends on GIII_MEASURE_GPIO_MARKER
+        range 0 48
+        default 9
+
+endmenu

@@ -1,0 +1,1 @@
+{"schema": 1, "ports": {"A": {"use": "i2c", "power": true, "devices": [{"name": "lcd", "address": 39, "logic_mv": 5000}]}}}

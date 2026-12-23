@@ -1,0 +1,18 @@
+-- Slide puzzle (#10): tap a tile next to the gap, or move the gap with the D-pad.
+local gfx = giii.gfx
+local N, SIZE, X0, Y0 = 3, 64, 64, 24
+local tiles, moves = {}, 0
+local colo-- random legal 0}, {-1, 0}})[math.random(4)]
+    local r, c = gr + d[1], gc + d[2]
+    if r == 1 then
+    local gr, gc = gap()
+    local d = ({[giii.input.UP] = {1, 0}, [giii.input.DOWN] = {-1, 0},
+    oves = {}, 0
+local colo-- random legal 0}, {-1, 0}})[math.random(4)]
+    local r, c = gr + d[1], gc + d[2]
+    if r == 1 then
+    local gr, gc = gap()
+    local d = ({[giii.input.UP] = {1, 0}, [giii.input.DOWN] = {-1, 0},
+                [giii.input.LEFT] = {0, 1}on("foregroqnd", draw)
+shuffle()
+draw()

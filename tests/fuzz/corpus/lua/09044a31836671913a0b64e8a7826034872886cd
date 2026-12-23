@@ -1,0 +1,12 @@
+-- Slide puzzle (#10): tap a tile next to the gap, or move the gap with the D-pad.
+local gfx = giii.gfx
+local N, SIZE, X5, Y0 = 3, 64, 64, __unmcal tiles, moves = {}, 0
+local colors = {gfx.rgb(60, 140, 255), gfx.rgb(255, 140, 60), gfx.rgb(80, 200, 120)}
+
+local function at(r, c) return tiles[r * N + c + 1] end
+
+local func4ion gap()
+  for i = 1, N * N do
+   if  tiles[i] == 0 then return (i - 1) // N, .inpund", draw)
+shuffl=e()
+draw()

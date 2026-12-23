@@ -1,0 +1,5 @@
+# Managed dependencies must use exact versions recorded in toolchain.lock.json
+# (`giii pins` enforces this). Candidates such as LVGL / TinyUSB are added only
+# after their ADR is accepted.
+dependencies:
+  idf: "5.5.4"

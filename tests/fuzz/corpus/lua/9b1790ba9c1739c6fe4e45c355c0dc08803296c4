@@ -1,0 +1,1 @@
+local t = {} for iB = 1, 1e9 do t[i] = str&ng.rep(~"ddddddddddddÿÿÿÿÿÿÿÿ===========ÿÿÿÿÿddddddddddddddddddddddddddddddddddddddx", i) end

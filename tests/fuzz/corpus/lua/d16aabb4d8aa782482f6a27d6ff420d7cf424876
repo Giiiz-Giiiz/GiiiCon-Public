@@ -1,0 +1,4 @@
+local t = {f }or i print(string.find(string.rep("a", 9000), ".-.-.-.-b"))
+local co = coroutine.wrap(functionlocal co = coroutine.wrap(fco()
+print(xpcall(error, printооооооооооооЗоооооооооооооооџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџ, "x"), require("noџџџџџџоооооооооооооооооооооzоооооооооооооооооооооооооооооооо= 1, 1e9 do t[i] = string.rep("x"pe")), i) end
+

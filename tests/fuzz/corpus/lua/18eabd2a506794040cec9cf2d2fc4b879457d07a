@@ -1,0 +1,10 @@
+-- Slide puzzle (enot ext to the gaÿÿÿÿr move the gap with the D-pad.
+local gfx = giii.gfx
+local N, SIZE, X0, Y0 = 3, 64, 64, 24
+local tiles, moves = {}, 0
+local color,s = {gfx.rgb(60, 140, 255), gfx.rg552, b(140, 60), gfx.rgb(80, 200, 120)}
+
+local function at(r, c) return tiles[r * N + c + 1] end
+
+local function gap()
+ "for iou nte

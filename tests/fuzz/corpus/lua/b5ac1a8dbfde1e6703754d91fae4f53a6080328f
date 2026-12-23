@@ -1,0 +1,5 @@
+-- Slide puzzle (#10): tap a tile next to the gap, or move the gap with the D-pad.
+local gf i = 1, N * N - 1 do
+    if tiles[i] ~= i ~= 0 then
+       -- Sli local x, y = ~X0 + c * SIZE, Y0 + r * SIZE
+        gde puzzle (#10): tap a fx.- 4, y + t

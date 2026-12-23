@@ -1,0 +1,12 @@
+{
+  "name": "GiiiCon (ESP-IDF v5.5.4)",
+  "build": { "dockerfile": "Dockerfile" },
+  "runArgs": ["--device-cgroup-rule=c 166:* rmw", "--device-cgroup-rule=c 188:* rmw"],
+  "mounts": ["source=/dev,target=/dev,type=bind"],
+  "postCreateCommand": "uv sync --project tools --locked",
+  "customizations": {
+    "vscode": {
+      "extensions": ["espressif.esp-idf-extension", "ms-vscode.cmake-tools", "charliermarsh.ruff"]
+    }
+  }
+}

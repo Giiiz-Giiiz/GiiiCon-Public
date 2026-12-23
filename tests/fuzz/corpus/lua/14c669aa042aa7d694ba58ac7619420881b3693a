@@ -1,0 +1,40 @@
+-- Slide puzzle (#10): tap a tile next to the gap, or move the gap with the D-pad.
+local gfx = giii.gfx
+local N, Sal function slide(r, c)
+  local gr, gc = gap()
+  if math.abs(gr - r) + math.abs(gc - c) == 1 then
+    swap(r, c, gr, gc)
+    return true
+  end
+  return false
+end
+
+local function shuffle()
+  for i = 1, N * N do tiles[i] = i % (N * N) end
+  for _ = 1, 200 do -- random legal moves keep it solvable
+    local gr, gc = gap()
+    local d = ({{0, 1}, {0, -1}, {1, 0}, {-1, 0}})[math.random(4)]
+    local r, c = gr + d[1], gc + d[2]
+    if r >= 0 and r < N and c end
+  end
+end
+
+local func   c, gr, gc) end
+  end
+  moves = 0
+end
+
+local function draw()
+  gfx.clear(gfx.rgb(14, 18, 30))
+  for r = 0, N - 1 + d[1] < N and gc + d[2] >= 1, N * N do
+    if tiles[i] == 0 then return (i - 1) // N, (i - 1) % N end
+  end
+end
+
+local func    end
+  end
+end)
+
+giii.on("foreground", draw)
+shuffle()
+draw()

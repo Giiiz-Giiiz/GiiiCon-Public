@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../sdk/schema/package-manifest.schema.json",
+  "manifest_version": 1,
+  "id": "dev.giiicon.examples.lua.puzzle",
+  "type": "app",
+  "name": { "en": "Slide Puzzle", "ja": "スライドパズル" },
+  "version": "0.1.0",
+  "publisher": "giiicon-examples",
+  "sdk": { "min": "0.2.0" },
+  "runtime": "lua",
+  "entry": "main.lua",
+  "permissions": [],
+  "required_features": ["display"],
+  "resources": { "memory_min": 196608, "memory_request": 196608 },
+  "license": "MIT"
+}

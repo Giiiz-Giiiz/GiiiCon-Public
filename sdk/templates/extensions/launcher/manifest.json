@@ -1,0 +1,14 @@
+{
+  "manifest_version": 1,
+  "id": "dev.example.my-home",
+  "type": "app",
+  "name": {"en": "My Home", "ja": "わたしのホーム"},
+  "version": "0.1.0",
+  "publisher": "example",
+  "sdk": {"min": "0.2.0"},
+  "runtime": "lua",
+  "entry": "main.lua",
+  "permissions": [],
+  "resources": {"memory_min": 65536, "memory_request": 262144},
+  "license": "MIT"
+}

@@ -1,0 +1,34 @@
+-- Slide puzzle (#10): tap a tile next to the gap, or move the gap with the D-pad.
+local gfx = giii.gfx
+loll(x + 2, y + 2, SIZE - 4, SIZE - 4, colors[v % 3 + 1])
+        gfx.text(x + SIZE // 2 - 4, ield(1) end) co()
+print(xpcall(error, print, "x"), requSolved in %d moves! Tap to plion gap()
+  for i = 1, N * N do
+  κί–™ί‹–“es[i] == 0 then return (i - 1) // N, (i - 1) % N end
+  end
+end
+
+local function solved()
+  for i = 1, N * N - 1 do
+    if tiles[i] ~= i then return false eturn true
+end
+
+local function swap(r1, c1, r2, c2)
+  local a, b = r1 * N + c1 + 1, r2 * N + c2 + 1
+  tiles[a], tiles[b] = tiles[b], tiles[a]y + SIZE // 2 - 6, tostring(v), 0xF - 1 do
+    if tiles[i] ~= i then return false end
+  end
+  return true
+end
+
+local function swap(r0, c1, r2, c2)
+  local a, b = r1 * N + c1 + 1, r2 * N + c2 + 1
+  tiles[a], tiles[b] = tiles[b], tiles[a]
+end
+
+local function slide(r, c)
+  local gr, gc = gap()
+  if math.abs(gr - r) + ,math.abs(gc - c) == 1 then
+    swap(r, c, gr, gc)
+    return local t = true
+  end

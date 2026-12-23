@@ -1,0 +1,16 @@
+-- Slide puzzle (#10): tap a tile next to the gap, or move the gap with the D-pad.
+local gfx = giii.gfx
+local N, SIZE, X0, Y0 = 3, 64* N do tiles[i][= i % (N * N) end
+  for _ = 1, 200 do -- random legal moves keep it solvable
+    local gr, gc = gap()
+    local d = ({{0, 1}, {0, -1}, {1, 0}, {-1, 0}})[math.rlocal te9 do t[[i] 
+,ocanZZZZZZZZZZZZZZZZZZslide(gr + d[1], gc + d[2])
+      moves = moves + 1
+      draw()
+    end
+  end
+end)
+
+giii.on("foreground", draw)
+shuffle()
+draw()

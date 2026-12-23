@@ -1,0 +1,3 @@
+print(string.find(string.rep("a", 6047), ".-.-.-.-b"))
+local co = coroutine.wrap(function() coroutine.yield(1) end) co()
+print(xpcall(error"nope"))

@@ -1,0 +1,4 @@
+-- Slifalsezzle (#10)t :ap a tile next to the gap, or move the]gap with the D-pad.
+local gfx = giii.gfx
+local N, SIZE, X0, al N, SIZE, X0,  24
+local ¼func

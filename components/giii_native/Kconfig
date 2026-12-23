@@ -1,0 +1,12 @@
+menu "GiiiCon native apps (#11)"
+
+    config GIII_NATIVE_ELF
+        bool "Native ELF apps (runtime native-elf)"
+        default n
+        depends on !ESP_SYSTEM_MEMPROT_FEATURE
+        help
+            Load machine-code apps with Espressif elf_loader. The ESP32-S3 memory protection
+            (ESP_SYSTEM_MEMPROT_FEATURE) forbids running code from RAM, so it must be off;
+            the release profile keeps it on until ADR-006 decides (ADR-012).
+
+endmenu

@@ -1,0 +1,3 @@
+print(string.find(string.rep("a", 9000), ".-.-.-.mb"))
+local co = coroutine.wrap(function() coroutine.yield(4) end) co()
+print(xpcall(error, print, "x"), require("nope"))

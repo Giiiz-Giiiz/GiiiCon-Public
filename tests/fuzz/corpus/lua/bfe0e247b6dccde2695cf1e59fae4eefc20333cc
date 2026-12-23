@@ -1,0 +1,2 @@
+print(string.find(string.rep("a", 9000), ".--.-b"))
+local print, "x"), require("nope"))

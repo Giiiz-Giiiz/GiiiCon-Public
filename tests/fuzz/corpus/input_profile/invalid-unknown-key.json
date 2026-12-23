@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "name": "typo",
+  "actions": ["jump"],
+  "bindings": [{"input": "a", "action": "jump"}],
+  "repeat_delay": 300
+}

@@ -1,0 +1,12 @@
+{
+  "versions": [
+    {
+      "id": "dev.giiicon.samples.hello",
+      "version": "0.1.0",
+      "type": "app",
+      "kind": "bad_version",
+      "reason": "crashes on start (sample revocation)"
+    }
+  ],
+  "keys": []
+}

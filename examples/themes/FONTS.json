@@ -1,0 +1,17 @@
+{
+  "$comment": "Provenance of the sample themes' fonts. Regenerate with examples/themes/build-fonts.sh; do not edit the .gft files by hand.",
+  "outputs": {
+    "large/fonts/giii-16.gft": "7356990269d0a2ace2bfa776acdc772cc83a460e0a595c204dc912688a8f7e9f",
+    "retro/fonts/giii-12b.gft": "8857bf23b3c383b667a9d575071985c506cf8e52959f048553c8a6c047cf5cc8"
+  },
+  "source": {
+    "name": "Shinonome (東雲フォント) via Debian/Ubuntu package xfonts-shinonome",
+    "package": "xfonts-shinonome_1:0.9.11-7_all.deb",
+    "package_sha256": "c6676d4ac021bb055b1cf1b7cfc5ec00746407674ede2a63775d7b604d7a1d0e",
+    "files": ["shnm8x16a", "shnmk16", "shnm6x12ab", "shnmk12b"],
+    "license": "Public domain (authors waive their rights; free modification, conversion, embedding and redistribution)",
+    "upstream": "http://openlab.ring.gr.jp/efont/shinonome/"
+  },
+  "subset": "jis1: JIS X 0208 rows 1-8 and 16-47 (level-1 kanji) + ISO 8859-1",
+  "tool": "giii font (tools/src/giii_tools/font.py), pcf2bdf"
+}

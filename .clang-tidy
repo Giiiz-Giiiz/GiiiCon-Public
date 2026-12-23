@@ -1,0 +1,13 @@
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-reserved-identifier,
+  cert-err33-c,
+  clang-analyzer-*,
+  -clang-analyzer-valist.Uninitialized,
+  -clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,
+  misc-redundant-expression,
+  readability-misleading-indentation
+WarningsAsErrors: ''
+HeaderFilterRegex: '(components|sdk|examples)/.*'

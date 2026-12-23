@@ -1,0 +1,25 @@
+{
+  "$comment": "Vendored unmodified from espressif/esp-iot-solution components/elf_loader (version 1.3.3, idf_component.yml): the loader core, the symbol-table and memory adapters and the Xtensa relocations. Not vendored: RISC-V and ESP32-S2 ports, the shared-object loader (dlso), the build scripts and tools. Build configuration: components/elf_loader (its CMakeLists replaces upstream's, which needs cmake_utilities). The default libc / ESP-IDF symbol tables are disabled: apps resolve only against the GiiiCon native ABI (components/giii_native). `giii pins` checks these hashes; do not edit, re-vendor.",
+  "name": "elf_loader",
+  "url": "https://github.com/espressif/esp-iot-solution/tree/master/components/elf_loader",
+  "tag": "elf_loader 1.3.3",
+  "commit": "88152bff24d5fbc05ff2ffed3d5208c247711ded",
+  "license": "Apache-2.0",
+  "used_for": "native ELF apps (#11): load, relocate, unload",
+  "files": {
+    "CHANGELOG.md": "59231c48ad41bff1ed67690b194ff5e1780d07d3cb194f9d9674d35accd1a1a4",
+    "Kconfig": "532cea3ef8cb7e9af97694c1f3bddec60a8453de6f7aabbbbcaca855168b3ca7",
+    "README.md": "dd33bb577b32f104f3e9f8b0650737cbb885b97b13ffab79c23b6d8057900524",
+    "include/esp_elf.h": "f4cef04b710e4863670a159040de4435a7fc19790a293a6223d2656ee98eb006",
+    "include/private/elf_platform.h": "2cd943876e65ba5576006c6b18ef4228bf1085e87f147556ffc390700f0926a5",
+    "include/private/elf_symbol.h": "288b180445016fc889a1aec0ece5693c9ba99d923f7ec82bc87b0f85b72bb719",
+    "include/private/elf_types.h": "13a6aa3f2977c9da9d83ed7101a6deed9c01e96d0c614be3f84963be0c1a3eda",
+    "include/private/esp_dlmod.h": "1555b1e6a6db5c07150df6492d069d925f8a362a980f70956c8d731d03efde90",
+    "license.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "linker.lf": "26e023b07668f37c812cad1b41217ee7f31e10683acb4cb5407daf6fd8d53565",
+    "src/arch/esp_elf_xtensa.c": "5bdfb954bb1a4380b82897d460de2a08f4212d81d3221064ca83a028a31dc1e7",
+    "src/esp_elf.c": "1d767240672813829ac32c3a363a1b7d55f75dbdf31d504e2bc8ac35c75b74c5",
+    "src/esp_elf_adapter.c": "947bf046d3f788fb0144c989a18f0503f983794cecc1c8a261a07bd683cecfb1",
+    "src/esp_elf_symbol.c": "81407e3dbbe7705cf3666c97ed23b5b4b9eefa7b1337de2059be85d08d0a0f4d"
+  }
+}

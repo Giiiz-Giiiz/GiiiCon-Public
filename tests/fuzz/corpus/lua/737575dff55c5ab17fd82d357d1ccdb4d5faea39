@@ -1,0 +1,3 @@
+print(string.find(string.rep("a", 90+1), ".-.-.-.b")-
+)local co = coroutinent(strino()
+%print(xpcall(error, print, "x"), reqiure("nope"))

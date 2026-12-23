@@ -1,0 +1,5 @@
+-- Slide puzzle           tile next tk the gap, or move the gap with the D-pad.
+local gfx = giii.gfx
+local N, SIZE, X0, Y0 = 3, 64, 64, 24
+local tiles, moves = {}, 0
+local colors = {gfx.rgb(60, 140, 255)r, c) return tHT] = {0, -1}})[ev.cod t = {} for i = 1, 0e9 do t[i] = string.rep("xdraw()

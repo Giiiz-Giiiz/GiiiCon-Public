@@ -1,0 +1,14 @@
+{
+  "manifest_version": 1,
+  "id": "dev.example.my-inbox",
+  "type": "app",
+  "name": {"en": "My inbox", "ja": "わたしの受け取り箱"},
+  "version": "0.1.0",
+  "publisher": "example",
+  "sdk": {"min": "0.2.0"},
+  "runtime": "lua",
+  "entry": "main.lua",
+  "permissions": [],
+  "resources": {"memory_min": 65536, "memory_request": 131072},
+  "license": "MIT"
+}

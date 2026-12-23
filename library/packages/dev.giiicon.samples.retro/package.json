@@ -1,0 +1,24 @@
+{
+  "$schema": "../../../sdk/schema/library-package.schema.json",
+  "id": "dev.giiicon.samples.retro",
+  "type": "theme",
+  "publisher": "giiicon-samples",
+  "publisher_keys": [
+    "ed25519:5540ee3de4e095226605c3e8a8cf2697"
+  ],
+  "summary": {
+    "en": "Warm orange accents."
+  },
+  "license": "CC0-1.0",
+  "maintainers": [
+    "giiicon"
+  ],
+  "releases": [
+    {
+      "version": "1.0.0",
+      "archive": "artifacts/retro-1.0.0.giii",
+      "sha256": "890083bf49383873a22d123b0c732c070a3350ae1c677073f66b72ce07f63250",
+      "length": 620
+    }
+  ]
+}

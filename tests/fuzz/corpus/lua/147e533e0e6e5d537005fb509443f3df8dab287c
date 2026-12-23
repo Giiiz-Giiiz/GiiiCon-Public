@@ -1,0 +1,1 @@
+local t = {} for i оооооооооооооооооооооооооооооооооооооооооооnot enough memoor i = 1, 1e9 string.rep("x", i) end

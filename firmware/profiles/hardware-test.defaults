@@ -1,0 +1,12 @@
+# Measurement build: GIIIMEAS output, task statistics and optional GPIO markers.
+CONFIG_GIII_PROFILE_HARDWARE_TEST=y
+CONFIG_GIII_MEASURE_ENABLE=y
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+CONFIG_FREERTOS_USE_TRACE_FACILITY=y
+CONFIG_ESP_SYSTEM_PANIC_PRINT_REBOOT=y
+# Catch task stack overflows at the faulting write (the canary missed one in app_main).
+CONFIG_FREERTOS_WATCHPOINT_END_OF_STACK=y
+# Native ELF apps (#11): code runs from RAM, which needs the memory protection off
+# (as Espressif's elf_loader examples do). Release keeps it on (ADR-012, ADR-006).
+# CONFIG_ESP_SYSTEM_MEMPROT_FEATURE is not set
+CONFIG_GIII_NATIVE_ELF=y

@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "contributes": [
+    {"point": "share.target", "id": "inbox", "name": {"ja": "受け取り箱に送る", "en": "Send to my inbox"},
+     "types": ["text/plain"]}
+  ]
+}

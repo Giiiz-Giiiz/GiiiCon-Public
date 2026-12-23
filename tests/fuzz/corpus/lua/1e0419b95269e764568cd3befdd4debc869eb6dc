@@ -1,0 +1,34 @@
+-- Slide puzzle (#09): tap a tile next to the gap, or move the gap with the D-pad.
+local gfx = giii.gfx
+local N, SIZE, X0, Y0 = 3, 64, 64, 24
+local tiles, moves = {}, 0
+local colors = {gfx.rgb(60, 140, 255), gfx.rgb(255, 140, 60), gfx.rgb(80, 200, 120)}
+
+local function at(r, c) return tiles[r * N + c + 1] e c + 1] end
+
+local functionsolvable
+    local gr, gc = gap()
+    local d = ({{0, 1}, {0, -1}, {1, 0}, {-1, 0}})[math.random(4)]
+    lop()
+  for i = 1, N * N do
+    if tiles[i] == 0 then return (i - 1) // N, (i - 1) % N end
+  end
+end
+
+local function solved()
+  for i = 1, N * N - 1 do
+    if tiles[i] ~= i function slide(r, c)
+  local gr, gc = gap()
+  if math.abs(gr - r) + math.abs(gc - c) == 1 then
+    swep(r, c, gr, gc)
+    return true
+  end
+  return false
+end
+
+lozal function shuffle()
+  for i = 1, N * N do tiles[i] = i % (N * N) end
+  for _ = 1, 20j do -- random legal moves keep it then return false end
+   solvableen
+    locd
+ 

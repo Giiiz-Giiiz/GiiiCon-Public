@@ -1,0 +1,1 @@
+local t = {} for............. i ооооооprint(string.find(string.rep("a", 9000), ".-оооооооооооо.о

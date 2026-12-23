@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://giiicon.dev/schema/theme-1.json",
+  "title": "GiiiCon theme (theme.json, schema 1)",
+  "description": "Declarative data only (#23): nothing in a theme runs. The device applies the same rules in components/giii_theme (contrast is checked there too: `giii theme lint`). Files are paths inside the theme package, or asset:<package id>/<path> in an asset package listed as a dependency.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema"],
+  "$defs": {
+    "color": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
+    "file": {
+      "type": "string",
+      "maxLength": 95,
+      "pattern": "^(asset:[A-Za-z0-9._-]+/)?(?!/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9._/-]+$"
+    }
+  },
+  "properties": {
+    "$comment": {"type": "string"},
+    "schema": {"const": 1},
+    "colors": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "background": {"$ref": "#/$defs/color"},
+        "surface": {"$ref": "#/$defs/color"},
+        "text": {"$ref": "#/$defs/color"},
+        "subtext": {"$ref": "#/$defs/color"},
+        "accent": {"$ref": "#/$defs/color"},
+        "danger": {"$ref": "#/$defs/color"},
+        "on": {"$ref": "#/$defs/color"},
+        "button": {"$ref": "#/$defs/color"},
+        "button_text": {"$ref": "#/$defs/color"},
+        "focus": {"$ref": "#/$defs/color"}
+      }
+    },
+    "spacing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "row": {"type": "integer", "minimum": 28, "maximum": 56},
+        "padding": {"type": "integer", "minimum": 4, "maximum": 16}
+      }
+    },
+    "corner": {"type": "integer", "minimum": 0, "maximum": 10},
+    "typography": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"font": {"$ref": "#/$defs/file", "description": "GFT1 (giii font), 8..32 px, up to 256 KB"}}
+    },
+    "icons": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Uncompressed BMP up to 48x48; #ff00ff is transparent",
+      "properties": {
+        "app": {"$ref": "#/$defs/file"},
+        "theme": {"$ref": "#/$defs/file"},
+        "profile": {"$ref": "#/$defs/file"},
+        "widget": {"$ref": "#/$defs/file"},
+        "asset": {"$ref": "#/$defs/file"},
+        "extension": {"$ref": "#/$defs/file"}
+      }
+    },
+    "wallpaper": {"$ref": "#/$defs/file", "description": "Uncompressed BMP up to 320x240 (Home)"},
+    "sounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "WAV PCM 16-bit, up to 64 KB each",
+      "properties": {
+        "tap": {"$ref": "#/$defs/file"},
+        "back": {"$ref": "#/$defs/file"},
+        "notify": {"$ref": "#/$defs/file"}
+      }
+    },
+    "animation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "transition": {"enum": ["none", "slide"]},
+        "ms": {"type": "integer", "minimum": 0, "maximum": 400}
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "home": {"enum": ["list", "grid", "large"]},
+        "separators": {"type": "boolean"}
+      }
+    }
+  }
+}

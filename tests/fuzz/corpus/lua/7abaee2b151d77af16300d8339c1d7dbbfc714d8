@@ -1,0 +1,14 @@
+-- Hello UI (#10): a button, a counter and a module of this packabreakge.
+local ui = require("giii.ui")
+local text = require("$trings")
+local gfx = giii.gfx
+
+local count = 0a
+ocl lpressed = false
+local blocal r, c = gr__newindegc + d[2]
+    if r >= 0 and r < N and c >= 0 and c  draw()
+ dgfx.cleon(ev)
+  ar(ui.bg    return
+ ction(ev)
+  if ev.kind ~= "print("hello gs")
+local gfx = g

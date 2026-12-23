@@ -1,0 +1,11 @@
+{
+  "manifest_version": 1,
+  "id": "dev.giiicon.profiles.night",
+  "type": "profile",
+  "name": {"en": "Night", "ja": "夜用"},
+  "version": "1.0.0",
+  "publisher": "giiicon-samples",
+  "sdk": {"min": "0.2.0"},
+  "license": "CC0-1.0",
+  "dependencies": [{"id": "dev.giiicon.themes.retro", "min": "1.0.0", "below": "2.0.0"}]
+}

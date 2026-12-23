@@ -1,0 +1,5 @@
+print(string.find(string.rep("a", 9000), ".-.-.-.-b"))
+local co = coroutine.rint(string.find(string.rep("a", 9000), "Щ-.-.-.-b"))
+local co = coroutine.wrap(function() coroutine.yield(1) end) coссссссссссс()
+print(xpcall(error, print, "x"), wrap(function() coroutine.yield(2) end) co()
+prin*(xpcall(error, print, "x"), require("nope"))

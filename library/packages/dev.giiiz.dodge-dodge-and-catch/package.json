@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../sdk/schema/library-package.schema.json",
+  "id": "dev.giiiz.dodge-dodge-and-catch",
+  "type": "app",
+  "publisher": "giiiz-giiiz",
+  "publisher_keys": [
+    "ed25519:3b8e1f3e19caccc2429f032dbd628e3c"
+  ],
+  "summary": {
+    "en": "Tilt to fly your ship: dodge the falling meteors, catch barriers and stars.",
+    "ja": "本体を傾けて宇宙船を操縦。いん石をよけ、バリアとスターをキャッチ。"
+  },
+  "license": "MIT",
+  "maintainers": [
+    "Giiiz-Giiiz"
+  ],
+  "releases": [
+    {
+      "version": "0.1.1",
+      "archive": "artifacts/dodge-dodge-and-catch-0.1.1.giii",
+      "sha256": "603f9a36c889644cd520cf82ca02198568d99cd6b9b3bc85077e14d93a4a4501",
+      "length": 78642
+    },
+    {
+      "version": "0.1.2",
+      "archive": "artifacts/dodge-dodge-and-catch-0.1.2.giii",
+      "sha256": "6d1f8f73cd5d22382ad8236876c3d20575365e2c86bd5f448a14bd2560c2f0e6",
+      "length": 78924
+    },
+    {
+      "version": "0.1.3",
+      "archive": "artifacts/dodge-dodge-and-catch-0.1.3.giii",
+      "sha256": "3e7c521eb6e6fbebfcc675b2d44ad532d23b80cee3b6d4e5f81f7052e47d4ba1",
+      "length": 78924
+    }
+  ]
+}

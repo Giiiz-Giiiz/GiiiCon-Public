@@ -1,0 +1,24 @@
+menu "GiiiCon official index (#19)"
+
+    config GIII_INDEX_URL
+        string "Base URL of the official index"
+        default "https://giiiz-giiiz.github.io/giii-s-mods/"
+        help
+            Mirrors listed in the signed snapshot are tried after it. Trust comes from
+            the signatures and pins, never from the host name.
+
+    config GIII_INDEX_ROOT_FILE
+        string "Trust anchor (root metadata), relative to the repository"
+        default "library/root/1.gix"
+        help
+            The official root of the library (giii-s-mods), produced offline by the
+            maintainers; its keys never enter the repository (ADR-006 / ADR-009). The
+            TEST root of tests/fixtures/index (public keys from fixed seeds) is
+            tests/fixtures/index/site1/root/1.gix.
+
+    config GIII_INDEX_REFRESH_HOURS
+        int "Refresh interval while online (hours)"
+        default 6
+        range 1 48
+
+endmenu

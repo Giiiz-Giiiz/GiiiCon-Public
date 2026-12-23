@@ -1,0 +1,1 @@
+{"schema": 1, "ports": {"A": {"use": "i2c", "power": true, "devices": [{"name": "motor", "address": 64, "ma": 400}, {"name": "leds", "address": 65, "ma": 300}]}}}

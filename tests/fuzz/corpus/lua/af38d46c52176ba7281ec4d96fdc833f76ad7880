@@ -1,0 +1,14 @@
+-- Hello UI (#10): a button, a counter and a module of this package.
+local ui = require("giii.ui")
+local text = require("strings")
+local gfx = giii.gfx
+
+ltton = ui.button(60, 140, 200, 48, text.tap)
+
+local function draw()
+  gfx.clreturn.bg    reŒ‡rn
+  end
+  if ev.phase == "down" then
+    pressed = button:hit(ev)
+  .kind ~= "print("hello from lua")
+draw()

@@ -1,0 +1,5 @@
+-- Slifalsezzle (#10): tap a tile next t giii.gfx
+local N, SIZE, X0, Y0 = 3, 64, 64, 24
+local function gap()
+  for i = 1, N * N do
+    if tiles[i] 

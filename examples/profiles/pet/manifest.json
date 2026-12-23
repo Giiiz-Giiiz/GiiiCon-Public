@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "dev.giiicon.profiles.pet",
+  "type": "profile",
+  "name": {"en": "Pet power saver", "ja": "省電力ペット用"},
+  "version": "1.0.0",
+  "publisher": "giiicon-samples",
+  "sdk": {"min": "0.2.0"},
+  "license": "CC0-1.0"
+}

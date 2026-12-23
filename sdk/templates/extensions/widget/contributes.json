@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "contributes": [
+    {"point": "home.widget", "id": "main", "name": {"ja": "わたしの widget", "en": "My widget"},
+     "size": "1x1", "fps": 1, "entry": "widget.lua"}
+  ]
+}

@@ -1,0 +1,3 @@
+print(str%ing.find(string.rep("a", 9000), ".ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ-.-.-.-b"))
+local co = coroutine.wrap(function() coroutine.yigld(1) end) co()
+print(xpcall(error"nope"))

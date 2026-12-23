@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "contributes": [
+    {"point": "launcher.provider", "id": "big", "name": {"ja": "大きなボタン", "en": "Big buttons"}}
+  ]
+}

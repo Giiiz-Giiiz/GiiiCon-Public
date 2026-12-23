@@ -1,0 +1,30 @@
+{
+  "$comment": "Vendored unmodified from upstream; only the files the GC0308 path needs. `giii pins` checks these hashes; do not edit the files, update by re-vendoring. Built by components/esp32_camera (ESP-IDF only); other sensors are disabled in sdkconfig.defaults.",
+  "name": "esp32-camera",
+  "url": "https://github.com/espressif/esp32-camera",
+  "tag": "v2.1.8",
+  "commit": "b0556a78e13d42974aae19116f8a1e14c29b0f4d",
+  "license": "Apache-2.0",
+  "used_for": "GC0308 capture over the ESP32-S3 LCD_CAM peripheral (DVP), SCCB on the HAL's I2C bus",
+  "files": {
+    "Kconfig": "ed236556c4098f1f43c04303346233439a34cae042db023d5d07ad238daf348c",
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "conversions/include/img_converters.h": "4ea26373bf36c85f87966aa55157b8a8a82b9ce038ce1921cb64cf1e1f085986",
+    "driver/cam_hal.c": "664b3ba6bd3236e92e63f4db27ea6d5ddd8e2620a37a94b41edd7424d1fd6334",
+    "driver/esp_camera.c": "7493cf44f39b32841ca983ba64cfc44a34b1f0ddb8124407a0ac519d649e581a",
+    "driver/include/esp_camera.h": "2eceb4974dfc669d0fdc2d52ce737fe04bd6eb20bc2c34fd363d6ce86cf11771",
+    "driver/include/esp_camera_af.h": "24e66df51ccd474dd217fa8b7411b1a447808c2be2b643db8cce539ddc09b0d9",
+    "driver/include/sensor.h": "2b50ae9ac3a5bc6fa2394f50138c40dd1af05cac451932ddbef7461484251b19",
+    "driver/private_include/cam_hal.h": "4ba90eb5716a665a23a9126b637595c67a957ea0c41888f4e17bd2c506b84ecd",
+    "driver/private_include/sccb.h": "07fea5963c4f0a8adcae324a30cc2864678547607a2b69071f5c50cfcf25cdb5",
+    "driver/private_include/xclk.h": "069255bd8c0fdd35258177dbc43b9861c9c1c74c937d2099c89de0cfef02da49",
+    "driver/sccb-ng.c": "3f5d45711e9035facb57a58b1baa5fb460a385cc7c2a3d2411221e5d1f6f7e73",
+    "driver/sensor.c": "924e336a335edfef5a8f7313e4daf686164ef3649ed7866717ffc963055ab8ae",
+    "sensors/gc0308.c": "4aa38fc505cb772fabc2aa132d36048fc1e834a50b2e12dfb66a89de6769dbb8",
+    "sensors/private_include/gc0308.h": "ed4148c76129030b2d13c9b4a32c882a39e3700cd0330eb3832c43246934a913",
+    "sensors/private_include/gc0308_regs.h": "cac5cfba9d02016c614c06706430e3520c82311406058cc934b2d731d0d5d656",
+    "sensors/private_include/gc0308_settings.h": "bcd8622c45365f8876e1777a1ea728edbe9883b378b5a8589c99a74dd808b201",
+    "target/esp32s3/ll_cam.c": "b96e2b617a27b4e224d7b25f837c2b3843d447e12b9b4d9d76b995f6404ec821",
+    "target/private_include/ll_cam.h": "8dc15e0c4d008bbb838c35e5daa4500d4f4f256db0f89127d63b9ff619a8d08f"
+  }
+}

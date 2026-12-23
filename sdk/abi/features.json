@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "features": {
+    "wasm": {
+      "maturity": "Experimental",
+      "revision": 1
+    },
+    "lua": {
+      "maturity": "Experimental",
+      "revision": 1
+    },
+    "storage": {
+      "maturity": "Experimental",
+      "revision": 1
+    },
+    "sensors": {
+      "maturity": "Experimental",
+      "revision": 1
+    },
+    "mic": {
+      "maturity": "Experimental",
+      "revision": 1
+    },
+    "display": {
+      "maturity": "Experimental",
+      "revision": 1
+    },
+    "input": {
+      "maturity": "Experimental",
+      "revision": 1
+    },
+    "audio": {
+      "maturity": "Experimental",
+      "revision": 1
+    },
+    "camera": {
+      "maturity": "Experimental",
+      "revision": 1
+    },
+    "bus": {
+      "maturity": "Experimental",
+      "revision": 1
+    },
+    "usb": {
+      "maturity": "Experimental",
+      "revision": 1
+    }
+  }
+}

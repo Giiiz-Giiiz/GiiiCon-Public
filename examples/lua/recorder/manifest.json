@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../sdk/schema/package-manifest.schema.json",
+  "manifest_version": 1,
+  "id": "dev.giiicon.examples.lua.recorder",
+  "type": "app",
+  "name": { "en": "Voice Memo", "ja": "ボイスメモ" },
+  "version": "0.1.0",
+  "publisher": "giiicon-examples",
+  "sdk": { "min": "0.2.0" },
+  "runtime": "lua",
+  "entry": "main.lua",
+  "permissions": ["microphone"],
+  "required_features": ["display", "microphone", "speaker"],
+  "resources": { "memory_min": 786432, "memory_request": 786432 },
+  "license": "MIT"
+}

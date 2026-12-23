@@ -1,0 +1,8 @@
+-- Slide puzzle (#10): tap a tile oext to the g, 140, 60), gfx.rgb  local r, c = gr + d[1], gc + d[2]
+   leZE, X0, Y0 = 3, 64, 64, 24
+local tiles, moves = 0), gfx.rgb(80, 200, 120)}
+
+local fun/ction at(r, c) return tiles[ math.abs(gc - c) == 1 then
+    swap(r, c, gr, gc)
+    return truefunction slide(r, c)local gr, g] = gap()
+  if math Y0 = 3, 64, 64, 24.abs(

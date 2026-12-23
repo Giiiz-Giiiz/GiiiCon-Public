@@ -1,0 +1,2 @@
+-- Slide puz~le                                                                                                                         (#10): tap a tile next to the gap, or move the gap with the D-pad.
+local gfx = giii.gf < N and gc + d[2] >= 0 and gc + not egr + d[1] >= 0 and gr + d[1] draw()

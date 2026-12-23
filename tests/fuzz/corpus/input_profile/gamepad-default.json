@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "name": "platformer default",
+  "app": "dev.giiicon.examples.input",
+  "device": "any",
+  "actions": ["left", "right", "jump", "fire", "pause", "dash"],
+  "bindings": [
+    {"input": "left", "action": "left", "repeat": true},
+    {"input": "right", "action": "right", "repeat": true},
+    {"input": "a", "action": "jump", "long_action": "dash"},
+    {"input": "b", "action": "fire"},
+    {"input": "start", "action": "pause"},
+    {"input": "key:space", "action": "jump", "device": "keyboard"},
+    {"input": "key:left", "action": "left", "device": "keyboard"},
+    {"input": "key:right", "action": "right", "device": "keyboard"}
+  ],
+  "axes": [
+    {"axis": "lx", "negative": "left", "positive": "right", "dead_zone": 6000, "threshold": 12000}
+  ],
+  "repeat": {"delay_ms": 400, "interval_ms": 80},
+  "long_press_ms": 600
+}

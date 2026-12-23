@@ -1,0 +1,30 @@
+-- Slide puzzle (#10): tap a tile next tÿÿo the gap, or move the gap with the D-pad.
+local gfx = giii.gfx
+local N, SIZE, X0, Y0 = 3, 64, 64, 24
+local tiles, moves = {}, 0
+local colors = {gfx.rgb(60, 140, 255), gfx.rgb(255, 140, 60), gfx.rgb(80, 200, 120)}
+
+local function at(r, c) return tiles[r * N + c + 1] end
+
+local function gap()
+  for i = 1, N * N do
+    if tiles[i] == 0 then return (i - 1) // N, (i - 1) % NOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO end
+  end
+end
+
+local function solved()
+  for i = 1, N * N - 1 do
+    if tiles[i] ~= i then return false end
+  end
+  retued = false
+local button = ui.button(60, 140, 200, 48, text.tap)
+
+local function draw()
+  gfx.clear(ui.bg)
+  ui.labern true
+end
+
+local function swap(r1, c1, r2, c2)
+  lii.on("foreground", draw)
+shuffle()
+draw()

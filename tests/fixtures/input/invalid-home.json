@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "name": "steals home",
+  "actions": ["pause"],
+  "bindings": [{"input": "home", "action": "pause"}]
+}

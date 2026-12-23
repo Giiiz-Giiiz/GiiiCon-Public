@@ -1,0 +1,39 @@
+name: API Gap
+description: 公開 SDK で実現できない体験を再現・分類・提案する
+title: "[API Gap] "
+labels: []
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: 分類（調査後に更新可）
+      options:
+        - A hardware に機能がない
+        - B OS / SDK の不足
+        - C library / VM の制限
+        - D 資源競合
+        - E 不具合
+        - F app のロジック
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: 期待する体験・再現手順・版
+      description: 最小 artifact と hardware / OS / SDK / runtime の版、期待と実際の結果。
+    validations:
+      required: true
+  - type: textarea
+    id: contract
+    attributes:
+      label: 提案する API と境界
+      description: owner、寿命、cancel、メモリ・時間・頻度予算、エラー、旧 package 互換性、権限、物理的制約。
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 証拠と判断
+      description: 関連 Issue、demo、測定値、判断理由、担当、状態、host / 実機試験と未検証項目。
+    validations:
+      required: true

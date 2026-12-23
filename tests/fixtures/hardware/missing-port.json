@@ -1,0 +1,1 @@
+{"schema": 1, "ports": {"D": {"use": "gpio", "inputs": [{"button": "A", "pin": 1}]}}}

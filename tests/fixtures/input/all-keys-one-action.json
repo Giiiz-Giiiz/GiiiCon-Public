@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "name": "everything jumps",
+  "actions": ["jump"],
+  "bindings": [
+    {"input": "up", "action": "jump"}, {"input": "down", "action": "jump"},
+    {"input": "left", "action": "jump"}, {"input": "right", "action": "jump"},
+    {"input": "a", "action": "jump"}, {"input": "b", "action": "jump"},
+    {"input": "x", "action": "jump"}, {"input": "y", "action": "jump"},
+    {"input": "l", "action": "jump"}, {"input": "r", "action": "jump"},
+    {"input": "start", "action": "jump"}, {"input": "select", "action": "jump"}
+  ]
+}

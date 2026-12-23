@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "$comment": "For a pet that lives on the device all day: the screen sleeps early, the radio stays off.",
+  "settings": {
+    "power.saver": true,
+    "power.dim_after_s": 10,
+    "power.off_after_s": 20,
+    "power.sleep_after_s": 60,
+    "sound.volume": 30,
+    "net.airplane": true
+  }
+}

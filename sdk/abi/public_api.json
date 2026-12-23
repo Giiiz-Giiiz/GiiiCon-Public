@@ -1,0 +1,724 @@
+{
+  "sdk_version": "0.2.1",
+  "headers": [
+    "giii/err.h",
+    "giii/sdk.h"
+  ],
+  "symbols": {
+    "GIII_ERR_H": {
+      "kind": "macro",
+      "decl": "",
+      "header": "giii/err.h"
+    },
+    "GIII_PRINTF_LIKE(fmt, args)": {
+      "kind": "macro",
+      "decl": "__attribute__((format(printf,fmt,args)))",
+      "header": "giii/sdk.h"
+    },
+    "GIII_SDK_H": {
+      "kind": "macro",
+      "decl": "",
+      "header": "giii/sdk.h"
+    },
+    "GIII_SDK_VERSION": {
+      "kind": "macro",
+      "decl": "((GIII_SDK_VERSION_MAJOR << 16)|(GIII_SDK_VERSION_MINOR << 8)| GIII_SDK_VERSION_PATCH)",
+      "header": "giii/sdk.h"
+    },
+    "feature:audio": {
+      "kind": "feature-revision",
+      "decl": "Experimental@1",
+      "header": "features.json"
+    },
+    "feature:bus": {
+      "kind": "feature-revision",
+      "decl": "Experimental@1",
+      "header": "features.json"
+    },
+    "feature:camera": {
+      "kind": "feature-revision",
+      "decl": "Experimental@1",
+      "header": "features.json"
+    },
+    "feature:display": {
+      "kind": "feature-revision",
+      "decl": "Experimental@1",
+      "header": "features.json"
+    },
+    "feature:input": {
+      "kind": "feature-revision",
+      "decl": "Experimental@1",
+      "header": "features.json"
+    },
+    "feature:lua": {
+      "kind": "feature-revision",
+      "decl": "Experimental@1",
+      "header": "features.json"
+    },
+    "feature:mic": {
+      "kind": "feature-revision",
+      "decl": "Experimental@1",
+      "header": "features.json"
+    },
+    "feature:sensors": {
+      "kind": "feature-revision",
+      "decl": "Experimental@1",
+      "header": "features.json"
+    },
+    "feature:storage": {
+      "kind": "feature-revision",
+      "decl": "Experimental@1",
+      "header": "features.json"
+    },
+    "feature:usb": {
+      "kind": "feature-revision",
+      "decl": "Experimental@1",
+      "header": "features.json"
+    },
+    "feature:wasm": {
+      "kind": "feature-revision",
+      "decl": "Experimental@1",
+      "header": "features.json"
+    },
+    "giii_app_args_t": {
+      "kind": "typedef",
+      "decl": "typedef struct{uint32_t sdk_version;const char*app_id;}giii_app_args_t;",
+      "header": "giii/sdk.h"
+    },
+    "giii_app_main": {
+      "kind": "function",
+      "decl": "int giii_app_main(const giii_app_args_t*args);",
+      "header": "giii/sdk.h"
+    },
+    "giii_err_name": {
+      "kind": "function",
+      "decl": "const char*giii_err_name(giii_err_t err);",
+      "header": "giii/err.h"
+    },
+    "giii_err_t": {
+      "kind": "typedef",
+      "decl": "typedef enum{GIII_OK=0,GIII_ERR_INVALID_ARG=-1,GIII_ERR_NO_MEM=-2,GIII_ERR_NOT_FOUND=-3,GIII_ERR_BUSY=-4,GIII_ERR_DENIED=-5,GIII_ERR_TIMEOUT=-6,GIII_ERR_CANCELLED=-7,GIII_ERR_STALE_HANDLE=-8,GIII_ERR_UNSUPPORTED=-9,GIII_ERR_UNAVAILABLE=-10,GIII_ERR_QUOTA=-11,GIII_ERR_STATE=-12,GIII_ERR_INCOMPATIBLE=-13,GIII_ERR_IO=-14,GIII_ERR_CORRUPT=-15,GIII_ERR_NO_SPACE=-16,GIII_ERR_OVERFLOW=-17,GIII_ERR_EXISTS=-18,GIII_ERR_AGAIN=-19,}giii_err_t;",
+      "header": "giii/err.h"
+    },
+    "giii_log": {
+      "kind": "function",
+      "decl": "void giii_log(giii_log_level_t level,const char*fmt,...)GIII_PRINTF_LIKE(2,3);",
+      "header": "giii/sdk.h"
+    },
+    "giii_log_level_t": {
+      "kind": "typedef",
+      "decl": "typedef enum{GIII_LOG_ERROR=0,GIII_LOG_WARN=1,GIII_LOG_INFO=2,GIII_LOG_DEBUG=3,}giii_log_level_t;",
+      "header": "giii/sdk.h"
+    },
+    "giii_sdk_runtime_version": {
+      "kind": "function",
+      "decl": "uint32_t giii_sdk_runtime_version(void);",
+      "header": "giii/sdk.h"
+    },
+    "giii_time_monotonic_us": {
+      "kind": "function",
+      "decl": "int64_t giii_time_monotonic_us(void);",
+      "header": "giii/sdk.h"
+    },
+    "native:GIII_NATIVE_ABI_MAJOR": {
+      "kind": "macro",
+      "decl": "1",
+      "header": "giii_native.h"
+    },
+    "native:GIII_NATIVE_ABI_MINOR": {
+      "kind": "macro",
+      "decl": "0",
+      "header": "giii_native.h"
+    },
+    "native:GIII_NATIVE_ABI_NOTE(expert_api)": {
+      "kind": "macro",
+      "decl": "__attribute__((section(\".giii.abi\"),used,visibility(\"default\")))const giii_native_abi_t giii_native_abi={{'G','N','A','1'},GIII_NATIVE_ABI_MAJOR,GIII_NATIVE_ABI_MINOR,GIII_NATIVE_SYMBOLS_1_0,(expert_api),{0}}",
+      "header": "giii_native.h"
+    },
+    "native:GIII_NATIVE_H": {
+      "kind": "macro",
+      "decl": "",
+      "header": "giii_native.h"
+    },
+    "native:GIII_NEV_START": {
+      "kind": "enum",
+      "decl": "enum{GIII_NEV_START=1,GIII_NEV_FOREGROUND=2,GIII_NEV_BACKGROUND=3,GIII_NEV_SUSPEND=4,GIII_NEV_RESUME=5,GIII_NEV_STOP=6,GIII_NEV_TICK=64,GIII_NEV_INPUT=65,GIII_NEV_SENSOR=66,};",
+      "header": "giii_native.h"
+    },
+    "native:giii_abi_version": {
+      "kind": "function",
+      "decl": "int32_t giii_abi_version(void);",
+      "header": "giii_native.h"
+    },
+    "native:giii_cam_close": {
+      "kind": "function",
+      "decl": "int32_t giii_cam_close(int32_t cam);",
+      "header": "giii_native.h"
+    },
+    "native:giii_cam_copy": {
+      "kind": "function",
+      "decl": "int32_t giii_cam_copy(int32_t cam,int32_t frame,int32_t x,int32_t y,int32_t w,int32_t h,int32_t fmt,uint8_t*dst,uint32_t cap);",
+      "header": "giii_native.h"
+    },
+    "native:giii_cam_open": {
+      "kind": "function",
+      "decl": "int32_t giii_cam_open(int32_t w,int32_t h,int32_t fmt,int32_t fps);",
+      "header": "giii_native.h"
+    },
+    "native:giii_cam_release": {
+      "kind": "function",
+      "decl": "int32_t giii_cam_release(int32_t cam,int32_t frame);",
+      "header": "giii_native.h"
+    },
+    "native:giii_dma_alloc": {
+      "kind": "function",
+      "decl": "void*giii_dma_alloc(uint32_t bytes);",
+      "header": "giii_native.h"
+    },
+    "native:giii_dma_free": {
+      "kind": "function",
+      "decl": "void giii_dma_free(void*p);",
+      "header": "giii_native.h"
+    },
+    "native:giii_exit": {
+      "kind": "function",
+      "decl": "void giii_exit(int32_t code);",
+      "header": "giii_native.h"
+    },
+    "native:giii_feature": {
+      "kind": "function",
+      "decl": "int32_t giii_feature(const char*name);",
+      "header": "giii_native.h"
+    },
+    "native:giii_gfx_present": {
+      "kind": "function",
+      "decl": "int32_t giii_gfx_present(int32_t x,int32_t y,int32_t w,int32_t h);",
+      "header": "giii_native.h"
+    },
+    "native:giii_gfx_size": {
+      "kind": "function",
+      "decl": "int32_t giii_gfx_size(int32_t which);",
+      "header": "giii_native.h"
+    },
+    "native:giii_gfx_submit": {
+      "kind": "function",
+      "decl": "int32_t giii_gfx_submit(const uint8_t*cmds,uint32_t len,const int32_t*sprites,uint32_t n);",
+      "header": "giii_native.h"
+    },
+    "native:giii_gfx_surface": {
+      "kind": "function",
+      "decl": "int32_t giii_gfx_surface(uint16_t**pixels,int32_t*stride);",
+      "header": "giii_native.h"
+    },
+    "native:giii_log": {
+      "kind": "function",
+      "decl": "void giii_log(int32_t level,const char*msg,uint32_t len);",
+      "header": "giii_native.h"
+    },
+    "native:giii_mic_close": {
+      "kind": "function",
+      "decl": "int32_t giii_mic_close(int32_t mic);",
+      "header": "giii_native.h"
+    },
+    "native:giii_mic_open": {
+      "kind": "function",
+      "decl": "int32_t giii_mic_open(int32_t rate,int32_t mode);",
+      "header": "giii_native.h"
+    },
+    "native:giii_mic_read": {
+      "kind": "function",
+      "decl": "int32_t giii_mic_read(int32_t mic,int16_t*samples,int32_t max);",
+      "header": "giii_native.h"
+    },
+    "native:giii_native_abi_t": {
+      "kind": "typedef",
+      "decl": "typedef struct{char magic[4];uint16_t major;uint16_t minor;uint8_t symbols[16];uint8_t expert;uint8_t reserved[7];}giii_native_abi_t;",
+      "header": "giii_native.h"
+    },
+    "native:giii_native_app_t": {
+      "kind": "typedef",
+      "decl": "typedef struct{int32_t(*on_event)(const giii_native_event_t*ev);}giii_native_app_t;",
+      "header": "giii_native.h"
+    },
+    "native:giii_native_event_t": {
+      "kind": "typedef",
+      "decl": "typedef struct{uint32_t type;int32_t a,b;uint32_t handle;int64_t t_us;}giii_native_event_t;",
+      "header": "giii_native.h"
+    },
+    "native:giii_native_main": {
+      "kind": "function",
+      "decl": "const giii_native_app_t*giii_native_main(void);",
+      "header": "giii_native.h"
+    },
+    "native:giii_native_main_fn": {
+      "kind": "typedef",
+      "decl": "typedef const giii_native_app_t*(*giii_native_main_fn)(void);",
+      "header": "giii_native.h"
+    },
+    "native:giii_native_sample_t": {
+      "kind": "typedef",
+      "decl": "typedef struct{float v[4];int32_t quality;uint32_t missed;int64_t t_us;}giii_native_sample_t;",
+      "header": "giii_native.h"
+    },
+    "native:giii_pcm_close": {
+      "kind": "function",
+      "decl": "int32_t giii_pcm_close(int32_t pcm);",
+      "header": "giii_native.h"
+    },
+    "native:giii_pcm_open": {
+      "kind": "function",
+      "decl": "int32_t giii_pcm_open(int32_t rate,int32_t channels);",
+      "header": "giii_native.h"
+    },
+    "native:giii_pcm_write": {
+      "kind": "function",
+      "decl": "int32_t giii_pcm_write(int32_t pcm,const int16_t*frames,int32_t count);",
+      "header": "giii_native.h"
+    },
+    "native:giii_provide": {
+      "kind": "function",
+      "decl": "int32_t giii_provide(const char*name,uint32_t version,const void*ops);",
+      "header": "giii_native.h"
+    },
+    "native:giii_save_read": {
+      "kind": "function",
+      "decl": "int32_t giii_save_read(const char*slot,void*buf,uint32_t cap);",
+      "header": "giii_native.h"
+    },
+    "native:giii_save_remove": {
+      "kind": "function",
+      "decl": "int32_t giii_save_remove(const char*slot);",
+      "header": "giii_native.h"
+    },
+    "native:giii_save_write": {
+      "kind": "function",
+      "decl": "int32_t giii_save_write(const char*slot,const void*data,uint32_t len);",
+      "header": "giii_native.h"
+    },
+    "native:giii_sensor_close": {
+      "kind": "function",
+      "decl": "int32_t giii_sensor_close(int32_t sensor);",
+      "header": "giii_native.h"
+    },
+    "native:giii_sensor_open": {
+      "kind": "function",
+      "decl": "int32_t giii_sensor_open(const char*kind,int32_t hz);",
+      "header": "giii_native.h"
+    },
+    "native:giii_sensor_read": {
+      "kind": "function",
+      "decl": "int32_t giii_sensor_read(int32_t sensor,giii_native_sample_t*out);",
+      "header": "giii_native.h"
+    },
+    "native:giii_sprite_create": {
+      "kind": "function",
+      "decl": "int32_t giii_sprite_create(int32_t w,int32_t h,const uint16_t*rgb565,uint32_t bytes);",
+      "header": "giii_native.h"
+    },
+    "native:giii_sprite_destroy": {
+      "kind": "function",
+      "decl": "int32_t giii_sprite_destroy(int32_t sprite);",
+      "header": "giii_native.h"
+    },
+    "native:giii_task_create": {
+      "kind": "function",
+      "decl": "int32_t giii_task_create(giii_task_fn fn,void*arg,uint32_t stack_bytes,int32_t priority);",
+      "header": "giii_native.h"
+    },
+    "native:giii_task_fn": {
+      "kind": "typedef",
+      "decl": "typedef void(*giii_task_fn)(void*arg);",
+      "header": "giii_native.h"
+    },
+    "native:giii_task_should_stop": {
+      "kind": "function",
+      "decl": "int32_t giii_task_should_stop(void);",
+      "header": "giii_native.h"
+    },
+    "native:giii_time_us": {
+      "kind": "function",
+      "decl": "int64_t giii_time_us(void);",
+      "header": "giii_native.h"
+    },
+    "native:giii_use": {
+      "kind": "function",
+      "decl": "const void*giii_use(const char*name,uint32_t min_version);",
+      "header": "giii_native.h"
+    },
+    "wasm-header:GIII_EV_START": {
+      "kind": "enum",
+      "decl": "enum{GIII_EV_START=1,GIII_EV_FOREGROUND=2,GIII_EV_BACKGROUND=3,GIII_EV_SUSPEND=4,GIII_EV_RESUME=5,GIII_EV_STOP=6,GIII_EV_TICK=64,GIII_EV_INPUT=65,GIII_EV_SENSOR=66,};",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:GIII_MIC1": {
+      "kind": "enum",
+      "decl": "enum{GIII_MIC1=1,GIII_MIC2=2,GIII_MIC_BOTH=3,GIII_MIC_MONO=4};",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:GIII_WASM_H": {
+      "kind": "macro",
+      "decl": "",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_abi_version": {
+      "kind": "function",
+      "decl": "int32_t giii_abi_version(void);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_bus_close": {
+      "kind": "function",
+      "decl": "int32_t giii_bus_close(int32_t lease);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_bus_i2c": {
+      "kind": "function",
+      "decl": "int32_t giii_bus_i2c(int32_t lease,int32_t address,const void*write,uint32_t wn,void*read,uint32_t rn);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_bus_open": {
+      "kind": "function",
+      "decl": "int32_t giii_bus_open(const giii_bus_request_t*request);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_bus_request_t": {
+      "kind": "typedef",
+      "decl": "typedef struct{char port[4];uint8_t fn,naddr,pins,reserved;uint8_t addrs[8];uint32_t hz,timeout_ms,baud;uint16_t power_ma;uint8_t modes[2];}giii_bus_request_t;",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_cam_close": {
+      "kind": "function",
+      "decl": "int32_t giii_cam_close(int32_t cam);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_cam_copy": {
+      "kind": "function",
+      "decl": "int32_t giii_cam_copy(int32_t cam,int32_t frame,const giii_cam_copy_t*req);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_cam_copy_t": {
+      "kind": "typedef",
+      "decl": "typedef struct{uint32_t x,y,w,h,fmt;uint32_t dst;uint32_t cap;}giii_cam_copy_t;",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_cam_open": {
+      "kind": "function",
+      "decl": "int32_t giii_cam_open(int32_t w,int32_t h,int32_t fmt,int32_t fps);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_cam_release": {
+      "kind": "function",
+      "decl": "int32_t giii_cam_release(int32_t cam,int32_t frame);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_device_read": {
+      "kind": "function",
+      "decl": "int32_t giii_device_read(int32_t index,giii_device_t*device);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_device_t": {
+      "kind": "typedef",
+      "decl": "typedef struct{uint8_t source,nvalue,reserved[6];int64_t t_us;float value[3];char name[24],feature[32],unit[8];uint8_t tail[4];}giii_device_t;",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_event": {
+      "kind": "function",
+      "decl": "int32_t giii_event(int32_t type,int32_t a,int32_t b,int32_t handle,int64_t t_us);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_exit": {
+      "kind": "function",
+      "decl": "void giii_exit(int32_t code);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_feature_raw": {
+      "kind": "function",
+      "decl": "int32_t giii_feature_raw(const char*name,uint32_t len);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_gfx_size": {
+      "kind": "function",
+      "decl": "int32_t giii_gfx_size(int32_t which);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_gfx_submit": {
+      "kind": "function",
+      "decl": "int32_t giii_gfx_submit(const uint8_t*cmds,uint32_t len,const int32_t*sprites,uint32_t n);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_log_raw": {
+      "kind": "function",
+      "decl": "void giii_log_raw(int32_t level,const char*msg,uint32_t len);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_mic_close": {
+      "kind": "function",
+      "decl": "int32_t giii_mic_close(int32_t mic);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_mic_open": {
+      "kind": "function",
+      "decl": "int32_t giii_mic_open(int32_t rate,int32_t mode);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_mic_read": {
+      "kind": "function",
+      "decl": "int32_t giii_mic_read(int32_t mic,int16_t*pcm,int32_t samples);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_pcm_close": {
+      "kind": "function",
+      "decl": "int32_t giii_pcm_close(int32_t pcm);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_pcm_open": {
+      "kind": "function",
+      "decl": "int32_t giii_pcm_open(int32_t rate,int32_t channels);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_pcm_write": {
+      "kind": "function",
+      "decl": "int32_t giii_pcm_write(int32_t pcm,const int16_t*frames,int32_t count);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_save_read": {
+      "kind": "function",
+      "decl": "int32_t giii_save_read(const char*slot,uint32_t n,void*data,uint32_t cap);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_save_remove": {
+      "kind": "function",
+      "decl": "int32_t giii_save_remove(const char*slot,uint32_t n);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_save_write": {
+      "kind": "function",
+      "decl": "int32_t giii_save_write(const char*slot,uint32_t n,const void*data,uint32_t len);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_sensor_close": {
+      "kind": "function",
+      "decl": "int32_t giii_sensor_close(int32_t sensor);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_sensor_open": {
+      "kind": "function",
+      "decl": "int32_t giii_sensor_open(int32_t kind,int32_t hz);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_sensor_read": {
+      "kind": "function",
+      "decl": "int32_t giii_sensor_read(int32_t sensor,giii_sensor_sample_t*sample);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_sensor_sample_t": {
+      "kind": "typedef",
+      "decl": "typedef struct{uint8_t sensor,quality,flags,reserved;uint32_t missed;int64_t t_us;float v[4];}giii_sensor_sample_t;",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_sprite_create": {
+      "kind": "function",
+      "decl": "int32_t giii_sprite_create(int32_t w,int32_t h,const uint16_t*rgb565,uint32_t bytes);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_sprite_destroy": {
+      "kind": "function",
+      "decl": "int32_t giii_sprite_destroy(int32_t sprite);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_start": {
+      "kind": "function",
+      "decl": "int32_t giii_start(void);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_time_us": {
+      "kind": "function",
+      "decl": "int64_t giii_time_us(void);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_usb_close": {
+      "kind": "function",
+      "decl": "int32_t giii_usb_close(void);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_usb_mode": {
+      "kind": "function",
+      "decl": "int32_t giii_usb_mode(char*mode,uint32_t cap);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_usb_open": {
+      "kind": "function",
+      "decl": "int32_t giii_usb_open(int32_t kind);",
+      "header": "giii_wasm.h"
+    },
+    "wasm-header:giii_usb_send": {
+      "kind": "function",
+      "decl": "int32_t giii_usb_send(int32_t what,const void*data,uint32_t len);",
+      "header": "giii_wasm.h"
+    },
+    "wasm:abi_version": {
+      "kind": "wasm-import",
+      "decl": "()i",
+      "header": "giii_wasm.h"
+    },
+    "wasm:bus_close": {
+      "kind": "wasm-import",
+      "decl": "(i)i",
+      "header": "giii_wasm.h"
+    },
+    "wasm:bus_i2c": {
+      "kind": "wasm-import",
+      "decl": "(iiiiii)i",
+      "header": "giii_wasm.h"
+    },
+    "wasm:bus_open": {
+      "kind": "wasm-import",
+      "decl": "(i)i",
+      "header": "giii_wasm.h"
+    },
+    "wasm:cam_close": {
+      "kind": "wasm-import",
+      "decl": "(i)i",
+      "header": "giii_wasm.h"
+    },
+    "wasm:cam_copy": {
+      "kind": "wasm-import",
+      "decl": "(iii)i",
+      "header": "giii_wasm.h"
+    },
+    "wasm:cam_open": {
+      "kind": "wasm-import",
+      "decl": "(iiii)i",
+      "header": "giii_wasm.h"
+    },
+    "wasm:cam_release": {
+      "kind": "wasm-import",
+      "decl": "(ii)i",
+      "header": "giii_wasm.h"
+    },
+    "wasm:device_read": {
+      "kind": "wasm-import",
+      "decl": "(ii)i",
+      "header": "giii_wasm.h"
+    },
+    "wasm:exit": {
+      "kind": "wasm-import",
+      "decl": "(i)",
+      "header": "giii_wasm.h"
+    },
+    "wasm:feature": {
+      "kind": "wasm-import",
+      "decl": "(ii)i",
+      "header": "giii_wasm.h"
+    },
+    "wasm:gfx_size": {
+      "kind": "wasm-import",
+      "decl": "(i)i",
+      "header": "giii_wasm.h"
+    },
+    "wasm:gfx_submit": {
+      "kind": "wasm-import",
+      "decl": "(iiii)i",
+      "header": "giii_wasm.h"
+    },
+    "wasm:log": {
+      "kind": "wasm-import",
+      "decl": "(iii)",
+      "header": "giii_wasm.h"
+    },
+    "wasm:mic_close": {
+      "kind": "wasm-import",
+      "decl": "(i)i",
+      "header": "giii_wasm.h"
+    },
+    "wasm:mic_open": {
+      "kind": "wasm-import",
+      "decl": "(ii)i",
+      "header": "giii_wasm.h"
+    },
+    "wasm:mic_read": {
+      "kind": "wasm-import",
+      "decl": "(iii)i",
+      "header": "giii_wasm.h"
+    },
+    "wasm:pcm_close": {
+      "kind": "wasm-import",
+      "decl": "(i)i",
+      "header": "giii_wasm.h"
+    },
+    "wasm:pcm_open": {
+      "kind": "wasm-import",
+      "decl": "(ii)i",
+      "header": "giii_wasm.h"
+    },
+    "wasm:pcm_write": {
+      "kind": "wasm-import",
+      "decl": "(iii)i",
+      "header": "giii_wasm.h"
+    },
+    "wasm:save_read": {
+      "kind": "wasm-import",
+      "decl": "(iiii)i",
+      "header": "giii_wasm.h"
+    },
+    "wasm:save_remove": {
+      "kind": "wasm-import",
+      "decl": "(ii)i",
+      "header": "giii_wasm.h"
+    },
+    "wasm:save_write": {
+      "kind": "wasm-import",
+      "decl": "(iiii)i",
+      "header": "giii_wasm.h"
+    },
+    "wasm:sensor_close": {
+      "kind": "wasm-import",
+      "decl": "(i)i",
+      "header": "giii_wasm.h"
+    },
+    "wasm:sensor_open": {
+      "kind": "wasm-import",
+      "decl": "(ii)i",
+      "header": "giii_wasm.h"
+    },
+    "wasm:sensor_read": {
+      "kind": "wasm-import",
+      "decl": "(ii)i",
+      "header": "giii_wasm.h"
+    },
+    "wasm:sprite_create": {
+      "kind": "wasm-import",
+      "decl": "(iiii)i",
+      "header": "giii_wasm.h"
+    },
+    "wasm:sprite_destroy": {
+      "kind": "wasm-import",
+      "decl": "(i)i",
+      "header": "giii_wasm.h"
+    },
+    "wasm:time_us": {
+      "kind": "wasm-import",
+      "decl": "()I",
+      "header": "giii_wasm.h"
+    },
+    "wasm:usb_close": {
+      "kind": "wasm-import",
+      "decl": "()i",
+      "header": "giii_wasm.h"
+    },
+    "wasm:usb_mode": {
+      "kind": "wasm-import",
+      "decl": "(ii)i",
+      "header": "giii_wasm.h"
+    },
+    "wasm:usb_open": {
+      "kind": "wasm-import",
+      "decl": "(i)i",
+      "header": "giii_wasm.h"
+    },
+    "wasm:usb_send": {
+      "kind": "wasm-import",
+      "decl": "(iii)i",
+      "header": "giii_wasm.h"
+    }
+  }
+}

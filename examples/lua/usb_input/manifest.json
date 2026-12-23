@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../sdk/schema/package-manifest.schema.json",
+  "manifest_version": 1,
+  "id": "dev.giiicon.examples.lua.usb-input",
+  "type": "app",
+  "name": { "en": "Controller test", "ja": "コントローラーの確認" },
+  "version": "0.1.0",
+  "publisher": "giiicon-examples",
+  "sdk": { "min": "0.2.0" },
+  "runtime": "lua",
+  "entry": "main.lua",
+  "permissions": [],
+  "required_features": ["display"],
+  "resources": { "memory_min": 65536, "memory_request": 131072 },
+  "license": "MIT"
+}

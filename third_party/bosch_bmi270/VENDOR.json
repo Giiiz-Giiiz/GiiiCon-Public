@@ -1,0 +1,13 @@
+{
+  "$comment": "Vendored unmodified from upstream. `giii pins` checks these hashes; do not edit the files, update by re-vendoring. Only the bmi270_config_file[] array is used: components/giii_sensor/bmi270_blob.cmake extracts it at build time; the Bosch driver code itself is not compiled.",
+  "name": "bosch_bmi270",
+  "url": "https://github.com/boschsensortec/BMI270_SensorAPI",
+  "tag": "v2.113.0",
+  "commit": "41129fcfe39c583ee5462d79195741945d51c1fe",
+  "license": "BSD-3-Clause",
+  "used_for": "BMI270 configuration microcode (8192 bytes) that must be loaded at init",
+  "files": {
+    "LICENSE": "56df116398e0b72a12ae353d93002d29175583590283ced2c2510e3d8075546f",
+    "bmi270.c": "f6446867378bbcc90ea97ef6593555de8767ca20b799355c1b37c2cabb7b7b41"
+  }
+}

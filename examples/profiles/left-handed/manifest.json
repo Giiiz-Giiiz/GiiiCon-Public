@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "dev.giiicon.profiles.left-handed",
+  "type": "profile",
+  "name": {"en": "Left-handed", "ja": "左利き操作"},
+  "version": "1.0.0",
+  "publisher": "giiicon-samples",
+  "sdk": {"min": "0.2.0"},
+  "license": "CC0-1.0"
+}

@@ -1,0 +1,285 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Giiiz-Giiiz/GiiiCon/sdk/schema/package-manifest.schema.json",
+  "title": "GiiiCon package manifest (draft v1)",
+  "description": "Experimental draft. The container format, signing and dependency rules are decided in #8 / ADR-004; until then this schema only fixes the fields every package type needs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_version",
+    "id",
+    "type",
+    "name",
+    "version",
+    "publisher",
+    "sdk",
+    "license"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "manifest_version": {
+      "const": 1
+    },
+    "id": {
+      "description": "Reverse-DNS identifier, stable across versions.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9][a-z0-9-]*){2,}$",
+      "maxLength": 128
+    },
+    "type": {
+      "enum": [
+        "app",
+        "theme",
+        "profile",
+        "widget",
+        "asset",
+        "extension"
+      ]
+    },
+    "name": {
+      "type": "object",
+      "required": [
+        "en"
+      ],
+      "propertyNames": {
+        "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      }
+    },
+    "version": {
+      "$ref": "#/$defs/semver"
+    },
+    "publisher": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"
+    },
+    "sdk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min"
+      ],
+      "properties": {
+        "min": {
+          "$ref": "#/$defs/semver"
+        },
+        "features": {
+          "description": "Experimental feature revisions the package depends on, e.g. ble.gatt@1.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.]*@[1-9][0-9]{0,4}$",
+            "maxLength": 31
+          },
+          "maxItems": 16
+        },
+        "exact": {
+          "$ref": "#/$defs/semver",
+          "description": "Exact SDK pin for Experimental API reproducibility; old packages may omit it."
+        }
+      }
+    },
+    "runtime": {
+      "description": "Execution path; required for app/widget/extension. Values beyond native-builtin are reserved until ADR-002.",
+      "enum": [
+        "native-builtin",
+        "wasm",
+        "lua",
+        "native-elf"
+      ]
+    },
+    "entry": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "permissions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "camera",
+          "microphone",
+          "network",
+          "bluetooth",
+          "external_bus",
+          "background",
+          "shared_files",
+          "hid_output",
+          "experimental",
+          "native"
+        ]
+      }
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "description": "What the package is, one or two sentences, shown on its page. At most 240 bytes of UTF-8 per language (about 80 Japanese characters); ja falls back to en.",
+      "type": "object",
+      "required": [
+        "en"
+      ],
+      "propertyNames": {
+        "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+      }
+    },
+    "icon": {
+      "description": "Home tile image: an uncompressed BMP inside the package, at most 96x96 px; #ff00ff is transparent. Without one the tile shows the package colour and the first letter of its name.",
+      "type": "string",
+      "pattern": "^(?!/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9._/-]+\\.bmp$",
+      "maxLength": 96
+    },
+    "required_features": {
+      "description": "Features the package cannot run without (e.g. imu.gyro, ble). Missing ones are explained before launch.",
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 16,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_.]*$",
+        "maxLength": 31
+      }
+    },
+    "optional_features": {
+      "description": "Features used when present; the package must provide a fallback.",
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 16,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_.]*$",
+        "maxLength": 31
+      }
+    },
+    "resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "memory_min": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 33554432
+        },
+        "memory_request": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 33554432
+        }
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "min"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/properties/id"
+          },
+          "publisher_key": {
+            "type": "string",
+            "pattern": "^(ed25519:[0-9a-f]{32}|local:[a-z0-9._-]{1,48})$"
+          },
+          "min": {
+            "$ref": "#/$defs/semver"
+          },
+          "below": {
+            "$ref": "#/$defs/semver"
+          }
+        }
+      }
+    },
+    "background": {
+      "type": "boolean"
+    },
+    "intents": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_.]*$",
+        "maxLength": 31
+      }
+    },
+    "settings_schema": {
+      "description": "Settings the package registers in the standard Settings UI (#24); validated there.",
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "enum": [
+              "app",
+              "widget",
+              "extension"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "runtime",
+          "entry"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "enum": [
+              "theme",
+              "profile",
+              "asset"
+            ]
+          }
+        }
+      },
+      "then": {
+        "description": "Declarative packages carry no executable entry point (#23 / #24).",
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "runtime"
+              ]
+            },
+            {
+              "required": [
+                "entry"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$"
+    }
+  }
+}

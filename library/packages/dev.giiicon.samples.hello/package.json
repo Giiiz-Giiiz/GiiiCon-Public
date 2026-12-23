@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../sdk/schema/library-package.schema.json",
+  "id": "dev.giiicon.samples.hello",
+  "type": "app",
+  "publisher": "giiicon-samples",
+  "publisher_keys": [
+    "ed25519:5540ee3de4e095226605c3e8a8cf2697"
+  ],
+  "summary": {
+    "en": "Says hello: the smallest sample app."
+  },
+  "license": "CC0-1.0",
+  "maintainers": [
+    "giiicon"
+  ],
+  "releases": [
+    {
+      "version": "0.1.0",
+      "archive": "artifacts/hello-0.1.0.giii",
+      "sha256": "04650f367c10c9b977475c79e357f947951d749220c372679c86eff7ab7957f4",
+      "length": 475
+    },
+    {
+      "version": "0.2.0",
+      "archive": "artifacts/hello-0.2.0.giii",
+      "sha256": "6caacbfaa60485a659203434d726941e8516dbcdf22401ab03a06448b15c4845",
+      "length": 481
+    }
+  ]
+}

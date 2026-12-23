@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "dev.giiicon.themes.retro",
+  "type": "theme",
+  "name": {"en": "Retro", "ja": "レトロ"},
+  "version": "1.0.0",
+  "publisher": "giiicon-samples",
+  "sdk": {"min": "0.2.0"},
+  "license": "CC0-1.0"
+}

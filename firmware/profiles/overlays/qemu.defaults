@@ -1,0 +1,11 @@
+# QEMU overlay (`giii fw qemu`). Never used for images that go to a device.
+#
+# ESP-IDF's QEMU has no USB-Serial/JTAG, so the console moves to UART0.
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+# CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG is not set
+# Flash writes fail under QEMU in QIO mode (reproduced with ESP-IDF's own
+# fatfs/getting_started example), so QEMU images use DIO.
+CONFIG_ESPTOOLPY_FLASHMODE_DIO=y
+# CONFIG_ESPTOOLPY_FLASHMODE_QIO is not set
+# QEMU has no PSRAM: native apps load into internal executable RAM there.
+# CONFIG_ELF_LOADER_LOAD_PSRAM is not set

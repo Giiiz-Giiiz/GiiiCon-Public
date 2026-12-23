@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "$comment": "Twice the text size, high contrast, no motion, louder and brighter.",
+  "settings": {
+    "display.large_text": true,
+    "display.high_contrast": true,
+    "display.reduced_motion": true,
+    "display.brightness": 90,
+    "sound.volume": 80
+  }
+}

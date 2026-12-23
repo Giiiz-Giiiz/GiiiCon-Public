@@ -1,0 +1,14 @@
+{
+  "$schema": "../../sdk/schema/package-manifest.schema.json",
+  "manifest_version": 1,
+  "id": "dev.giiicon.examples.hello",
+  "type": "app",
+  "name": { "en": "Hello", "ja": "ハロー" },
+  "version": "0.1.0",
+  "publisher": "giiicon-examples",
+  "sdk": { "min": "0.1.0", "features": [] },
+  "runtime": "native-builtin",
+  "entry": "giii_app_main",
+  "permissions": [],
+  "license": "NOASSERTION"
+}

@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "name": "undeclared",
+  "actions": ["jump"],
+  "bindings": [{"input": "b", "action": "fire"}]
+}

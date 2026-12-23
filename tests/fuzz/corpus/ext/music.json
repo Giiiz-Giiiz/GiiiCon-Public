@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "contributes": [
+    {"point": "home.widget", "id": "controls", "name": {"ja": "音楽", "en": "Music"},
+     "size": "2x1", "fps": 1}
+  ]
+}

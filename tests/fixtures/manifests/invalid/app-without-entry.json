@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "dev.giiicon.tests.no-entry",
+  "type": "app",
+  "name": { "en": "No entry" },
+  "version": "1.0.0",
+  "publisher": "giiicon-tests",
+  "sdk": { "min": "0.1.0" },
+  "license": "MIT"
+}

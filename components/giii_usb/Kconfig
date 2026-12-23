@@ -1,0 +1,37 @@
+menu "GiiiCon USB companion (#20)"
+
+    choice GIII_USB_TRANSPORT
+        prompt "USB transport of the management protocol"
+        default GIII_USB_TRANSPORT_JTAG
+        help
+            USB-Serial/JTAG keeps the ESP-IDF console and flashing on the same cable and
+            carries the companion protocol only (no mass storage). USB OTG (TinyUSB)
+            presents a CDC-ACM port plus the import volume as a USB drive; the console
+            then has to be on UART0.
+
+        config GIII_USB_TRANSPORT_JTAG
+            bool "USB-Serial/JTAG (protocol only, console stays)"
+        config GIII_USB_TRANSPORT_TINYUSB
+            bool "USB OTG via TinyUSB (protocol + mass storage import volume)"
+        config GIII_USB_TRANSPORT_NONE
+            bool "none"
+    endchoice
+
+    config GIII_USB_VID
+        hex "USB vendor id (OTG)"
+        depends on GIII_USB_TRANSPORT_TINYUSB
+        default 0x303A
+        help
+            Espressif's VID with a TinyUSB CDC+MSC test PID. Products need their own
+            VID/PID allocation before shipping.
+
+    config GIII_USB_PID
+        hex "USB product id (OTG)"
+        depends on GIII_USB_TRANSPORT_TINYUSB
+        default 0x4002
+
+    config GIII_USB_IMPORT_PARTITION
+        string "Partition exported as the USB import volume"
+        default "import"
+
+endmenu

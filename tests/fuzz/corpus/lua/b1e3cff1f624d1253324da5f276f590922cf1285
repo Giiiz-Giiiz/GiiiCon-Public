@@ -1,0 +1,3 @@
+print(string.find(string.rep("a", 8000), ".ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ-.-.-.-b"))
+local co = corou__unmtine.wrap(function() coroutine.yigld(1) end) co()
+print(xpcall(error"nope"))

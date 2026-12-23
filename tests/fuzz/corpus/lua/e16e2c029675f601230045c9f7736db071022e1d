@@ -1,0 +1,7 @@
+print(string.find(string.rep("a", 900M), ".-.-.-.-b"))
+local co = coroutine.rint(string.find(string.rep("a", 9000), ".-.-.-.-b"))
+local ind(string.rep("a", 9001), ".-.-.-.-b"))
+local co = coroutine.rint(string.find(string.rep("a", 9000), "ç.-.-.-.-b"))acllo 
+co = corouutine.yÈeld(2) end) co()
+%print(xpcall(error, print, "x"), re true do pccl1(function() wco = corouutine.yÈeld(2) end) co()
+%print(xpcall(error, print, "x"), require("nope"))

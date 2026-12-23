@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://giiicon.dev/schema/library-package.schema.json",
+  "title": "GiiiCon official library: package entry (library/packages/<id>/package.json)",
+  "description": "Edited by people and reviewed in pull requests; `giii index build` turns it into signed device metadata (#19).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "publisher",
+    "publisher_keys",
+    "summary",
+    "license",
+    "maintainers",
+    "releases"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9][a-z0-9-]*){2,}$",
+      "maxLength": 64
+    },
+    "type": {
+      "enum": [
+        "app",
+        "theme",
+        "profile",
+        "widget",
+        "asset",
+        "extension"
+      ]
+    },
+    "publisher": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "publisher_keys": {
+      "description": "Keys allowed to sign this package. Adding one is a publisher migration and needs the old key's owner to agree in the PR (#6).",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^ed25519:[0-9a-f]{32}$"
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "en"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "en": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "ja": {
+          "type": "string",
+          "maxLength": 160
+        }
+      }
+    },
+    "description": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "en": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "ja": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "license": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "homepage": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "source": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "categories": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "string",
+        "maxLength": 24
+      }
+    },
+    "maintainers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "maxLength": 39
+      }
+    },
+    "icon": {
+      "type": "object",
+      "required": [
+        "file",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^[a-z0-9_.-]+\\.png$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "releases": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "version",
+          "sha256",
+          "length"
+        ],
+        "oneOf": [
+          {
+            "required": [
+              "archive"
+            ]
+          },
+          {
+            "required": [
+              "url"
+            ]
+          }
+        ],
+        "properties": {
+          "version": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "length": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 33554432
+          },
+          "archive": {
+            "description": "Path inside library/ (small packages).",
+            "type": "string",
+            "pattern": "^artifacts/[a-z0-9_.-]+\\.giii$"
+          },
+          "url": {
+            "description": "External release asset; only the pinned bytes are accepted.",
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "reviewed": {
+            "description": "Staff ran it on hardware (shown apart from 'signed').",
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      }
+    },
+    "$comment": {
+      "type": "string"
+    }
+  }
+}

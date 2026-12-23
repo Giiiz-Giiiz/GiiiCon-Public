@@ -1,0 +1,115 @@
+name: release
+
+# Builds the firmware in the pinned ESP-IDF container and publishes a GitHub
+# Release for a version tag (vX.Y.Z, matching firmware/os-version.json).
+# Until ADR-006 provides the official OS key, every set is signed with the
+# published DEVELOPMENT key: fine for flashing over USB, but the release
+# profile refuses OTA images signed with it. Releases are marked pre-release.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to (re)build and publish, e.g. v0.1.000"
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  UV_VERSION: "0.8.17"
+  TAG: ${{ inputs.tag || github.ref_name }}
+
+jobs:
+  firmware:
+    name: firmware (${{ matrix.profile }})
+    runs-on: ubuntu-24.04
+    container: docker.io/espressif/idf:v5.5.4@sha256:b9f2d6ea1c19e0c9f7959bdb74a9e3c775642f9d0f3b841937c5fa3363db892b
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [development, hardware-test, release]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.TAG }}
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          version: ${{ env.UV_VERSION }}
+      - run: git config --global --add safe.directory '*'
+      - name: Tag must match firmware/os-version.json
+        run: |
+          want="v$(python3 -c 'import json;print(json.load(open("firmware/os-version.json"))["version"])')"
+          test "$TAG" = "$want" || { echo "tag $TAG does not match os-version.json ($want)"; exit 1; }
+      - name: Verify the container is the pinned ESP-IDF
+        run: |
+          . "$IDF_PATH/export.sh" > /dev/null
+          uv run --project tools giii pins --check-env
+      - name: Build and package the release set
+        run: |
+          . "$IDF_PATH/export.sh" > /dev/null
+          uv run --project tools giii fw build --profile ${{ matrix.profile }}
+          uv run --project tools giii os release --profile ${{ matrix.profile }} \
+            --out dist/${{ matrix.profile }}
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: release-${{ matrix.profile }}
+          path: dist/${{ matrix.profile }}/
+
+  publish:
+    name: publish GitHub Release
+    needs: firmware
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          pattern: release-*
+          path: sets
+      - name: Collect assets (one name per file, one checksum list)
+        run: |
+          mkdir -p assets
+          for set in sets/release-*; do
+            profile="${set#sets/release-}"
+            for f in "$set"/*; do
+              case "$(basename "$f")" in
+                giiicon-*) cp "$f" assets/ ;;
+                SHA256SUMS|RECOVERY.md) ;;
+                *) cp "$f" "assets/${profile}-$(basename "$f")" ;;
+              esac
+            done
+          done
+          cp sets/release-release/RECOVERY.md assets/RECOVERY.md
+          (cd assets && sha256sum * > SHA256SUMS)
+          ls -l assets
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.TAG }}
+          path: src
+          sparse-checkout: docs/releases
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # docs/releases/<tag>.md, when the tag has one; otherwise the generic text
+          if [ -f "src/docs/releases/$TAG.md" ]; then
+            cp "src/docs/releases/$TAG.md" notes.md
+            gh release create "$TAG" assets/* --repo "$GITHUB_REPOSITORY" \
+              --title "GiiiCon OS ${TAG#v}" --notes-file notes.md --prerelease --verify-tag
+            exit 0
+          fi
+          cat > notes.md <<EOF
+          GiiiCon OS ${TAG#v}（プレビュー）
+
+          - 書込み: \`esptool --chip esp32s3 write_flash 0x0 giiicon-<version>-<profile>-factory.bin\`
+          - profile: development（日常の開発）/ hardware-test（実機計測）/ release（配布候補）
+          - 全ての .gos は公開済みの開発用鍵で署名（公式 OS 鍵は ADR-006 で未確定）。release profile はこの鍵の OTA を受け付けない。
+          - 実機での試験はまだ実施していない（docs/status.md、tests/hardware/registry.json）。
+          EOF
+          gh release create "$TAG" assets/* --repo "$GITHUB_REPOSITORY" \
+            --title "GiiiCon OS ${TAG#v}" --notes-file notes.md --prerelease --verify-tag

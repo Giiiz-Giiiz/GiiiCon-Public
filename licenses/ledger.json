@@ -1,0 +1,93 @@
+{
+  "$comment": "ライセンス台帳。SBOM 生成時、ビルドに含まれる第三者コンポーネント（sbom.yml を持つもの・managed component）がここに無いと `giii sbom` は失敗する。ESP-IDF 本体由来のコンポーネントは esp_idf_default を使う。",
+  "project": {
+    "name": "GiiiCon",
+    "license": "NOASSERTION",
+    "note": "GiiiCon 本体・SDK・サンプルのライセンスは未決定（#2 / #30）。決定までは NOASSERTION と記録する。"
+  },
+  "esp_idf_default": {
+    "license": "Apache-2.0",
+    "copyright": "Espressif Systems (Shanghai) CO LTD"
+  },
+  "components": {
+    "freertos": {
+      "license": "MIT",
+      "note": "FreeRTOS-Kernel (Amazon) + Espressif の変更。ESP-IDF 側の追加ファイルは Apache-2.0。"
+    },
+    "mbedtls": {
+      "license": "Apache-2.0 OR GPL-2.0-or-later",
+      "note": "GiiiCon は Apache-2.0 の選択肢で利用する。"
+    },
+    "newlib": {
+      "license": "NOASSERTION",
+      "note": "esp_libc（newlib / picolibc 由来）。ファイル毎に BSD 系の複数ライセンス。配布時は newlib COPYING.NEWLIB を同梱する。"
+    },
+    "lwip": {
+      "license": "BSD-3-Clause"
+    },
+    "fatfs": {
+      "license": "LicenseRef-FatFs",
+      "note": "ChaN FatFs の 1 条項 BSD 形式ライセンス"
+    },
+    "console": {
+      "license": "Apache-2.0 AND BSD-3-Clause",
+      "note": "argtable3 は BSD-3-Clause"
+    },
+    "http_parser": {
+      "license": "MIT"
+    },
+    "wpa_supplicant": {
+      "license": "BSD-3-Clause"
+    },
+    "rt": {
+      "license": "Apache-2.0"
+    },
+    "openthread": {
+      "license": "BSD-3-Clause"
+    }
+  },
+  "vendored": {
+    "monocypher": {
+      "license": "BSD-2-Clause OR CC0-1.0",
+      "note": "GiiiCon uses it under BSD-2-Clause; notice in third_party/monocypher/LICENCE.md"
+    },
+    "bosch_bmi270": {
+      "license": "BSD-3-Clause",
+      "note": "BMI270 config microcode only (extracted from bmi270.c at build time); notice in third_party/bosch_bmi270/LICENSE"
+    },
+    "esp32-camera": {
+      "license": "Apache-2.0",
+      "note": "GC0308 / LCD_CAM camera driver subset (third_party/esp32-camera, unmodified); NOTICE: none upstream, licence text in LICENSE"
+    },
+    "tinyusb": {
+      "license": "MIT",
+      "note": "USB device stack subset (third_party/tinyusb, unmodified): CDC-ACM, MSC, DWC2 port; licence text in LICENSE"
+    },
+    "wamr": {
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "note": "WebAssembly Micro Runtime 2.4.5 subset (third_party/wamr, unmodified), including Darwin platform and AArch64 native/host-call assembly at the same locked commit; licence and ATTRIBUTIONS.md included"
+    },
+    "lua": {
+      "license": "MIT",
+      "note": "Lua 5.4.7 core and safe standard libraries (third_party/lua, unmodified); licence text at the end of lua.h. components/lua/lstrlib_budget.c is a marked derivative of lstrlib.c"
+    },
+    "elf_loader": {
+      "license": "Apache-2.0",
+      "note": "Espressif ELF loader subset (third_party/elf_loader, unmodified): core, adapters, Xtensa relocations; licence text in license.txt"
+    }
+  },
+  "assets": {
+    "shinonome-12": {
+      "license": "LicenseRef-PublicDomain-Shinonome",
+      "note": "Built-in 12 px font (assets/fonts/giii-12.gft) generated from Shinonome; see assets/fonts/SOURCE.json"
+    },
+    "shinonome-sample-themes": {
+      "license": "LicenseRef-PublicDomain-Shinonome",
+      "note": "Sample theme fonts (examples/themes/*/fonts: 16 px and bold 12 px) generated from Shinonome; see examples/themes/FONTS.json. The 16 px font is also embedded in firmware for Shell accessibility; the bold 12 px font remains package-only"
+    },
+    "sample-theme-artwork": {
+      "license": "CC0-1.0",
+      "note": "Sample theme images and sounds (examples/themes) drawn by examples/themes/generate.py; no third-party artwork"
+    }
+  }
+}

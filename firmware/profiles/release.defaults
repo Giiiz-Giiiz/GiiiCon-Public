@@ -1,0 +1,17 @@
+# Release candidate build. Measurement output is impossible here (Kconfig +
+# #error), and production keys / Secure Boot / flash encryption are NOT enabled:
+# signing happens in a separate protected job, eFuse policy waits for ADR-006.
+CONFIG_GIII_PROFILE_RELEASE=y
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+CONFIG_COMPILER_OPTIMIZATION_ASSERTIONS_SILENT=y
+CONFIG_BOOTLOADER_LOG_LEVEL_WARN=y
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+CONFIG_ESP_SYSTEM_PANIC_PRINT_REBOOT=y
+# USB OTG (TinyUSB): companion protocol on CDC-ACM + the import volume as a USB drive (#20).
+# The PHY then belongs to OTG, so the console moves to UART0.
+CONFIG_GIII_USB_TRANSPORT_TINYUSB=y
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+# Release never trusts the development OS key (#28). The official key is set by the
+# protected release job (CONFIG_GIII_OTA_OFFICIAL_KEY); until then only owner keys work.
+# CONFIG_GIII_OTA_TRUST_DEV_KEY is not set

@@ -1,0 +1,179 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Pull request jobs are read-only and never receive secrets (signing keys live
+# in a separate, protected release workflow once ADR-006 defines them).
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_VERSION: "0.8.17"
+
+jobs:
+  host:
+    name: host checks (fake backend)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          version: ${{ env.UV_VERSION }}
+      - name: Install host toolchain
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ninja-build clang-18 lld-18 clang-format-18 clang-tidy-18
+      - name: Python tools (locked)
+        run: uv sync --project tools --locked
+      - name: Dependency pins / forbidden deps / workflow policy
+        run: uv run --project tools giii pins
+      - name: Package manifest schema
+        run: uv run --project tools giii schema
+      - name: Public SDK ABI diff
+        run: uv run --project tools giii abi check
+      - name: Public SDK ABI against PR base
+        if: github.event_name == 'pull_request'
+        env:
+          ABI_BASE: ${{ github.event.pull_request.base.sha }}
+        run: uv run --project tools giii abi check --base-ref "$ABI_BASE"
+      - name: Format (C / Python)
+        run: |
+          git ls-files '*.c' '*.h' '*.cpp' ':!third_party' | xargs clang-format-18 --dry-run -Werror
+          uv run --project tools ruff format --check tools tests/tools
+      - name: Lint (Python)
+        run: uv run --project tools ruff check tools tests/tools
+      - name: Host build + unit tests (ASan/UBSan)
+        run: |
+          cmake -S . -B build/host -G Ninja
+          cmake --build build/host
+          ctest --test-dir build/host --output-on-failure --output-junit ../junit-host.xml
+      - name: Python tool tests (including template simulator flow)
+        env:
+          GIII_WASM_CC: clang-18
+        run: uv run --project tools pytest -c tools/pyproject.toml --junitxml=build/junit-tools.xml
+      - name: Static analysis (clang-tidy)
+        run: |
+          git ls-files 'components/*.c' 'sdk/*.c' 'examples/*.c' \
+            | grep -v '_esp\.c$' | grep -v '^examples/wasm/' | grep -v '^components/lua/' | grep -v '^sdk/native/template/' | grep -v '^sdk/templates/' | grep -v '^sdk/src/native_host.c$' \
+            | xargs clang-tidy-18 -p build/host --warnings-as-errors='*'
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: junit-host
+          path: build/junit-*.xml
+
+  fuzz:
+    name: fuzz parsers (60 s each)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install clang + libFuzzer runtime
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ninja-build clang-18 libclang-rt-18-dev
+      - name: Build and run libFuzzer targets
+        run: |
+          cmake -S tests/fuzz -B build/fuzz -G Ninja -DCMAKE_C_COMPILER=clang-18
+          cmake --build build/fuzz
+          for t in json manifest package hid input_profile wav jobs ble usbproto index lua native_elf ota theme profile ext usbdesc hwprofile; do
+            mkdir -p build/fuzz/corpus_$t
+            build/fuzz/fuzz_$t -max_total_time=60 build/fuzz/corpus_$t tests/fuzz/corpus/$t
+          done
+
+  firmware:
+    name: firmware (${{ matrix.profile }})
+    runs-on: ubuntu-24.04
+    container: docker.io/espressif/idf:v5.5.4@sha256:b9f2d6ea1c19e0c9f7959bdb74a9e3c775642f9d0f3b841937c5fa3363db892b
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [development, hardware-test, release]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          version: ${{ env.UV_VERSION }}
+      - run: git config --global --add safe.directory '*'
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ccache
+          key: ccache-${{ matrix.profile }}-${{ hashFiles('toolchain.lock.json', 'firmware/**') }}
+          restore-keys: ccache-${{ matrix.profile }}-
+      - name: Verify the container is the pinned ESP-IDF
+        run: |
+          . "$IDF_PATH/export.sh" > /dev/null
+          uv run --project tools giii pins --check-env
+      - name: Build, budget, profile policy, SBOM
+        env:
+          IDF_CCACHE_ENABLE: "1"
+        run: |
+          export CCACHE_DIR="$HOME/.cache/ccache"
+          . "$IDF_PATH/export.sh" > /dev/null
+          uv run --project tools giii fw build --profile ${{ matrix.profile }}
+      - name: Component lock must not drift
+        run: git diff --exit-code firmware/dependencies.lock
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: firmware-${{ matrix.profile }}
+          path: build/fw-${{ matrix.profile }}/artifacts/
+
+  reproducibility:
+    name: reproducible without cache (${{ matrix.profile }})
+    needs: firmware
+    runs-on: ubuntu-24.04
+    container: docker.io/espressif/idf:v5.5.4@sha256:b9f2d6ea1c19e0c9f7959bdb74a9e3c775642f9d0f3b841937c5fa3363db892b
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [development, hardware-test, release]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          version: ${{ env.UV_VERSION }}
+      - run: git config --global --add safe.directory '*'
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: firmware-${{ matrix.profile }}
+          path: cached-build
+      - name: Clean build without ccache and compare
+        env:
+          IDF_CCACHE_ENABLE: "0"
+        run: |
+          . "$IDF_PATH/export.sh" > /dev/null
+          uv run --project tools giii fw build --clean --profile ${{ matrix.profile }}
+          uv run --project tools giii fw compare cached-build/giii-build.json \
+            build/fw-${{ matrix.profile }}/artifacts/giii-build.json
+
+  report:
+    name: test report
+    needs: [host, firmware]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          version: ${{ env.UV_VERSION }}
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: junit-host
+          path: junit
+      - name: Summarise CI vs hardware tests
+        run: |
+          uv run --project tools giii tests report \
+            --junit host=junit/junit-host.xml --junit host=junit/junit-tools.xml \
+            --out report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"

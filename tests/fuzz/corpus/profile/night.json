@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "$comment": "Dim, quiet and warm for the evening. Needs the Retro theme (a dependency).",
+  "settings": {
+    "display.brightness": 25,
+    "sound.volume": 15,
+    "display.reduced_motion": true,
+    "power.dim_after_s": 15,
+    "shell.theme": "dev.giiicon.themes.retro"
+  }
+}

@@ -1,0 +1,7 @@
+[build]
+target = "wasm32-unknown-unknown"
+
+[target.wasm32-unknown-unknown]
+# small stack and a bounded memory: the OS budget is the app's manifest memory_request
+rustflags = ["-C", "link-arg=-zstack-size=16384", "-C", "link-arg=--initial-memory=131072",
+             "-C", "link-arg=--max-memory=262144", "-C", "target-feature=-simd128,-reference-types,-multivalue"]

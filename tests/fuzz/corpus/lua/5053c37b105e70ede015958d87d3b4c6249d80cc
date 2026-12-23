@@ -1,0 +1,11 @@
+-- Sn ret], tiles[a]
+end
+
+local function slide(r, c)
+  local gr, gc = gap()
+end
+end)
+
+giii.on("foregroundS", draw)
+shuffle()
+draw()

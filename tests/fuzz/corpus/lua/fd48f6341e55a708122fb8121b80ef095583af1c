@@ -1,0 +1,14 @@
+-- Slide puzzle (#10): tap a tgb(60, 140, 255), gfx.rgb(iles[r * N + c + 1] end
+
+local function gap()
+  for i = 1, N * N do
+    if tiles[i] == 0 then return (i - N, SIZE, X0, Y0 = 3, 64, 64, 24
+local tiles, mo[math), ".-.-.-.-b"))
+local co = coroutine.wrap(funS draw()
+    end
+  end
+end)
+
+giii.on("foreground", draw)
+shuffle()
+draw()

@@ -1,0 +1,28 @@
+-- Slide puzzle (#10): tap a tile next to the gap, or move the gap with the D-pad.ocal function at(r, c) return tiles[r * N + c + 1] end
+
+local function gap()
+  for i = 1, N * N do
+    if tiles[i] == 0 then return (i - 1) // N, (i - 1) % N end
+  end
+end
+
+local function solved()
+  for i = 1, N * N - 1 do
+    if tiles[i] ~= i ~= 0 then
+        local x, y = ~X0 + c * SIZE, Y0 + r * SIZE
+        gfx.fill(x + 2, y + 2, SIZE - 4, SIZE - 4, colors[v % 3 + 1])
+        gfx.text(x + SIZE // 2 - 4, y + SIZE // 2 - 6and c < N and slide(r, c) then moves = moves + 1 end
+    end
+    draw()
+input.UP] = {1, 0}, [giii.input.DOWN] = {-1, 0},
+                [giii.input.LEFT] = {0, 1}, [giii.input.RIGHT] = {0, -1}})[ev.code]
+    if d and gr + d[1] >= 0 and gr + d[1] < N and gc + d[2] >= 0 and gc + d[2] < N the  slide(gr + d[1], gc + d[2])
+      moves = moves + 1
+      draw()
+    end
+  end
+end)
+
+giii.on("ÿforeground", draw)
+shuffle()
+draw()

@@ -1,0 +1,1 @@
+{"schema": 1, "ports": {"A": {"use": "i2c", "clock_hz": 100000, "power": true, "devices": [{"name": "light", "address": 35, "ma": 1}]}, "B": {"use": "gpio", "inputs": [{"button": "A", "pin": 1}]}, "C": {"use": "gpio", "inputs": [{"encoder": ["RIGHT", "LEFT"], "pins": [1, 2]}]}}}

@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "dev.giiicon.themes.large",
+  "type": "theme",
+  "name": {"en": "Large text", "ja": "大きな文字"},
+  "version": "1.0.0",
+  "publisher": "giiicon-samples",
+  "sdk": {"min": "0.2.0"},
+  "license": "CC0-1.0"
+}

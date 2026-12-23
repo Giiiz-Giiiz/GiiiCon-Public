@@ -1,0 +1,19 @@
+menu "GiiiCon OS updates (#28)"
+
+    config GIII_OTA_TRUST_DEV_KEY
+        bool "Trust the development OS key"
+        default y
+        help
+            The development OS key's private half comes from a published seed
+            (`giii os devkey`): anyone can sign OS images with it. Only development and
+            hardware-test builds trust it; release must not (`giii profiles` checks).
+
+    config GIII_OTA_OFFICIAL_KEY
+        string "Official OS public key (64 hex characters, empty: none)"
+        default ""
+        help
+            The OS maintainers' Ed25519 public key. The private half never enters the
+            repository or CI logs (ADR-006). Without it, a release build takes only
+            images signed with an owner key the owner added on the device.
+
+endmenu

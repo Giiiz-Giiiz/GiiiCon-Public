@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "dev.giiicon.tests.bad-version",
+  "type": "asset",
+  "name": { "en": "Bad version" },
+  "version": "1.0",
+  "publisher": "giiicon-tests",
+  "sdk": { "min": "0.1.0" },
+  "license": "MIT"
+}

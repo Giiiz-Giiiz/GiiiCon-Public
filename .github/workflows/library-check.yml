@@ -1,0 +1,31 @@
+name: library-check
+
+# Pull requests that add or change official library entries (#19). Untrusted:
+# read-only token, no secrets, no signing. Publishing is library-publish.yml.
+on:
+  pull_request:
+    paths: ["library/**", "sdk/schema/**", "tools/src/giii_tools/index.py"]
+
+permissions:
+  contents: read
+
+env:
+  UV_VERSION: "0.8.17"
+
+jobs:
+  check:
+    name: schema, artifacts, signatures, dependencies
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          version: ${{ env.UV_VERSION }}
+      - name: Python tools (locked)
+        run: uv sync --project tools --locked
+      - name: Check every entry (downloads external release assets, pinned by hash)
+        run: uv run --project tools giii index check --online
+      - name: Archives open and verify like on the device
+        run: |
+          for f in library/artifacts/*.giii; do uv run --project tools giii verify "$f"; done
+      # Running each package in the simulator joins here once the runtimes exist (#9 / #10 / #11).

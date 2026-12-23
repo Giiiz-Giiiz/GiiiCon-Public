@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "$comment": "A 16 px font, tall rows and big icons on Home; strong contrast.",
+  "colors": {
+    "background": "#000814",
+    "surface": "#001d3d",
+    "text": "#ffffff",
+    "subtext": "#c8d6e5",
+    "accent": "#ffc300",
+    "danger": "#ff6b6b",
+    "on": "#2ecc71",
+    "button": "#ffc300",
+    "button_text": "#000000",
+    "focus": "#ffc300"
+  },
+  "spacing": {"row": 52, "padding": 10},
+  "corner": 6,
+  "typography": {"font": "fonts/giii-16.gft"},
+  "icons": {"app": "images/app.bmp"},
+  "animation": {"transition": "slide", "ms": 200},
+  "layout": {"home": "large", "separators": false}
+}

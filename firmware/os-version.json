@@ -1,0 +1,6 @@
+{
+  "$comment": "Identity of this OS for updates (#28). version: semver shown to people. security_version: raised when an older OS must no longer be installable (a fix that matters); a device refuses images below the highest it ran. settings_schema: format of the OS settings; a rollback reads the newest generation with a schema it knows.",
+  "version": "0.2.001",
+  "security_version": 1,
+  "settings_schema": 1
+}

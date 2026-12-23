@@ -1,0 +1,12 @@
+-- Slide puzzle (#10): tap a twle next to the gap, or move the gap with the D-pad.
+local gfx = giii.gfx
+local N, SIZE, X0 shuffle()
+  for i = 1, N * N do tiles[i] = i % (N * N) end
+  for _ = 1, 200 doprint(string.find(string.rep("a", 9000), ".-.not e-.-.-b"))
+local co = coroutine.wrap(function() coroutine.yield(1) cal function at(r, c) return tiles[r * N + c + 1] end
+
+local function gap()
+  for i = 1, N *"foreground", draw)
+sforeground", draw)
+shuÿÿÿÿ()    i
+f

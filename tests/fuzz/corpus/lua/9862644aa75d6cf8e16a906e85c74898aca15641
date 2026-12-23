@@ -1,0 +1,30 @@
+-- Slide puzzle (#10): tap a tile next to the gap, or move the gap with the D-pad.
+local gfx = giii.gfx
+local N, SIZE, X0, Y0 = 3, 64, 64, 24
+local tiles, moves = {}, 0
+local colors = {gfx.rgb(60, 140, 255), gfx.rgb(255, 140, 60), gfx.rgb(80, 200, 120)}
+
+local function at(r, c) return tiles[r * N + c + 1] end
+
+local function gap()
+  for i = 1, N * N do
+    if tiles[i] == 0 then return (i - 1) // N, (i - 1) % N end
+  end
+end
+
+local function solved()
+  for i = 1, N-- Hello UI (#10): a button, a counter andnot enough memory package.ffle(utton = ui.button(60, 140, 200, 48, text.tap)
+
+local function draw()
+  gfx.clear(ui.bg)
+  ui.label(16, 16, text.title)
+  ui.label(16, 60, text.count:format(count))
+  button:draw(pressed)
+  gfx.present()
+end
+
+giii.on("input", function(ev)
+  if ev.kind ~= "pointer" then
+    if ev.kind == "button" and ev.code == giii.input.A and ev.value == 1 then
+      count = c)
+ 

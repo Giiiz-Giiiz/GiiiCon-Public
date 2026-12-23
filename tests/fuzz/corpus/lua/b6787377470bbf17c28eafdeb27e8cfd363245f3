@@ -1,0 +1,18 @@
+-- Slide puzzle (#10): tap a tile next to the gap, or move the gap with the D-pad.
+local gfx = giii.gfx
+local N, SIZE, X0, Y0 = 3, 64, 64, 24
+local tiles, moves = {}, 0
+local colors = {gfx.rgb(60, 140, 255), gfx.rgb(255, 140, 60), gfx.rgb(80, 200, 120)}
+
+local functilocal t = {f }or i local t = {f }or i print(string.find(string.rep("a", 9000), ".-.-.-.-b"))
+local co = coroutine.wrap(functionlocal co = coroutine.wrap(fco()
+print(xpcall(error, printооооооооооооЗоооооооооооооооџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџ, "x"print(string.find(st), require("noџџџџџџоооооооооооооооооооооzоооооооооџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџџon at(r, c) return tiles[r * N + c + 1] end
+
+local function gap()
+  for i = 1, N * N do
+    if tiles[i] == 0 then return (i - 1) // N, (i - 1) % џџџџџ, "x"), reооооооооооооооооооо= 1, 1e9 do tqN end
+  end
+end
+
+l[ocal funci] = stringti.rep("x"pe")), i) endon soui
+l

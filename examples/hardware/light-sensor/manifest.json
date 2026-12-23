@@ -1,0 +1,13 @@
+{
+  "$schema": "../../../sdk/schema/package-manifest.schema.json",
+  "manifest_version": 1,
+  "id": "dev.giiicon.hardware.light-sensor",
+  "type": "profile",
+  "name": { "en": "Light sensor on Port A", "ja": "Port A の照度センサー" },
+  "version": "0.1.0",
+  "publisher": "giiicon-examples",
+  "sdk": { "min": "0.2.0" },
+  "permissions": [],
+  "dependencies": [{"id": "dev.giiicon.drivers.bh1750", "min": "0.1.0", "below": "1.0.0"}],
+  "license": "MIT"
+}

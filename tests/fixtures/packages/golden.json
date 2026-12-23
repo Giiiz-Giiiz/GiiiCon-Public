@@ -1,0 +1,79 @@
+{
+  "hello-feature-mismatch.giii": {
+    "entries": 2,
+    "id": "dev.giiicon.tests.hello",
+    "key": "ed25519:56475aa75463474c0285df5dbf2bcab7",
+    "sha256": "809822946ce80713a04be059b3bfe491be08e1bb8c53444a2b6f96ea195e914c",
+    "version": "0.1.0"
+  },
+  "hello-needs-gps.giii": {
+    "entries": 2,
+    "id": "dev.giiicon.tests.hello",
+    "key": "ed25519:56475aa75463474c0285df5dbf2bcab7",
+    "sha256": "9c722ed3266a5d4b03568e8e167c438225193388012c4d4efd5499465117a1c4",
+    "version": "0.1.2"
+  },
+  "hello-needs-sdk9.giii": {
+    "entries": 2,
+    "id": "dev.giiicon.tests.hello",
+    "key": "ed25519:56475aa75463474c0285df5dbf2bcab7",
+    "sha256": "9040b8ca6ff8b30feb26235e577fb6cf6e6a088573123e82f118459a4f2cf429",
+    "version": "0.1.1"
+  },
+  "hello-otherkey.giii": {
+    "entries": 2,
+    "id": "dev.giiicon.tests.hello",
+    "key": "ed25519:24f6ed6acbfe1009c030d7ca567c33ca",
+    "sha256": "c63175980d21c65c7244317f147a21ed0ec4d15eab7964a79c658307aa841700",
+    "version": "0.3.0"
+  },
+  "hello-sdk-pinned.giii": {
+    "entries": 2,
+    "id": "dev.giiicon.tests.hello",
+    "key": "ed25519:56475aa75463474c0285df5dbf2bcab7",
+    "sha256": "50339cc2e728089c1d8d3c329f093071591c138e284d01cbc3b83f1e52b198d2",
+    "version": "0.1.0"
+  },
+  "hello-signed.giii": {
+    "entries": 2,
+    "id": "dev.giiicon.tests.hello",
+    "key": "ed25519:56475aa75463474c0285df5dbf2bcab7",
+    "sha256": "f5753d05ba62ddecd011b6de6e09a82a842db5f28c2a1ba18e1bd29311b3741a",
+    "version": "0.1.0"
+  },
+  "hello-unsigned.giii": {
+    "entries": 2,
+    "id": "dev.giiicon.tests.hello",
+    "key": "",
+    "sha256": "3a93b5903e37dc560d953a1f21f316ea211be9eca5de892a705644f25b223914",
+    "version": "0.1.0"
+  },
+  "hello-v2-signed.giii": {
+    "entries": 3,
+    "id": "dev.giiicon.tests.hello",
+    "key": "ed25519:56475aa75463474c0285df5dbf2bcab7",
+    "sha256": "cbeade1d3ec0ef05a046a1ce4177ddc40564218a7a128cf709dd89911650bacb",
+    "version": "0.2.0"
+  },
+  "native-signed.giii": {
+    "entries": 1,
+    "id": "dev.giiicon.tests.native",
+    "key": "ed25519:56475aa75463474c0285df5dbf2bcab7",
+    "sha256": "c402116fb7b30a22347e94cefb6d58a34a73ed336f89a72f7274af5e16ac742b",
+    "version": "0.1.0"
+  },
+  "profile-needs-theme.giii": {
+    "entries": 1,
+    "id": "dev.giiicon.tests.night",
+    "key": "ed25519:56475aa75463474c0285df5dbf2bcab7",
+    "sha256": "6422b30038b0558642890f5f353e700de27311b7663d8c0ea4fe0d1737e4563d",
+    "version": "1.0.0"
+  },
+  "theme-signed.giii": {
+    "entries": 1,
+    "id": "dev.giiicon.tests.retro",
+    "key": "ed25519:56475aa75463474c0285df5dbf2bcab7",
+    "sha256": "5d717a63d53ad41f9fd463499e9b669da112d685b63cbbaa24b35574f1bcaae4",
+    "version": "1.0.0"
+  }
+}

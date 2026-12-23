@@ -1,0 +1,2 @@
+# Upstream options (sensor selection, SCCB, task placement) from the vendored driver.
+rsource "../../third_party/esp32-camera/Kconfig"

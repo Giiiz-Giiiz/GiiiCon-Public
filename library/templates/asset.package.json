@@ -1,0 +1,26 @@
+{
+  "$schema": "../../sdk/schema/library-package.schema.json",
+  "id": "com.example.yourname.thing",
+  "publisher": "your name or group",
+  "publisher_keys": [
+    "ed25519:<giii keygen が表示する鍵 ID>"
+  ],
+  "summary": {
+    "en": "One line, at most 160 characters.",
+    "ja": "160 文字以内の 1 行の説明"
+  },
+  "license": "MIT",
+  "maintainers": [
+    "your-github-handle"
+  ],
+  "releases": [
+    {
+      "version": "1.0.0",
+      "url": "https://github.com/you/thing/releases/download/v1.0.0/thing-1.0.0.giii",
+      "sha256": "<sha256sum の値>",
+      "length": 1234
+    }
+  ],
+  "type": "asset",
+  "$comment": "アセット: フォント・音・画像。出典とライセンスを description に書く。"
+}

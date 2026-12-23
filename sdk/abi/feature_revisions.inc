@@ -1,0 +1,12 @@
+/* Public feature revisions. Kept in sync with features.json by ABI CI. */
+GIII_FEATURE_REVISION("wasm", "Experimental", 1)
+GIII_FEATURE_REVISION("lua", "Experimental", 1)
+GIII_FEATURE_REVISION("storage", "Experimental", 1)
+GIII_FEATURE_REVISION("sensors", "Experimental", 1)
+GIII_FEATURE_REVISION("mic", "Experimental", 1)
+GIII_FEATURE_REVISION("display", "Experimental", 1)
+GIII_FEATURE_REVISION("input", "Experimental", 1)
+GIII_FEATURE_REVISION("audio", "Experimental", 1)
+GIII_FEATURE_REVISION("camera", "Experimental", 1)
+GIII_FEATURE_REVISION("bus", "Experimental", 1)
+GIII_FEATURE_REVISION("usb", "Experimental", 1)

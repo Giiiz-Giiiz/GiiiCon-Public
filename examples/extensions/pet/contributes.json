@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "contributes": [
+    {"point": "home.widget", "id": "pet", "name": {"ja": "ペット", "en": "Pet"},
+     "size": "1x1", "fps": 2, "entry": "widget.lua"}
+  ]
+}

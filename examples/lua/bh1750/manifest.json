@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../sdk/schema/package-manifest.schema.json",
+  "manifest_version": 1,
+  "id": "dev.giiicon.drivers.bh1750",
+  "type": "app",
+  "name": { "en": "BH1750 light sensor", "ja": "BH1750 照度センサー" },
+  "version": "0.1.0",
+  "publisher": "giiicon-examples",
+  "sdk": { "min": "0.2.0" },
+  "runtime": "lua",
+  "entry": "main.lua",
+  "permissions": ["external_bus", "background"],
+  "resources": { "memory_min": 65536, "memory_request": 65536 },
+  "license": "MIT"
+}

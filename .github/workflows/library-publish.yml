@@ -1,0 +1,73 @@
+name: library-publish
+
+# Signs and publishes the official index (#19, ADR-009) from what was merged
+# into main. Runs only in the protected `library-publish` environment, which
+# holds the online role keys and requires a maintainer's approval. The root
+# key is never here (offline, ADR-006). Re-runs daily so the short-lived
+# timestamp never expires.
+on:
+  push:
+    branches: [main]
+    paths: ["library/**"]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  UV_VERSION: "0.8.17"
+
+jobs:
+  publish:
+    if: ${{ vars.LIBRARY_PUBLISH == 'true' }}
+    runs-on: ubuntu-24.04
+    environment: library-publish
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          version: ${{ env.UV_VERSION }}
+      - name: Python tools (locked)
+        run: uv sync --project tools --locked
+      - name: Official root present (produced offline)
+        run: test -f library/root/1.gix || { echo "no official root yet (ADR-006)"; exit 1; }
+      - name: Current live metadata (versions only move forward)
+        env:
+          INDEX_URL: ${{ vars.LIBRARY_INDEX_URL }}
+        run: |
+          mkdir -p build/index-site
+          cp -r library/root build/index-site/
+          if curl -fsSL "$INDEX_URL/timestamp.gix" -o build/index-site/timestamp.gix; then
+            v=$(uv run --project tools python -c "import sys; from giii_tools import index; print(index.open_envelope(open(sys.argv[1],'rb').read(),'timestamp')[1]['snapshot']['version'])" build/index-site/timestamp.gix)
+            mkdir -p build/index-site/snapshot build/index-site/targets
+            curl -fsSL "$INDEX_URL/snapshot/$v.gix" -o "build/index-site/snapshot/$v.gix"
+            for s in $(uv run --project tools python -c "import sys; from giii_tools import index; [print(f\"{x['name']}.{x['version']}\") for x in index.open_envelope(open(sys.argv[1],'rb').read(),'snapshot')[1]['shards']]" "build/index-site/snapshot/$v.gix"); do
+              curl -fsSL "$INDEX_URL/targets/$s.gix" -o "build/index-site/targets/$s.gix"
+            done
+          fi
+      - name: Role keys
+        env:
+          TIMESTAMP_KEY: ${{ secrets.INDEX_TIMESTAMP_KEY }}
+          SNAPSHOT_KEY: ${{ secrets.INDEX_SNAPSHOT_KEY }}
+          TARGETS_KEY: ${{ secrets.INDEX_TARGETS_KEY }}
+        run: |
+          umask 077
+          mkdir -p "$RUNNER_TEMP/keys"
+          printf '%s\n' "$TIMESTAMP_KEY" > "$RUNNER_TEMP/keys/timestamp.pem"
+          printf '%s\n' "$SNAPSHOT_KEY" > "$RUNNER_TEMP/keys/snapshot.pem"
+          printf '%s\n' "$TARGETS_KEY" > "$RUNNER_TEMP/keys/targets.pem"
+      # build re-downloads every archive and signs it only if it matches the sha256 / length
+      # pinned in the merged package.json: what was reviewed is what gets signed.
+      - name: Build and sign
+        run: uv run --project tools giii index build --online --keys "$RUNNER_TEMP/keys" --site build/index-site
+      - name: Verify as a device would, from the official root
+        run: uv run --project tools giii index verify --site build/index-site --root library/root/1.gix
+      - name: Remove keys
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: index-site
+          path: build/index-site

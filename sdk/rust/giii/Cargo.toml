@@ -1,0 +1,9 @@
+[package]
+name = "giii"
+version = "0.2.1"
+edition = "2021"
+license = "MIT"
+description = "GiiiCon WASM app SDK (ABI v1): imports of the `giii` host module plus safe wrappers"
+
+[lib]
+path = "src/lib.rs"

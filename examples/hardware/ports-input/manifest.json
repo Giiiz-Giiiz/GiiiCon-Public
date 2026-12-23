@@ -1,0 +1,12 @@
+{
+  "$schema": "../../../sdk/schema/package-manifest.schema.json",
+  "manifest_version": 1,
+  "id": "dev.giiicon.hardware.ports-input",
+  "type": "profile",
+  "name": { "en": "Buttons and a dial", "ja": "ボタンとダイヤル" },
+  "version": "0.1.0",
+  "publisher": "giiicon-examples",
+  "sdk": { "min": "0.2.0" },
+  "permissions": [],
+  "license": "MIT"
+}

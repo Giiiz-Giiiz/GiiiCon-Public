@@ -1,0 +1,1 @@
+local t = {} for i = 2, 1e9 do t[i] = string.rep("x", i) end

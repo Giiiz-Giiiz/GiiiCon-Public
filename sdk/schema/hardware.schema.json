@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://giiicon.dev/schema/hardware-1.json",
+  "title": "GiiiCon hardware profile (hardware.json, schema 1)",
+  "description": "What is wired to which connector (#26). The device checks the same rules against the board it runs on (giii hw lint runs them on the PC for the CoreS3 Lite): missing ports or pins, reserved pins, 5 V logic on 3.3 V pins, address clashes and the 5 V budget are refused. See docs/os/hardware-sdk.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "ports"],
+  "$defs": {
+    "button": {"enum": ["UP", "DOWN", "LEFT", "RIGHT", "A", "B", "X", "Y", "L", "R", "L2", "R2", "START", "SELECT", "L3", "R3"]},
+    "pin": {"type": "integer", "minimum": 1, "maximum": 2},
+    "pull": {"enum": ["up", "down", "none"]},
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "button": {"$ref": "#/$defs/button"},
+        "encoder": {"type": "array", "prefixItems": [{"$ref": "#/$defs/button"}, {"$ref": "#/$defs/button"}], "minItems": 2, "maxItems": 2},
+        "pin": {"$ref": "#/$defs/pin"},
+        "pins": {"type": "array", "items": {"$ref": "#/$defs/pin"}, "minItems": 2, "maxItems": 2},
+        "pull": {"$ref": "#/$defs/pull"},
+        "active": {"enum": ["low", "high"]}
+      },
+      "oneOf": [{"required": ["button", "pin"]}, {"required": ["encoder", "pins"]}]
+    },
+    "device": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["address"],
+      "properties": {
+        "name": {"type": "string", "maxLength": 23},
+        "address": {"type": "integer", "minimum": 8, "maximum": 119},
+        "driver": {"type": "string", "maxLength": 64},
+        "ma": {"type": "integer", "minimum": 0, "maximum": 1000},
+        "logic_mv": {"type": "integer", "minimum": 1000, "maximum": 3600}
+      }
+    },
+    "port": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["use"],
+      "properties": {
+        "$comment": {"type": "string"},
+        "use": {"enum": ["i2c", "gpio", "uart"]},
+        "clock_hz": {"type": "integer", "minimum": 10000, "maximum": 400000},
+        "power": {"type": "boolean"},
+        "devices": {"type": "array", "maxItems": 8, "items": {"$ref": "#/$defs/device"}},
+        "inputs": {"type": "array", "maxItems": 4, "items": {"$ref": "#/$defs/input"}}
+      }
+    }
+  },
+  "properties": {
+    "$comment": {"type": "string"},
+    "schema": {"const": 1},
+    "ports": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"A": {"$ref": "#/$defs/port"}, "B": {"$ref": "#/$defs/port"}, "C": {"$ref": "#/$defs/port"}}
+    }
+  }
+}

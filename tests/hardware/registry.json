@@ -1,0 +1,1000 @@
+{
+  "$comment": "実機が必要な試験の台帳。CI では実行されず、`giii tests report` で常に「未実行」と表示される。実施した run は `giii measure ... --covers <id>` で紐付ける。",
+  "tests": [
+    {
+      "id": "hw.boot.suite",
+      "title": "hardware-test ビルドの boot 計測スイートが全項目 pass（Flash 16MB / PSRAM 検出 / 内蔵アプリ）",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3 Lite",
+        "USB-C"
+      ],
+      "procedure": "docs/measurement.md#boot-suite"
+    },
+    {
+      "id": "hw.boot.memory-baseline",
+      "title": "起動直後と内蔵アプリ実行後の内部RAM/PSRAM・stack high-water mark を記録",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3 Lite",
+        "USB-C"
+      ],
+      "procedure": "docs/measurement.md#boot-suite"
+    },
+    {
+      "id": "hw.flash.development",
+      "title": "development ビルドを書込み、起動ログの build id がアーティファクトと一致",
+      "profile": "development",
+      "requires": [
+        "CoreS3 Lite",
+        "USB-C",
+        "Windows / macOS / Linux のいずれか"
+      ],
+      "procedure": "docs/build.md#flash"
+    },
+    {
+      "id": "hw.idle.soak-1h",
+      "title": "hardware-test ビルドで 1 時間放置し idle スナップショットで min_free の単調減少がない",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3 Lite",
+        "USB-C"
+      ],
+      "procedure": "docs/measurement.md#soak"
+    },
+    {
+      "id": "hw.marker.gpio",
+      "title": "GPIO marker を有効にした hardware-test ビルドでロジアナ計測と GIIIMEAS の時間が一致",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3 Lite",
+        "ロジックアナライザー",
+        "外部端子配線"
+      ],
+      "procedure": "docs/measurement.md#gpio-marker"
+    },
+    {
+      "id": "hw.input.touch-only",
+      "title": "追加ハードなしでタッチのみ操作: 下端スワイプで HOME、下端長押しで緊急メニュー、soft D-pad/A/B（2 本同時）、回転 4 方向で予約帯が下端に追従",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3 Lite",
+        "USB-C"
+      ],
+      "procedure": "docs/os/input.md#hardware"
+    },
+    {
+      "id": "hw.input.power-key",
+      "title": "電源キー短押しで HOME、長押しで緊急メニュー（AXP2101 0x49 の bit 割当を実機で確認）",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3 Lite",
+        "USB-C"
+      ],
+      "procedure": "docs/os/input.md#hardware"
+    },
+    {
+      "id": "hw.input.latency",
+      "title": "タッチ取得から画面反映までの遅延分布を測り #2 の遅延 SLO と比較（GPIO marker + 高速度カメラまたはロジアナ）",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3 Lite",
+        "ロジックアナライザーまたは高速度カメラ"
+      ],
+      "procedure": "docs/os/input.md#hardware"
+    },
+    {
+      "id": "hw.input.external",
+      "title": "外部 D-pad（Port B/C の GPIO）と USB/BLE HID コントローラーの接続・切断中に action が整合し HOME へ戻れる（transport は #17/#20）",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3 Lite",
+        "外部ボタン配線",
+        "USB OTG / BLE コントローラー"
+      ],
+      "procedure": "docs/os/input.md#hardware"
+    },
+    {
+      "id": "hw.audio.output",
+      "title": "スピーカー出力: 各 rate のトーン、起動・停止時の pop、音量上限（volume_limit_q15）で歪み・発熱がない",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3 Lite",
+        "USB-C",
+        "測定用マイクまたはオシロスコープ"
+      ],
+      "procedure": "docs/os/audio.md#hardware"
+    },
+    {
+      "id": "hw.audio.mics",
+      "title": "マイク 1 / 2 を個別に録音し L/R slot との対応、level meter、欠落通知を確認",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3 Lite",
+        "USB-C",
+        "既知の音源"
+      ],
+      "procedure": "docs/os/audio.md#hardware"
+    },
+    {
+      "id": "hw.audio.full-duplex",
+      "title": "再生しながら録音（共通 clock、相互上書きなし）、録音→再生、フィードバックの有無を記録",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3 Lite",
+        "USB-C"
+      ],
+      "procedure": "docs/os/audio.md#hardware"
+    },
+    {
+      "id": "hw.audio.combined",
+      "title": "ゲーム描画＋SD音楽、カメラ表示＋録音、通信＋PCM で音切れ・遅延・メモリ・電力を測定（#15/#17 の後）",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3 Lite",
+        "microSD",
+        "電力計"
+      ],
+      "procedure": "docs/os/audio.md#hardware"
+    },
+    {
+      "id": "hw.time.rtc-retention",
+      "title": "deep sleep / PMIC 電源断 / 電池取り外しで BM8563 の時刻と VL flag がどう残るかを記録",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3 Lite",
+        "USB-C",
+        "電池の着脱"
+      ],
+      "procedure": "docs/os/time-power.md#hardware"
+    },
+    {
+      "id": "hw.time.alarm-wake",
+      "title": "BM8563 alarm と deep sleep timer で起床し、wake plan のジョブが一度だけ実行される（CONFIG_GIII_POWER_ACTIONS=y）",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3 Lite",
+        "USB-C"
+      ],
+      "procedure": "docs/os/time-power.md#hardware"
+    },
+    {
+      "id": "hw.time.pet-resume",
+      "title": "ペット保存→休止→RTC/ユーザー起床→経過時間反映。同じ経過を二重適用しない",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3 Lite"
+      ],
+      "procedure": "docs/os/time-power.md#hardware"
+    },
+    {
+      "id": "hw.power.consumption",
+      "title": "画面表示・ゲーム・Wi-Fi・録音・light/deep sleep の消費電力と、200mAh 電池での試験条件付き持続時間",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3 Lite",
+        "電流計",
+        "200mAh 電池"
+      ],
+      "procedure": "docs/os/time-power.md#hardware"
+    },
+    {
+      "id": "hw.power.battery-events",
+      "title": "低電池・critical・USB 抜去・外部給電変化で save 通知と復旧可能な状態に移る（fuel gauge 0xA4 の値も照合）",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3 Lite",
+        "可変電源または電池"
+      ],
+      "procedure": "docs/os/time-power.md#hardware"
+    },
+    {
+      "id": "hw.net.wifi",
+      "title": "実 AP への接続・再接続・認証失敗・圏外・captive portal の表示、SNTP で clock が NETWORK になる",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3 Lite",
+        "2.4 GHz AP"
+      ],
+      "procedure": "docs/os/net.md#hardware"
+    },
+    {
+      "id": "hw.net.sockets",
+      "title": "lwIP TCP/UDP の非同期接続・DNS・backpressure・切断、throughput と消費電力（IRAM 最適化 off の影響）",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3 Lite",
+        "2.4 GHz AP",
+        "PC"
+      ],
+      "procedure": "docs/os/net.md#hardware"
+    },
+    {
+      "id": "hw.net.coex",
+      "title": "Wi-Fi scan/download 中の BLE 入力遅延・BLE-MIDI timing と切断・再接続",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3 Lite",
+        "BLE コントローラー",
+        "BLE-MIDI 機器"
+      ],
+      "procedure": "docs/os/net.md#hardware"
+    },
+    {
+      "id": "hw.net.peers",
+      "title": "CoreS3 Lite 2〜3 台で発見→紹介・あいさつ→訪問→記録、同時 Central/Peripheral、MTU と RAM を記録",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3 Lite ×2〜3",
+        "PC"
+      ],
+      "procedure": "docs/os/net.md#hardware"
+    },
+    {
+      "id": "hw.net.peer-reconnect",
+      "title": "通信中の電源断・圏外・再接続・権限失効・アプリ終了で古い要求と通知が残らず、再発見して交流を再開",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3 Lite ×2〜3",
+        "PC"
+      ],
+      "procedure": "docs/os/net.md#hardware"
+    },
+    {
+      "id": "hw.net.peer-wifi",
+      "title": "2〜3 台の BLE 交流と Wi-Fi scan/HTTPS download を併用し、入力遅延・MIDI timing・再接続・電力を記録",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3 Lite ×2〜3",
+        "2.4 GHz AP",
+        "BLE HID/MIDI 機器",
+        "PC"
+      ],
+      "procedure": "docs/os/net.md#hardware"
+    },
+    {
+      "id": "hw.net.tls-websocket",
+      "title": "実 CA の HTTPS/WebSocket と期限切れ・名前違い・未信頼証明書の拒否、DNS/handshake timeout、backpressure と link 喪失",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3 Lite",
+        "2.4 GHz AP",
+        "PC (TLS/WebSocket server)"
+      ],
+      "procedure": "docs/os/net.md#hardware"
+    },
+    {
+      "id": "hw.net.ble-adapters",
+      "title": "BLE HID report と BLE-MIDI GATT の送受信、切断時の入力 neutral、pairing 確認と bond 再接続",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3 Lite",
+        "BLE HID 機器",
+        "BLE-MIDI 機器",
+        "PC"
+      ],
+      "procedure": "docs/os/net.md#hardware"
+    },
+    {
+      "id": "hw.ble.roles",
+      "title": "Central+Peripheral / Client+Server の組合せ、接続数・latency・MTU・RAM・電力、独自 GATT のスマホ連携（BLE backend 実装後）",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3 Lite",
+        "スマートフォン"
+      ],
+      "procedure": "docs/os/net.md#hardware"
+    },
+    {
+      "id": "hw.sensor.axes",
+      "title": "BMI270/BMM150 の軸と符号（axis map）、BMI270 マイクロコード初期化、BMM150 aux 経由の読み出し",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3 Lite"
+      ],
+      "procedure": "docs/os/sensors.md#hardware"
+    },
+    {
+      "id": "hw.sensor.heading",
+      "title": "磁石あり／なし・校正前後の方位精度、quality 表示が実態と合う",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3 Lite",
+        "方位の基準"
+      ],
+      "procedure": "docs/os/sensors.md#hardware"
+    },
+    {
+      "id": "hw.sensor.light-prox",
+      "title": "LTR-553 の lux を照度計と比較、近接閾値の環境差、auto-brightness の体感",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3 Lite",
+        "照度計"
+      ],
+      "procedure": "docs/os/sensors.md#hardware"
+    },
+    {
+      "id": "hw.sensor.faults",
+      "title": "I2C timeout・センサー欠落の注入で UNAVAILABLE 通知と再起動、複数購読で再初期化しない",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3 Lite"
+      ],
+      "procedure": "docs/os/sensors.md#hardware"
+    },
+    {
+      "id": "hw.camera.bringup",
+      "title": "GC0308 の初期化（pin、XCLK なし、SCCB を I2C port 0 と共有）、RGB565 の byte 順と色",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3"
+      ],
+      "procedure": "docs/os/camera.md#hardware"
+    },
+    {
+      "id": "hw.camera.offers",
+      "title": "Wi-Fi・録音・SD の組み合わせごとの fps と frame 落ちを測り、offer 表を実測値で置き換える",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3",
+        "Wi-Fi AP",
+        "microSD"
+      ],
+      "procedure": "docs/os/camera.md#hardware"
+    },
+    {
+      "id": "hw.camera.lifecycle",
+      "title": "background・権限取り消し・終了で capture が止まり buffer が回収される、indicator の表示",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3"
+      ],
+      "procedure": "docs/os/camera.md#hardware"
+    },
+    {
+      "id": "hw.usb.jtag-companion",
+      "title": "USB-Serial/JTAG で giii usb の pairing・install・logs、console との共存（ログが生で流れない）",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3",
+        "PC (Windows/macOS/Linux)"
+      ],
+      "procedure": "docs/os/usb.md#hardware"
+    },
+    {
+      "id": "hw.usb.otg-enumerate",
+      "title": "release（TinyUSB）で CDC-ACM と MSC が各 OS で認識される、console が UART0 に出る",
+      "profile": "release",
+      "requires": [
+        "CoreS3",
+        "PC (Windows/macOS/Linux)",
+        "USB-UART"
+      ],
+      "procedure": "docs/os/usb.md#hardware"
+    },
+    {
+      "id": "hw.usb.msc-recovery",
+      "title": "MSC: 取り出し・コピー中の抜去・再起動・容量不足・壊れた FAT から復旧し、未完了パッケージを有効化しない",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3",
+        "PC"
+      ],
+      "procedure": "docs/os/usb.md#hardware"
+    },
+    {
+      "id": "hw.usb.prompt",
+      "title": "本体の確認画面: タッチ座標・HOME で拒否・確認中にアプリへタッチが届かない",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3"
+      ],
+      "procedure": "docs/os/usb.md#hardware"
+    },
+    {
+      "id": "hw.store.refresh-install",
+      "title": "Wi-Fi で実際の host から index を refresh し、アプリ・テーマ・profile を取得・更新（PSRAM あり）",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3",
+        "Wi-Fi AP",
+        "index host"
+      ],
+      "procedure": "docs/os/store.md#hardware"
+    },
+    {
+      "id": "hw.store.resume",
+      "title": "ダウンロード中に電波断・再起動→Range で再開、取り消し後の再開、mirror 切替",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3",
+        "Wi-Fi AP",
+        "index host"
+      ],
+      "procedure": "docs/os/store.md#hardware"
+    },
+    {
+      "id": "hw.store.clock",
+      "title": "RTC 未設定（時計不明）での refresh・表示、SNTP 後の floor 更新",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3"
+      ],
+      "procedure": "docs/os/store.md#hardware"
+    },
+    {
+      "id": "hw.wasm.puzzle",
+      "title": "パズル（puzzle.wasm）の frame-time 分布・入力遅延・メモリを記録",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3"
+      ],
+      "procedure": "docs/os/wasm.md#hardware"
+    },
+    {
+      "id": "hw.wasm.sensor-audio",
+      "title": "beeper（C / Rust）: shake で PCM 再生、IMU なし時の touch 代替",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3"
+      ],
+      "procedure": "docs/os/wasm.md#hardware"
+    },
+    {
+      "id": "hw.wasm.stop-slo",
+      "title": "無限ループ・再帰・巨大 grow を停止 SLO（#2）内に止めて HOME に戻る、命令予算と実時間の対応",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3"
+      ],
+      "procedure": "docs/os/wasm.md#hardware"
+    },
+    {
+      "id": "hw.wasm.reclaim",
+      "title": "終了・FAILED 後に camera / mic / network lease とメモリが回収される",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3"
+      ],
+      "procedure": "docs/os/wasm.md#hardware"
+    },
+    {
+      "id": "hw.shell.touch",
+      "title": "タッチだけで初回設定・Catalog・詳細・設定・復旧に届く、行全体が押せる（34 px 以上）、文字拡大で target が 2 倍、左利きで左右反転",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3"
+      ],
+      "procedure": "docs/os/shell.md#hardware"
+    },
+    {
+      "id": "hw.shell.latency",
+      "title": "タップから画面が変わり始めるまで 100 ms 以内、HOME から Home 表示まで 300 ms 以内（GPIO marker と高速度カメラ）",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3"
+      ],
+      "procedure": "docs/os/shell.md#hardware"
+    },
+    {
+      "id": "hw.shell.task-test",
+      "title": "初見の利用者の task test：接続 → アプリ導入 → 起動 → テーマ変更 → 元に戻す → USB 導入 → セーブを残して削除。操作数と迷った箇所を記録",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3",
+        "Wi-Fi AP",
+        "PC (USB)"
+      ],
+      "procedure": "docs/os/shell.md#hardware"
+    },
+    {
+      "id": "hw.shell.indicators",
+      "title": "カメラ・マイク使用中、USB 公開中の表示が status bar に出て、アプリと theme で隠せない",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3",
+        "PC (USB)"
+      ],
+      "procedure": "docs/os/shell.md#hardware"
+    },
+    {
+      "id": "hw.shell.recovery",
+      "title": "offline・SD なしで復旧画面まで行き、診断の書き出し、設定の初期化（セーブは残す）、復旧モードで再起動が動く",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3"
+      ],
+      "procedure": "docs/os/shell.md#hardware"
+    },
+    {
+      "id": "hw.lua.frame-time",
+      "title": "Lua の puzzle と WASM の puzzle・native の frame 時間分布（GC・host call 込み）を同じ内容で測り、比較表を docs/os/lua.md に載せる",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3"
+      ],
+      "procedure": "docs/os/lua.md#hardware"
+    },
+    {
+      "id": "hw.lua.stop-slo",
+      "title": "無限ループ・pcall 内ループ・再帰・メモリ枯渇・backtracking pattern を停止 SLO（#2）内に止めて HOME に戻る、命令予算と実時間の対応",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3"
+      ],
+      "procedure": "docs/os/lua.md#hardware"
+    },
+    {
+      "id": "hw.lua.reload",
+      "title": "USB の開発セッションで hot reload を 50 回繰り返し、lease（音・カメラ・sensor・mic）と heap が増えない",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3",
+        "PC (USB)"
+      ],
+      "procedure": "docs/os/lua.md#hardware"
+    },
+    {
+      "id": "hw.lua.examples",
+      "title": "examples/lua（hello_ui・puzzle・imu・camera・recorder・widget）がタッチ・IMU・カメラ・マイクで動く、カメラ frame の返却とマイクの録音・再生",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3"
+      ],
+      "procedure": "docs/os/lua.md#hardware"
+    },
+    {
+      "id": "hw.lua.cstack",
+      "title": "Lua stack（32 KB）の残りを development / hardware-test / release で測り、LUAI_MAXCCALLS 40 で 2 KB 以上残る",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3"
+      ],
+      "procedure": "docs/os/lua.md#hardware"
+    },
+    {
+      "id": "hw.native.load",
+      "title": "テンプレートを USB で導入して起動：PSRAM からの実行、画像・音・加速度センサーが公開 C サービスで動く、Native Trust の確認",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3",
+        "PC (USB)"
+      ],
+      "procedure": "docs/os/native.md#hardware"
+    },
+    {
+      "id": "hw.native.memory",
+      "title": "実行可能メモリ・内部 RAM・PSRAM の上限と、PSRAM から実行した時の速さ（直接描画の frame 時間を WASM / Lua と比較）",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3"
+      ],
+      "procedure": "docs/os/native.md#hardware"
+    },
+    {
+      "id": "hw.native.unload",
+      "title": "load / unload を 100 回繰り返し、heap・lease・callback が残らない（実機の heap で）",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3"
+      ],
+      "procedure": "docs/os/native.md#hardware"
+    },
+    {
+      "id": "hw.native.crash",
+      "title": "意図的な native crash（NULL 書き込み、watchdog）から起動し直し、そのアプリが無効、shell の通知、標準設定・USB 復旧が使える",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3",
+        "PC (USB)"
+      ],
+      "procedure": "docs/os/native.md#hardware"
+    },
+    {
+      "id": "hw.native.task-stop",
+      "title": "expert の task が止まらない場合に再起動し、次の起動で無効になる",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3"
+      ],
+      "procedure": "docs/os/native.md#hardware"
+    },
+    {
+      "id": "hw.ota.update",
+      "title": "本物の OS image（`giii os pack`）を USB で更新し、試験起動 → 10 秒後に commit、`giii usb info` が新しい版と committed を示す",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3",
+        "PC (USB)"
+      ],
+      "procedure": "docs/os/ota.md#hardware"
+    },
+    {
+      "id": "hw.ota.rollback",
+      "title": "試験起動中に reset（panic を起こす build、電源断）すると、bootloader が前の OS を起動し、shell が巻き戻しを知らせる",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3",
+        "PC (USB)"
+      ],
+      "procedure": "docs/os/ota.md#hardware"
+    },
+    {
+      "id": "hw.ota.power-cut",
+      "title": "受信中・検証中・切替直後・試験起動中・commit 直後にそれぞれ電源を抜き、定義した状態（docs/os/ota.md の表）で起動する",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3",
+        "PC (USB)",
+        "電源を切れる USB ケーブル"
+      ],
+      "procedure": "docs/os/ota.md#hardware"
+    },
+    {
+      "id": "hw.ota.refuse",
+      "title": "別ボード・改ざん・未知の鍵・下限より低い security version の image を、書き込む前に断る（端末の表示と USB の理由）",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3",
+        "PC (USB)"
+      ],
+      "procedure": "docs/os/ota.md#hardware"
+    },
+    {
+      "id": "hw.ota.safe-key",
+      "title": "電源投入後、起動画面の間に電源ボタンを押すとセーフモードになる。電源投入時の押下だけでは入らない（PEK の latch）",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3"
+      ],
+      "procedure": "docs/os/ota.md#hardware"
+    },
+    {
+      "id": "hw.ota.safe-boot",
+      "title": "native の自動起動などで起動に 3 回失敗すると 4 回目がセーフモードになり、壊れた拡張を無効化・削除できる（タッチなし・SD なし・ネットなし）",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3",
+        "PC (USB)"
+      ],
+      "procedure": "docs/os/ota.md#hardware"
+    },
+    {
+      "id": "hw.ota.rom-recovery",
+      "title": "リセットボタン長押しで ROM ダウンロードに入り、release 一式の factory image を esptool で書いて起動する（recovery.md の手順どおり）",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3",
+        "PC (USB)"
+      ],
+      "procedure": "docs/os/ota.md#hardware"
+    },
+    {
+      "id": "hw.theme.apply",
+      "title": "3 つのサンプルテーマを USB とカタログで入れ、試用→確定し、Home の配置・font・壁紙・操作音が変わる。status bar と nav bar は変わらない",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3",
+        "PC (USB)"
+      ],
+      "procedure": "docs/os/themes.md#hardware"
+    },
+    {
+      "id": "hw.theme.rollback",
+      "title": "試用中に放置（15 秒）・HOME・電源断をして元のテーマに戻る。SD を抜いても標準の shell が出る",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3"
+      ],
+      "procedure": "docs/os/themes.md#hardware"
+    },
+    {
+      "id": "hw.theme.perf",
+      "title": "レトロ（壁紙＋格子＋slide）で画面の描画時間と PSRAM 使用量を測り、操作音の遅れを確かめる",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3"
+      ],
+      "procedure": "docs/os/themes.md#hardware"
+    },
+    {
+      "id": "hw.settings.profiles",
+      "title": "夜用・ペット・左利き・大きな文字の profile を USB とカタログで入れ、計画を見てから有効にし、画面・音・入力・省電力が変わる。undo で元に戻る",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3",
+        "PC (USB)"
+      ],
+      "procedure": "docs/os/settings.md#hardware"
+    },
+    {
+      "id": "hw.settings.trial",
+      "title": "左利き・コントローラだけ・暗い画面の profile を試用中に放置・HOME・電源断して、元に戻る（タッチが使えない状態からも）",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3"
+      ],
+      "procedure": "docs/os/settings.md#hardware"
+    },
+    {
+      "id": "hw.settings.export",
+      "title": "個体 A で export した設定を個体 B に入れて有効にし、Wi-Fi・端末 ID・校正が移らないことを確かめる",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3 ×2",
+        "PC (USB)"
+      ],
+      "procedure": "docs/os/settings.md#hardware"
+    },
+    {
+      "id": "hw.ext.widgets",
+      "title": "ペットと音楽の widget を入れ、Home で描画・tap・Home を離れたときの停止を確かめる。widget を 4 つ動かしても HOME・音量・権限表示が遅れない",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3",
+        "PC (USB)"
+      ],
+      "procedure": "docs/os/extensions.md#hardware"
+    },
+    {
+      "id": "hw.ext.faults",
+      "title": "例外・メモリ超過・無限ループの widget を入れ、3 回で無効になり、その間も HOME と音の停止が効く",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3",
+        "PC (USB)"
+      ],
+      "procedure": "docs/os/extensions.md#hardware"
+    },
+    {
+      "id": "hw.ext.launcher",
+      "title": "交換 Home を試用して放置・HOME・電源断で内蔵 Home に戻り、確定後にクラッシュさせても戻る。safe boot で内蔵 Home が出る",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3"
+      ],
+      "procedure": "docs/os/extensions.md#hardware"
+    },
+    {
+      "id": "hw.ext.share",
+      "title": "画像を viewer に共有し、送り先の選択・既定・取り消しを確かめる。viewer を削除した後に選択肢と既定に残らない",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3",
+        "PC (USB)"
+      ],
+      "procedure": "docs/os/extensions.md#hardware"
+    },
+    {
+      "id": "hw.usb.otg-controller",
+      "title": "release で「PC のコントローラーになる」に切り替え、usb_pad の入力を Windows・macOS・Linux の HID ゲームパッドとして読む。前面を離れる・抜く・モードを変えると送信が止まり、status bar の「PC」が消える",
+      "profile": "release",
+      "requires": [
+        "CoreS3",
+        "PC (USB)"
+      ],
+      "procedure": "docs/os/usb-otg.md#hardware"
+    },
+    {
+      "id": "hw.usb.otg-midi",
+      "title": "MIDI モードで usb_midi のノートが DAW・MIDI モニターに届き、画面を離れると鳴り続けない",
+      "profile": "release",
+      "requires": [
+        "CoreS3",
+        "PC (USB)"
+      ],
+      "procedure": "docs/os/usb-otg.md#hardware"
+    },
+    {
+      "id": "hw.usb.otg-host",
+      "title": "OTG アダプタで有線 HID ゲームパッドとキーボードをつなぎ、usb_input に入力が届く。抜くと押下が neutral に戻る。不対応の機器（mass storage、hub）は理由つきで拒否される",
+      "profile": "release",
+      "requires": [
+        "CoreS3",
+        "OTG adapter",
+        "USB gamepad",
+        "USB keyboard"
+      ],
+      "procedure": "docs/os/usb-otg.md#hardware"
+    },
+    {
+      "id": "hw.usb.otg-power",
+      "title": "HOST での 5 V 出力（USB_OTG_EN）の電圧・電流上限・電池消費を測り、PC・充電器を挿したまま HOST を選べないこと、逆流がないことを回路と実測で確かめる",
+      "profile": "release",
+      "requires": [
+        "CoreS3",
+        "OTG adapter",
+        "USB power meter"
+      ],
+      "procedure": "docs/os/usb-otg.md#hardware"
+    },
+    {
+      "id": "hw.usb.otg-switch",
+      "title": "モードの切り替えを繰り返し、USB ドライブ接続中・転送中の切り替え、途中の抜去、切り替え中の sleep 要求で、ボリュームが壊れず、充電だけに安全に落ちる",
+      "profile": "release",
+      "requires": [
+        "CoreS3",
+        "PC (USB)"
+      ],
+      "procedure": "docs/os/usb-otg.md#hardware"
+    },
+    {
+      "id": "hw.bus.i2c-sensor",
+      "title": "3.3 V の BH1750 を Port A につなぎ、bh1750 ドライバーと light_meter で照度が出る。抜くと gone になり、挿し直すと戻る。外すと light_meter は代わりの UI になる",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3",
+        "BH1750 (3.3 V) Grove"
+      ],
+      "procedure": "docs/os/hardware-sdk.md#hardware"
+    },
+    {
+      "id": "hw.bus.inputs",
+      "title": "ports-input の profile で Port B のボタンと Port C のエンコーダが A/B と LEFT/RIGHT として届く（release build、Port B ピン 2 を使うため）。チャタリングで二重に押されない",
+      "profile": "release",
+      "requires": [
+        "CoreS3",
+        "push buttons",
+        "rotary encoder"
+      ],
+      "procedure": "docs/os/hardware-sdk.md#hardware"
+    },
+    {
+      "id": "hw.bus.faults",
+      "title": "二つのアプリが同じアドレス・ピンを求めて拒否される。clock stretching の長い機器・SDA を握る機器・抜いた機器で timeout と回復が働き、OS と HOME が止まらない",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3",
+        "I2C devices",
+        "logic analyzer"
+      ],
+      "procedure": "docs/os/hardware-sdk.md#hardware"
+    },
+    {
+      "id": "hw.bus.power",
+      "title": "BUS_EN の 5 V の電圧降下・電流上限・電池消費を測り、予算（設計値 500 mA）を実測値に置き換える。sleep で 5 V が切れる",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3",
+        "electronic load",
+        "USB power meter"
+      ],
+      "procedure": "docs/os/hardware-sdk.md#hardware"
+    },
+    {
+      "id": "hw.bus.isolation",
+      "title": "external_bus を持つアプリから、内部 I2C（PMIC・IO エキスパンダ）と Flash・LCD のピンに届かないことを、実機の Lua で確かめる",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3"
+      ],
+      "procedure": "docs/os/hardware-sdk.md#hardware"
+    },
+    {
+      "id": "hw.hal.spi2-sd",
+      "title": "LCD 描画と SD read/write を同時に行い GPIO35 の D/C 出力→MISO 入力復帰、CS・bus lease・timeout を logic analyzer で確認する",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3",
+        "microSD",
+        "logic analyzer"
+      ],
+      "procedure": "docs/os/storage.md#実機検証未実施"
+    },
+    {
+      "id": "hw.storage.sd-faults",
+      "title": "未挿入・FAT 破損・CSD 書込み保護・アクセス中抜去・再挿入で自動 format せず、handle を無効化し明示 retry で戻る",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3",
+        "microSD",
+        "write-protected SD"
+      ],
+      "procedure": "docs/os/storage.md#実機検証未実施"
+    },
+    {
+      "id": "hw.storage.sd-load",
+      "title": "LCD と camera/録音と SD 保存を組み合わせ latency・FPS・欠落・容量不足を測定し負荷 offer を確認する",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3",
+        "microSD"
+      ],
+      "procedure": "docs/os/storage.md#実機検証未実施"
+    },
+    {
+      "id": "hw.storage.secrets",
+      "title": "Wi-Fi 認証の保存・再起動・nonce予約と保存各段階の断電、鍵/counter異常・reset・旧slot移行を確認。backup・診断・SD export に秘密が含まれない",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3",
+        "programmable power switch",
+        "PC (USB)"
+      ],
+      "procedure": "docs/os/storage.md#秘密の保存暗号化"
+    },
+    {
+      "id": "hw.usb.sd-export",
+      "title": "SD 全体公開・PC eject・USB抜去・mode切替を反復し、FATとPC二者所有なし、read-only拒否、PC変更後reconcile・古いhandle無効化を確認する",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3",
+        "microSD",
+        "PC (USB)"
+      ],
+      "procedure": "docs/os/storage.md#実機検証未実施"
+    },
+    {
+      "id": "hw.shell.wifi-entry",
+      "title": "SSIDとpasswordをtouch/controller/keyboardで入力。mask・secret session・取消/HOME・失敗・保存復帰・秘密非exportを確認する",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3",
+        "Wi-Fi AP",
+        "USB keyboard"
+      ],
+      "procedure": "docs/os/shell.md#実機手順未実施"
+    },
+    {
+      "id": "hw.shell.picker-sd-removal",
+      "title": "40件以上のmediaでpage選択・取消・owner隔離と、一覧後抜去/export/終了時のgrant拒否を確認する",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3",
+        "microSD",
+        "PC (USB)"
+      ],
+      "procedure": "docs/os/shell.md#実機手順未実施"
+    },
+    {
+      "id": "hw.hal.status-screen",
+      "title": "hardware-test個別診断でtouch/RTC/PMIC/IO状態・各ACKとSD再確認を観察。精度性能の合格と区別しreleaseには診断raw操作なしを確認する",
+      "profile": "hardware-test",
+      "requires": [
+        "CoreS3"
+      ],
+      "procedure": "docs/os/shell.md#実機手順未実施"
+    },
+    {
+      "id": "hw.shell.finger-layout",
+      "title": "CoreS3 Liteを指で操作し、日英・通常/16px文字で全画面の行、戻る、値/トグル、ページ式キーボードを押せることと文字欠けがないことを確認する",
+      "profile": "development",
+      "requires": [
+        "CoreS3 Lite"
+      ],
+      "procedure": "docs/os/shell.md#実機手順未実施"
+    },
+    {
+      "id": "hw.shell.wifi-scan",
+      "title": "初回設定とWi-Fi設定でSSID/強度/鍵を一覧し、公開・鍵付き・隠しSSIDを選択/入力して接続。既存接続中の再scan、機内モード、timeout、再起動後の秘密保存も確認する",
+      "profile": "development",
+      "requires": [
+        "CoreS3 Lite",
+        "Wi-Fi AP"
+      ],
+      "procedure": "docs/os/shell.md#実機手順未実施"
+    },
+    {
+      "id": "hw.sdk.template-usb",
+      "title": "SDK template を制作→同一artifactでsim→USB install→実機起動し、HOMEで資源を回収",
+      "profile": "development",
+      "requires": [
+        "CoreS3 Lite",
+        "USB-C",
+        "PC SDK"
+      ],
+      "procedure": "docs/os/sdk.md#制作から-usb-起動まで"
+    },
+    {
+      "id": "hw.sdk.wasm-services",
+      "title": "WASM mic/sensor/save と Lua の単位・権限・終了時回収、および revision 不一致の導入前拒否",
+      "profile": "development",
+      "requires": [
+        "CoreS3 Lite",
+        "USB-C"
+      ],
+      "procedure": "docs/os/wasm.md#追加サービス"
+    }
+  ]
+}

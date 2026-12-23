@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "$comment": "exported settings (#24): portable ones only",
+  "settings": {
+    "display.brightness": 40,
+    "display.large_text": true,
+    "sound.volume": 25,
+    "shell.language": "en",
+    "time.timezone": "Europe/Paris"
+  }
+}

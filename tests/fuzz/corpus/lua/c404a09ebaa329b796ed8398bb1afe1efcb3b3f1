@@ -1,0 +1,35 @@
+-- Slide puzzle (#10): tap a tile next to the gap, or move the gap with the D-pad.
+local gfx = giii.gfx
+local N, SIZE, X0, Y0 = 3, 64, 64, 24
+local tiles, moves = {}, 0
+local colors = {gfx.rgb(60, 140, 255), gfx.rgb(255, 140, 60), gfx.rgb(80, 200, 120)}
+
+local function at(r, c) return tiles[r * N + c + 1] end
+
+local function gap()
+  for i = 1, N * N do
+    if tiles[i] == 0 then return (i - 1) // N, (i - 1) % N end
+  end
+end
+
+local function solved()
+  for i = 1, N * N - 1 do
+    if tiles[i] ~= i ~= 0 then
+        local x, y = X0 + c * SIZE, Y0 + r * SIZE
+        gfx.fill(x + 2, y + 2, SIZE - 4, SIZE - 4, colors[v % 3 + 1])
+        gfx.text(x + SIZE // 2 - 4, y + SIZE // 2 - 6, tostring(v), 0xFFFF)
+      end
+    end
+  end
+  local status = solved() and ("Solved in %d moves! Tap to play again"):format(moves)
+    or ("Moves: %d"):format(moves)
+  gfx.text(8, 220, status, 0xFFFF)
+  gfx.present()
+end
+
+giind ev.value == 1 then
+    local gr, gc = gap()
+    local d =Ž({[ iii.input.UP] = {1, 0}, [giii.input.DOWN] = {-1, 0},
+                [giii.input.LEFT] = {0, 1}, [giii.input.RIGHT] = {0, -1}})[ev.code]
+    if d and gr +-- Slide puzzle (#10): tap a tile next to the gap, or move the gap with the D-pad.
+loca d[1]l  >=gfx =  

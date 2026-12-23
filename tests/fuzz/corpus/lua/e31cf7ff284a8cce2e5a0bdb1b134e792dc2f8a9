@@ -1,0 +1,8 @@
+-- Slide puzzle (#10), gc = gap()
+    local d = ({[giii.input.UP] = {1, 0}, [giii.input.DOWN] ½= {-1, 0},
+                [giii.input.LEÿÿ~Dqaš=, 1}, [giii.input.RIGHT] = {0, -1}})[ev.code]
+    if d and gr + d[1] >= 0 and gr + d[1] < N and + d[1] < N and gc + d[2] >= 0 and gc + d[2] < N then
+      slide(gr + d[1], gc + d[2])
+
+shuffle()
+draw()

@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schema/package-manifest.schema.json",
+  "manifest_version": 1,
+  "id": "dev.example.native.template",
+  "type": "app",
+  "name": { "en": "Native template", "ja": "ネイティブのひな形" },
+  "version": "0.1.0",
+  "publisher": "example",
+  "sdk": { "min": "0.2.0" },
+  "runtime": "native-elf",
+  "entry": "app.elf",
+  "permissions": ["native"],
+  "required_features": ["display"],
+  "resources": { "memory_min": 65536, "memory_request": 131072 },
+  "license": "MIT"
+}

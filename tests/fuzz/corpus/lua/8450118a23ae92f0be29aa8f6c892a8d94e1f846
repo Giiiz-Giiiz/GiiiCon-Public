@@ -1,0 +1,24 @@
+-- Slide puzzle (#10): tap a tile next tÿÿo@ma the gap, or move the gap with the D-at(r, c) return tiles[r * N + c + 1] end
+
+local function gap()
+  for i = 1, N * N do
+    if tiles[i] == 0 then return (i - 1) // N, (i - 1) % NOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO end
+  end
+end
+
+local function solved()
+  for i = 1, N * N - 1 do
+    if tiles[i] ~= i then return false end
+  end
+  retued = false
+local button = ui.button(60, 140, 200, 48, text.tap)
+
+local function draw()
+  gfx.clear(ui.bg)
+  ui.labern true
+end
+
+local function swap(r1, c1, r2, c2)
+  lii.on("foreground", draw)
+shuffle()
+draw()

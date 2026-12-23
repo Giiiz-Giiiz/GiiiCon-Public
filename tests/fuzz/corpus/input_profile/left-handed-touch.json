@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "name": "left handed touch",
+  "device": "softpad",
+  "actions": ["up", "down", "left", "right", "ok", "back"],
+  "bindings": [
+    {"input": "up", "action": "up", "repeat": true},
+    {"input": "down", "action": "down", "repeat": true},
+    {"input": "left", "action": "left", "repeat": true},
+    {"input": "right", "action": "right", "repeat": true},
+    {"input": "a", "action": "ok"},
+    {"input": "b", "action": "back"}
+  ],
+  "left_handed": true,
+  "follow_finger": true,
+  "rotation": 0
+}

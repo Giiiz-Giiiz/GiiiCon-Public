@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "dev.giiicon.profiles.accessibility",
+  "type": "profile",
+  "name": {"en": "Large and clear", "ja": "大きな文字と高いコントラスト"},
+  "version": "1.0.0",
+  "publisher": "giiicon-samples",
+  "sdk": {"min": "0.2.0"},
+  "license": "CC0-1.0"
+}

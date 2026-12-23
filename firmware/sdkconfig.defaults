@@ -1,0 +1,101 @@
+# Common settings for every profile. Profile-specific values live in profiles/.
+CONFIG_IDF_TARGET="esp32s3"
+
+# M5Stack CoreS3 Lite: ESP32-S3 with 16MB flash and 8MB octal PSRAM
+# (from the datasheet; verified on hardware by the boot measurement suite).
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_SPIRAM=y
+# CoreS3 Lite has 8 MB quad PSRAM (on device the octal init fails).
+CONFIG_SPIRAM_MODE_QUAD=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_IGNORE_NOTFOUND=y
+
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# Console on the native USB-Serial/JTAG port (the USB-C connector).
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+
+# Reproducible output: no timestamps or absolute paths in the binary.
+CONFIG_APP_REPRODUCIBLE_BUILD=y
+# CONFIG_APP_COMPILE_TIME_DATE is not set
+
+# Security features that burn eFuses stay off until ADR-006 decides the policy.
+# `giii profiles check` fails the build if any profile turns them on.
+# CONFIG_SECURE_BOOT is not set
+# CONFIG_SECURE_FLASH_ENC_ENABLED is not set
+
+# FAT with long file names (save generations are "<slot>.<gen>.sav").
+CONFIG_FATFS_LFN_HEAP=y
+CONFIG_FATFS_MAX_LFN=255
+CONFIG_FATFS_API_ENCODING_UTF_8=y
+
+# app_main runs the supervisor loop and the boot suite; 3.5 KB is not enough. Lua code runs
+# on its own stack (firmware/main/lua_glue.c), reserved at boot while internal RAM is unfragmented.
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=16384
+
+# Wi-Fi / lwIP (#17): keep their code in flash instead of IRAM and their buffers in
+# PSRAM, so the network stack does not eat the internal RAM games and audio need.
+# Throughput is lower than with the IRAM options; measure before changing (#17).
+# CONFIG_ESP_WIFI_IRAM_OPT is not set
+# CONFIG_ESP_WIFI_RX_IRAM_OPT is not set
+# CONFIG_ESP_WIFI_EXTRA_IRAM_OPT is not set
+# CONFIG_LWIP_IRAM_OPTIMIZATION is not set
+CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y
+# TLS and the signed catalog share the same trusted public CA bundle.
+CONFIG_MBEDTLS_CERTIFICATE_BUNDLE=y
+# TLS buffers (16 KB in + 4 KB out per session) from PSRAM: after an app ran, the internal
+# heap had no room left and HTTPS downloads failed with MBEDTLS_ERR_SSL_ALLOC_FAILED.
+CONFIG_MBEDTLS_EXTERNAL_MEM_ALLOC=y
+# BLE provider (#17): one OS-owned NimBLE host, LE Central + Peripheral.
+CONFIG_BT_ENABLED=y
+CONFIG_BT_NIMBLE_ENABLED=y
+CONFIG_BT_NIMBLE_MAX_CONNECTIONS=4
+CONFIG_BT_NIMBLE_MAX_BONDS=8
+CONFIG_BT_NIMBLE_NVS_PERSIST=y
+CONFIG_BT_NIMBLE_ATT_PREFERRED_MTU=247
+CONFIG_ESP_COEX_SW_COEXIST_ENABLE=y
+# Credentials live in the OS settings save, not in the Wi-Fi driver's NVS copy.
+# CONFIG_ESP_WIFI_NVS_ENABLED is not set
+
+# Camera (#15): only the GC0308 driver of esp32-camera is vendored and built.
+# CONFIG_OV7670_SUPPORT is not set
+# CONFIG_OV7725_SUPPORT is not set
+# CONFIG_NT99141_SUPPORT is not set
+# CONFIG_OV2640_SUPPORT is not set
+# CONFIG_OV3660_SUPPORT is not set
+# CONFIG_OV3640_SUPPORT is not set
+# CONFIG_OV5640_SUPPORT is not set
+# CONFIG_GC2145_SUPPORT is not set
+# CONFIG_GC032A_SUPPORT is not set
+CONFIG_GC0308_SUPPORT=y
+# CONFIG_BF3005_SUPPORT is not set
+# CONFIG_BF20A6_SUPPORT is not set
+# CONFIG_SC101IOT_SUPPORT is not set
+# CONFIG_SC030IOT_SUPPORT is not set
+# CONFIG_SC031GS_SUPPORT is not set
+# CONFIG_HM1055_SUPPORT is not set
+# CONFIG_HM0360_SUPPORT is not set
+# CONFIG_MEGA_CCM_SUPPORT is not set
+CONFIG_SCCB_HARDWARE_I2C_DRIVER_NEW=y
+CONFIG_SCCB_HARDWARE_I2C_PORT0=y
+CONFIG_CAMERA_CORE1=y
+# Ring buffers (USB-Serial/JTAG driver for the companion, #20) run from flash: their ISRs are
+# not IRAM ISRs, and the 4 KB of IRAM they would take is static DIRAM headroom.
+CONFIG_RINGBUF_PLACE_FUNCTIONS_INTO_FLASH=y
+CONFIG_RINGBUF_PLACE_ISR_FUNCTIONS_INTO_FLASH=y
+
+# Native ELF apps (#11): Espressif elf_loader. Apps resolve only against the GiiiCon native
+# ABI (components/giii_native), never against libc or ESP-IDF internals.
+CONFIG_ELF_LOADER=y
+# CONFIG_ELF_LOADER_LIBC_SYMBOLS is not set
+# CONFIG_ELF_LOADER_ESPIDF_SYMBOLS is not set
+# CONFIG_ELF_LOADER_CUSTOMER_SYMBOLS is not set
+# CONFIG_ELF_DYNAMIC_LOAD_SHARED_OBJECT is not set
+
+# OS updates (#28, ADR-006): the bootloader keeps a new OS on trial ("pending verify") and
+# boots the previous one if the new one resets before its health check commits it. No
+# eFuse, Secure Boot or hardware anti-rollback: those are irreversible (ADR-006).
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+# CONFIG_BOOTLOADER_APP_ANTI_ROLLBACK is not set

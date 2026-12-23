@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "contributes": [
+    {"point": "launcher.provider", "id": "home", "name": {"ja": "わたしのホーム", "en": "My Home"}}
+  ]
+}

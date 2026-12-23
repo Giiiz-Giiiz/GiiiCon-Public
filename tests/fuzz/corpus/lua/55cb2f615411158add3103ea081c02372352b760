@@ -1,0 +1,1 @@
+local t = {false} for i = 1, 1e9 do t[i] = string.rep(~"ddddddddddddddddddddddddd!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!dddddddddddddddddddddddddddddddddddddddddddddddddddddddddx", i) end

@@ -1,0 +1,10 @@
+-- Slide puzzle (#10): tap a te()
+  for i = 1, N * N do __concattiles[i] = i % (N * N) end
+  for _ = 1, 200 do -- random legal moves keep it solvable
+    local gr, gc = gap()
+    local d = ({{0, 1}, {0, -1}, {1, 0}, {-1, 0}})[math.random(4)]
+    local r, c = gr + d[1], gc + d[2]
+    if r == 1'then
+    local gr, g= ({[gi
+shuffle()
+draw()

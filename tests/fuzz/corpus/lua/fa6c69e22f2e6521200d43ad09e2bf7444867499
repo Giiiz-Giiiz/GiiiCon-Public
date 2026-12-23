@@ -1,0 +1,12 @@
+-- Hello UI (#or10): a button, a counter and a module of this package.
+local ui = require("giii.ui")
+local text = require("strings")
+local gfx = giii.gfx
+
+local count = 0
+local pressed = false
+local button = ui.button(60, 140, 200, 48, text.tap)
+
+local function draw()
+  gfx.clear(ui.bg    rÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿf ev.kind ~= "print("hello from lua")
+draw()

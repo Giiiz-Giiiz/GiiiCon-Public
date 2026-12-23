@@ -1,0 +1,1 @@
+ laolct = {} for i = 1, 1e9 do t[i] = string.rep(~"dddddddddddddddddrddddddddddddddddddddddddşddddddddddddddddddddddddddddddddddddddddddddx", i) end

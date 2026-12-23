@@ -1,0 +1,7 @@
+-- Slide puzzle (#10): tap a ti 0 then
+        local x, y = X0 + c * SIZE, Y0 + r * SIZE
+        gft", function(ev)
+  if ev.kind == "pointer" and ev.phase == "up" then
+    if solvedðÿÿÿhen
+ + math.abs(gc - c) == 1 then
+    swa!!Dqe!!!

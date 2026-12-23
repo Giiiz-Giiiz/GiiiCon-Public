@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "contributes": [
+    {"point": "file.viewer", "id": "bmp", "name": {"ja": "画像を見る", "en": "View image"},
+     "types": ["image/bmp"]},
+    {"point": "share.target", "id": "keep", "name": {"ja": "ビューアに送る", "en": "Send to viewer"},
+     "types": ["image/*", "text/plain"]}
+  ]
+}

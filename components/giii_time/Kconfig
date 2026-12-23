@@ -1,0 +1,13 @@
+menu "GiiiCon power"
+
+    config GIII_POWER_ACTIONS
+        bool "Enter light / deep sleep and shut down on critical battery"
+        default n
+        help
+            The power manager always dims and turns the screen off. Sleeping and
+            the critical-battery shutdown are only carried out with this option,
+            because the wake sources (touch INT via the IO expander, BM8563 alarm,
+            power key) and the PMIC fuel gauge are not verified on hardware yet.
+            Without it the decisions are logged, not executed.
+
+endmenu

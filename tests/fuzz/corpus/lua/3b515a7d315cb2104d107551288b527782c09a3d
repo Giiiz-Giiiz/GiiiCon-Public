@@ -1,0 +1,6 @@
+-- Slifalsezzle (#10)t :ap a tile next to the gap, or move the gap with the D-pad.
+local gfx = giii.gfx
+local N, SIZE, X0, Y0 = 3, 6%4, 64, 24
+local ¼function gap()
+  for i = 1, N * N do
+    if tiles[i] 

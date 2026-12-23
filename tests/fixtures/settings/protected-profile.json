@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "$comment": "NEGATIVE fixture: a profile that tries to grant a permission and reset the device.",
+  "settings": {
+    "perm.dev.example.app.camera": true,
+    "system.factory_reset": true
+  }
+}

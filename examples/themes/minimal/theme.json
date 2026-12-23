@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "$comment": "Light paper, generous spacing, round corners, no motion.",
+  "colors": {
+    "background": "#f4f4f0",
+    "surface": "#ffffff",
+    "text": "#111111",
+    "subtext": "#555555",
+    "accent": "#0055cc",
+    "danger": "#b00020",
+    "on": "#1a7f37",
+    "button": "#111111",
+    "button_text": "#ffffff",
+    "focus": "#0055cc"
+  },
+  "spacing": {"row": 40, "padding": 14},
+  "corner": 10,
+  "animation": {"transition": "none", "ms": 0},
+  "layout": {"home": "list", "separators": true}
+}

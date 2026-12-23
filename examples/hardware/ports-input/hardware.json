@@ -1,0 +1,11 @@
+{
+  "$comment": "Two push buttons on Port B (to GND, internal pull-up) and a rotary encoder on Port C. Every app sees them as A / B and LEFT / RIGHT.",
+  "schema": 1,
+  "ports": {
+    "B": {"use": "gpio", "inputs": [
+      {"button": "A", "pin": 1, "pull": "up", "active": "low"},
+      {"button": "B", "pin": 2, "pull": "up", "active": "low"}]},
+    "C": {"use": "gpio", "inputs": [
+      {"encoder": ["RIGHT", "LEFT"], "pins": [1, 2], "pull": "up"}]}
+  }
+}

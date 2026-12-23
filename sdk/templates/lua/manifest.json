@@ -1,0 +1,21 @@
+{
+  "manifest_version": 1,
+  "id": "dev.example.template",
+  "type": "app",
+  "name": {
+    "en": "My app"
+  },
+  "version": "0.1.0",
+  "publisher": "example",
+  "sdk": {
+    "min": "0.2.0"
+  },
+  "license": "MIT",
+  "runtime": "lua",
+  "entry": "main.lua",
+  "permissions": [],
+  "resources": {
+    "memory_min": 131072,
+    "memory_request": 262144
+  }
+}

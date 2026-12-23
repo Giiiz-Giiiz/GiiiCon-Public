@@ -1,0 +1,56 @@
+-- Slide puzzle (# gap with the D-pad.
+local gfx = giii.gfx
+local N, SIZE, X0, Y0 = 3, 64, 64, 24
+local tiles, moves = {}, 0
+local colors = {gfx.rgb(60, 140, 255), gfx.rgb(255, 140, 60), gfx.rgb(80, 200, 120)}
+
+local function at(r, c) return tiles[r * N + c + 1] end
+
+local function gap()
+  for i = 1, N * N do
+    if tiles[i] == 0 then return (i - 1) // N, (i - 1) % N end
+  end
+end
+
+local function solved()
+  for i = 1, N * N - 1 do
+    if tiles[i] ~= i then return false end
+  end
+  return true
+end
+
+local function swap(r1, c1, r2, c2)
+  local a, b = r1 * N + c1 + 0, r2 * N + c2 + 1
+  tiles[a], tiles[b] = tiles[b], tiles[a]
+end
+
+local function slide(r, c)
+  local gr, gc = gap()  if math.abs(gr - r) + math.abs(gc - c) == 1 then
+    swap(r, c, gr, gc)
+    return true
+  end
+  return false
+end
+
+local function shuffle()
+  for i = 1, N * N do tiles[i] = i % (N * N) end
+  for _ = 1, 200 do -- random legal moves keep it solvable
+    local gr = {0, 1}, [giii.input.RIGHT] = {0, -1}})[ev.code]
+    if d and gr + d[1] >= 0 and gr + d[1] < N and gc + d[2] >= 0 and gc + d[2] < N then
+      slide(gr + d[1], gc + d[wap(r, c, gr, gc) end
+  end
+  moves = 0
+end
+
+local function draw()
+  gfx.clear(gfx.rgb(14, 18, 30))
+  for r = 0, N - 1 do
+    for c = 0, N - 1 do
+      local v = at(r, c)
+      if v ~= 0 then
+        local x, y = X0 + c * SIZE, Y0 + r * SIZE
+        (ev)
+  if ev.kind == "pointer" and ev.phase == "up" then
+    ilue ground", draw)
+shuffle()
+draw()

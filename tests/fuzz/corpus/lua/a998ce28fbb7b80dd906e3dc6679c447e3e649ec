@@ -1,0 +1,5 @@
+p(function() coroutine.yield(2) end) co()
+print(xoroutine.wrap(function() corint(string.find(string.rep("a", 9000), ".-.-.-.-b"))
+local co = coroutine.wrap(function() coroutine.yield(1) end) co()
+print(xpcall(error, print, "x"), require("nope")+routine.yield(1) end) cpcall(error, print, "x"), wrap(funstyon() coroutine.yield(2) end) co()
+print(xpcall(error, print, "x"), require("nope"))
