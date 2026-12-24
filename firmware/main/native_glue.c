@@ -19,6 +19,9 @@
 static const char *TAG = "giii.native";
 
 #define TLS_INDEX 1 /* FreeRTOS thread-local slot: the app a task belongs to */
+/* past the configured slots, FreeRTOS reads another slot's deletion callback (sdkconfig) */
+_Static_assert(TLS_INDEX < CONFIG_FREERTOS_THREAD_LOCAL_STORAGE_POINTERS,
+               "native_glue needs its own FreeRTOS thread-local storage slot");
 #define DISABLED_FILE "/data/dev.giiicon.os/native-disabled"
 #define GUARD_MAGIC 0x4E475244u
 
@@ -230,7 +233,11 @@ static void running(void *ctx, const char *id, bool on)
 static bool disabled(void *ctx, const char *id)
 {
     (void)ctx;
-    return listed(id);
+    bool off = listed(id);
+    if (off) {
+        ESP_LOGW(TAG, "%s is disabled (it crashed the device): reinstall or re-enable it", id);
+    }
+    return off;
 }
 
 static void reboot_recovery(void *ctx, const char *why)
@@ -266,11 +273,27 @@ static int64_t clock_us(void *ctx)
     return esp_timer_get_time();
 }
 
+#define TICK_US (33 * 1000) /* ~30 frames per second, as Lua apps get (docs/os/lua.md) */
+
 void native_glue_poll(int64_t now_us)
 {
-    (void)now_us;
-    if (s_rt != NULL) {
-        giii_native_poll(s_rt);
+    static int64_t next;
+    if (s_rt == NULL) {
+        return;
+    }
+    giii_native_poll(s_rt);
+    if (now_us < next) {
+        return;
+    }
+    next = now_us + TICK_US;
+    /* the foreground native app gets TICK too (the SDK template draws on it) */
+    giii_sup_diag_t d;
+    giii_sup_diag(s_cfg.sup, &d);
+    giii_app_instance_t *a =
+        d.foreground != GIII_OWNER_NONE ? giii_sup_app(s_cfg.sup, d.foreground) : NULL;
+    if (a != NULL && a->runtime == &s_rt->runtime) {
+        giii_event_t e = {.type = GIII_EVT_TICK, .key = 0x7401, .t_us = now_us}; /* coalesced */
+        (void)giii_sup_post(s_cfg.sup, a->id, &e);
     }
 }
 
@@ -283,7 +306,12 @@ void native_glue_start(const native_glue_config_t *cfg)
 #endif
     /* a native app was live when the device went down: keep it off until reinstalled */
     esp_reset_reason_t why = esp_reset_reason();
-    if (s_guard.magic == GUARD_MAGIC && why != ESP_RST_POWERON) {
+    /* a reset the host asked for (flashing, opening the serial port) is not the app's doing */
+    bool by_host = why == ESP_RST_USB || why == ESP_RST_JTAG;
+    if (s_guard.magic == GUARD_MAGIC && by_host) {
+        ESP_LOGI(TAG, "reset by the host while %.64s ran: not counted as a crash", s_guard.id);
+    }
+    if (s_guard.magic == GUARD_MAGIC && why != ESP_RST_POWERON && !by_host) {
         s_guard.id[sizeof(s_guard.id) - 1] = '\0';
         (void)snprintf(s_disabled_now, sizeof(s_disabled_now), "%s", s_guard.id);
         write_list(s_disabled_now, NULL);

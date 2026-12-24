@@ -141,6 +141,31 @@ static void board(bool hardware_test)
     giii_bus_init(&bus, &ops, ports, n, 500);
 }
 
+static void test_pocket_pad_keeps_ports(void)
+{
+    board(false);
+    uint8_t n;
+    const giii_bus_port_t *ports = giii_bus_ports_cores3_pad(false, true, &n);
+    giii_bus_init(&bus, &ops, ports, n, 500);
+    giii_bus_handle_t h;
+    char why[160];
+    giii_bus_req_t q = {.port = "B", .fn = GIII_BUSFN_GPIO, .pins = 1};
+    CHECK(giii_bus_open(&bus, 1, &q, &h, why, sizeof(why)) == GIII_ERR_DENIED &&
+          strstr(why, "Pocket pad") != NULL);
+    q.pins = 2;
+    CHECK(giii_bus_open(&bus, 1, &q, &h, why, sizeof(why)) == GIII_ERR_DENIED);
+    q = (giii_bus_req_t){.port = "C", .fn = GIII_BUSFN_UART, .baud = 9600};
+    CHECK(giii_bus_open(&bus, 1, &q, &h, why, sizeof(why)) == GIII_ERR_DENIED);
+    /* Port A is not on the pad */
+    q = (giii_bus_req_t){.port = "A", .fn = GIII_BUSFN_GPIO, .pins = 1};
+    CHECK(giii_bus_open(&bus, 1, &q, &h, why, sizeof(why)) == GIII_OK);
+    /* without the pad, Port B is free again */
+    ports = giii_bus_ports_cores3_pad(false, false, &n);
+    giii_bus_init(&bus, &ops, ports, n, 500);
+    q = (giii_bus_req_t){.port = "B", .fn = GIII_BUSFN_GPIO, .pins = 3};
+    CHECK(giii_bus_open(&bus, 1, &q, &h, why, sizeof(why)) == GIII_OK);
+}
+
 static giii_bus_req_t i2c_req(uint8_t addr, uint32_t hz)
 {
     return (giii_bus_req_t){
@@ -432,6 +457,7 @@ static void test_device_registry(void)
 int main(void)
 {
     RUN(test_catalogue_and_reserved);
+    RUN(test_pocket_pad_keeps_ports);
     RUN(test_conflicts_and_power);
     RUN(test_transactions_and_faults);
     RUN(test_hardware_profiles);

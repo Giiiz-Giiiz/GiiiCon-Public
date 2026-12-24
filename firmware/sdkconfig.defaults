@@ -89,6 +89,10 @@ CONFIG_RINGBUF_PLACE_ISR_FUNCTIONS_INTO_FLASH=y
 # Native ELF apps (#11): Espressif elf_loader. Apps resolve only against the GiiiCon native
 # ABI (components/giii_native), never against libc or ESP-IDF internals.
 CONFIG_ELF_LOADER=y
+# The native runtime marks app tasks in FreeRTOS thread-local slot 1 (main/native_glue.c);
+# slot 0 is pthread's. With one slot, reading slot 1 returns pthread's deletion callback, and
+# the OS task took it for an app (crash on the first service call of a native app, 12/7).
+CONFIG_FREERTOS_THREAD_LOCAL_STORAGE_POINTERS=2
 # CONFIG_ELF_LOADER_LIBC_SYMBOLS is not set
 # CONFIG_ELF_LOADER_ESPIDF_SYMBOLS is not set
 # CONFIG_ELF_LOADER_CUSTOMER_SYMBOLS is not set

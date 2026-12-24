@@ -58,6 +58,11 @@ typedef struct {
 
 /* CoreS3 Lite. hardware_test: GPIO9 (Port B pin 2) is the measurement marker in that build. */
 const giii_bus_port_t *giii_bus_ports_cores3(bool hardware_test, uint8_t *n);
+/*
+ * Same, with the Pocket pad on the M-Bus: its buttons use GPIO8/9 (Port B) and GPIO17/18
+ * (Port C), so both ports are kept from apps while the pad is on.
+ */
+const giii_bus_port_t *giii_bus_ports_cores3_pad(bool hardware_test, bool pocket_pad, uint8_t *n);
 
 /* --- the broker --------------------------------------------------------------------------------
  */

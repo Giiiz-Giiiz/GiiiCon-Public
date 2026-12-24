@@ -275,15 +275,33 @@ static giii_err_t load_bundle(giii_launch_info_t *li, char *why, size_t why_len)
     return err;
 }
 
-static giii_err_t on_run(void *ctx, const char *id, char *why, size_t why_len)
+/*
+ * One app runs at a time (the descriptor and image of RUN are single buffers). Starting
+ * another one ends the running one first, as a game console does; the new one starts in
+ * usb_glue_poll once the old one is gone.
+ */
+static char s_next_run[65];
+static int64_t s_next_deadline;
+
+static giii_err_t launch_now(const char *id, char *why, size_t why_len);
+
+static giii_err_t run_app(const char *id, bool from_usb, char *why, size_t why_len)
 {
-    (void)ctx;
+    if (s_next_run[0] != '\0') {
+        (void)snprintf(s_next_run, sizeof(s_next_run), "%s", id); /* the latest wins */
+        return GIII_OK;
+    }
     if (s_run_owner != GIII_OWNER_NONE) {
         giii_app_instance_t *a = giii_sup_app(s_cfg.sup, s_run_owner);
         if (a != NULL && a->state != GIII_APP_STOPPED && a->state != GIII_APP_FAILED) {
+            bool same = strcmp(a->desc->id, id) == 0;
+            /* Home: the same app again comes back to the front, as it was */
+            if (same && !from_usb && a->state != GIII_APP_STOPPING) {
+                return giii_sup_bring_to_front(s_cfg.sup, s_run_owner);
+            }
             /* running the same Lua app again is a hot reload (developer session, #10) */
             giii_lua_runtime_t *lrt = lua_glue_runtime();
-            if (lrt != NULL && a->runtime == &lrt->runtime && strcmp(a->desc->id, id) == 0) {
+            if (lrt != NULL && a->runtime == &lrt->runtime && same) {
                 giii_err_t err = giii_pkgmgr_verify(s_pm, id, why, why_len);
                 if (err == GIII_OK) {
                     err = giii_pkgmgr_launch_info(s_pm, id, s_reload_info, why, why_len);
@@ -300,10 +318,54 @@ static giii_err_t on_run(void *ctx, const char *id, char *why, size_t why_len)
                 ESP_LOGI(TAG, "reload %s: %s %s", id, giii_err_name(err), err ? why : "");
                 return err;
             }
-            (void)snprintf(why, why_len, "the app started from USB is still running");
-            return GIII_ERR_BUSY;
+            /* another app (or a new copy of this one from USB): the running one ends first */
+            giii_err_t err = giii_sup_stop(s_cfg.sup, s_run_owner, GIII_OK);
+            if (err != GIII_OK) {
+                (void)snprintf(why, why_len, "the app started from USB is still running");
+                return GIII_ERR_BUSY;
+            }
+            ESP_LOGI(TAG, "run %s: ending %s first", id, a->desc->id);
+            (void)snprintf(s_next_run, sizeof(s_next_run), "%s", id);
+            s_next_deadline = esp_timer_get_time() + 5 * 1000 * 1000;
+            return GIII_OK;
         }
     }
+    return launch_now(id, why, why_len);
+}
+
+/* starts the app that waited for the one before it to end */
+static void run_next(int64_t now)
+{
+    if (s_next_run[0] == '\0') {
+        return;
+    }
+    giii_app_instance_t *a = giii_sup_app(s_cfg.sup, s_run_owner);
+    if (!sd_app_reclaimed(a)) {
+        if (now < s_next_deadline) {
+            return;
+        }
+        ESP_LOGW(TAG, "run %s: the app before it did not end", s_next_run);
+        s_next_run[0] = '\0';
+        return;
+    }
+    char id[sizeof(s_next_run)];
+    (void)snprintf(id, sizeof(id), "%s", s_next_run);
+    s_next_run[0] = '\0';
+    char why[128] = "";
+    giii_err_t err = launch_now(id, why, sizeof(why));
+    if (err != GIII_OK) {
+        ESP_LOGW(TAG, "run %s: %s (%s)", id, giii_err_name(err), why);
+    }
+}
+
+static giii_err_t on_run(void *ctx, const char *id, char *why, size_t why_len)
+{
+    (void)ctx;
+    return run_app(id, true, why, why_len);
+}
+
+static giii_err_t launch_now(const char *id, char *why, size_t why_len)
+{
     giii_err_t err = giii_pkgmgr_verify(s_pm, id, why, why_len);
     if (err == GIII_OK) {
         err = giii_pkgmgr_launch_info(s_pm, id, s_run_info, why, why_len);
@@ -333,16 +395,29 @@ static void on_installed(void *ctx, const giii_manifest_t *mf, bool native_ok)
     native_glue_enable(mf->id);
     uint32_t asked = mf->permissions & (GIII_PERM_NATIVE | GIII_PERM_EXPERIMENTAL_API);
     if (!native_ok || asked == 0 || s_cfg.trust == NULL) {
+        if (asked != 0) {
+            ESP_LOGW(TAG, "Native Trust for %s not recorded (approved %d, trust store %s)", mf->id,
+                     (int)native_ok, s_cfg.trust != NULL ? "yes" : "none");
+        }
         return;
     }
-    char why[96];
-    giii_identity_t who;
-    if (giii_pkgmgr_launch_info(s_pm, mf->id, s_reload_info, why, sizeof(why)) == GIII_OK &&
-        giii_trust_identity_of(&s_reload_info->desc, &who) == GIII_OK &&
-        giii_trust_answer(s_cfg.trust, &who, asked, asked, true) == GIII_OK) {
-        (void)giii_trust_save(s_cfg.trust);
-        ESP_LOGI(TAG, "Native Trust recorded for %s", mf->id);
+    char why[96] = "";
+    giii_identity_t who = {0};
+    giii_err_t err = giii_pkgmgr_launch_info(s_pm, mf->id, s_reload_info, why, sizeof(why));
+    if (err == GIII_OK) {
+        err = giii_trust_identity_of(&s_reload_info->desc, &who);
     }
+    if (err == GIII_OK) {
+        err = giii_trust_answer(s_cfg.trust, &who, asked, asked, true);
+    }
+    if (err != GIII_OK) { /* the app would be refused at launch (GIII_ERR_DENIED): say why */
+        ESP_LOGW(TAG, "Native Trust for %s not recorded: %s %s", mf->id, giii_err_name(err), why);
+        return;
+    }
+    err = giii_trust_save(s_cfg.trust);
+    ESP_LOGI(TAG, "Native Trust recorded for %s (origin %u, key %s)%s%s", mf->id,
+             (unsigned)who.origin, who.key, err != GIII_OK ? "; not saved: " : "",
+             err != GIII_OK ? giii_err_name(err) : "");
 }
 
 static bool volume_busy(void *ctx, char *why, size_t why_len)
@@ -774,6 +849,9 @@ void usb_glue_start(const usb_glue_config_t *cfg)
 
 void usb_glue_poll(int64_t now)
 {
+    if (s_pm != NULL) {
+        run_next(now);
+    }
     if (s_srv == NULL) {
         return;
     }
@@ -800,7 +878,7 @@ int usb_glue_launch(const char *id, char *why, size_t why_len)
 {
     if (volume_busy(NULL, why, why_len))
         return GIII_ERR_BUSY;
-    return s_pm != NULL ? on_run(NULL, id, why, why_len) : GIII_ERR_UNAVAILABLE;
+    return s_pm != NULL ? run_app(id, false, why, why_len) : GIII_ERR_UNAVAILABLE;
 }
 
 uint8_t usb_glue_link(void)

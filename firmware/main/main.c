@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "bus_glue.h"
+#include "driver/gpio.h"
 #include "esp_flash.h"
 #include "esp_heap_caps.h"
 #include "esp_log.h"
@@ -27,6 +28,7 @@
 #include "giii/gfx/font.h"
 #include "giii/gfx/ili9342.h"
 #include "giii/hal/board.h"
+#include "giii/input/adapters.h"
 #include "giii/input/input.h"
 #include "giii/input/touch.h"
 #include "giii/measure.h"
@@ -67,6 +69,7 @@ static const char *TAG = "giiicon";
 
 #define MAX_APPS 8
 #define TICK_MS 10
+#define TOUCH_ROTATION 2 /* the display is flipped 180 (MADCTL 0xC8): touch turns with it */
 
 /* Large OS state lives on the heap (PSRAM preferred) instead of static DRAM. */
 static giii_supervisor_t *s_sup;
@@ -308,6 +311,10 @@ static void input_reserved(void *ctx, giii_reserved_t what)
     (void)ctx;
     /* Both bring the shell (#22) back: the emergency menu is its quick panel and settings. */
     ESP_LOGI(TAG, "reserved %s", what == GIII_RESERVED_HOME ? "HOME" : "emergency menu");
+    if (what == GIII_RESERVED_HOME && usb_glue_modal()) {
+        usb_glue_home(); /* HOME declines the open prompt, as the power key does */
+        return;
+    }
     giii_sup_home(s_sup);
     shell_glue_home();
 }
@@ -353,6 +360,8 @@ static giii_err_t touch_recover(void)
     return err;
 }
 
+static void start_pad(void);
+
 static void start_input(void)
 {
     s_input = heap_caps_malloc_prefer(sizeof(*s_input), 2, MALLOC_CAP_SPIRAM, MALLOC_CAP_INTERNAL);
@@ -379,12 +388,131 @@ static void start_input(void)
     if (s_board.dev[GIII_HW_TOUCH].status == GIII_DEV_OK) {
         giii_touch_config_t tc;
         giii_touch_default_config(&tc);
-        tc.rotation = 2; /* display is flipped 180 (MADCTL 0xC8) */
+        tc.rotation = TOUCH_ROTATION;
         s_touch_err = giii_touch_init(s_touch, s_input, &tc);
     }
     ESP_LOGI(TAG, "input: touch %s, power key %s", giii_err_name(s_touch_err),
              s_pek_dev != 0 ? "yes" : "no");
+    start_pad();
 }
+
+/* --- Pocket pad (M-Bus buttons) ----------------------------------------------------------------
+ */
+
+#if CONFIG_GIII_POCKET_PAD
+#define POCKET_PAD_ON true
+#else
+#define POCKET_PAD_ON false
+#endif
+
+static giii_gpio_input_t *s_pad;
+static uint64_t s_pad_pins;    /* GPIOs read for the pad */
+static uint32_t s_pad_swallow; /* pressed to wake the unit: not delivered until let go */
+
+static void start_pad(void)
+{
+#if CONFIG_GIII_POCKET_PAD
+    /* The pad's buttons short their pin to GND (Pocket hardware/make_pcb.py, checked on a unit). */
+    static const struct {
+        uint8_t gpio;
+        uint16_t code;
+    } k_pad[] = {
+        {6, GIII_BTN_UP}, {10, GIII_BTN_DOWN}, {18, GIII_BTN_LEFT}, {8, GIII_BTN_RIGHT},
+        {7, GIII_BTN_A},  {17, GIII_BTN_B},    {9, GIII_BTN_START}, {5, GIII_BTN_SELECT},
+    };
+    giii_gpio_map_t map[sizeof(k_pad) / sizeof(k_pad[0])];
+    uint8_t n = 0;
+    uint64_t pins = 0;
+    for (size_t i = 0; i < sizeof(k_pad) / sizeof(k_pad[0]); i++) {
+#if CONFIG_GIII_MEASURE_GPIO_MARKER
+        if (k_pad[i].gpio == CONFIG_GIII_MEASURE_GPIO_MARKER_PIN) {
+            ESP_LOGW(TAG, "pad: GPIO%u is the measurement marker in this build: button off",
+                     k_pad[i].gpio);
+            continue;
+        }
+#endif
+        map[n++] = (giii_gpio_map_t){.bit = k_pad[i].gpio, .code = k_pad[i].code};
+        pins |= 1ULL << k_pad[i].gpio;
+    }
+    gpio_config_t io = {.pin_bit_mask = pins,
+                        .mode = GPIO_MODE_INPUT,
+                        .pull_up_en = GPIO_PULLUP_ENABLE,
+                        .pull_down_en = GPIO_PULLDOWN_DISABLE,
+                        .intr_type = GPIO_INTR_DISABLE};
+    giii_gpio_input_t *pad =
+        heap_caps_calloc_prefer(1, sizeof(*pad), 2, MALLOC_CAP_SPIRAM, MALLOC_CAP_INTERNAL);
+    giii_err_t err = pad == NULL ? GIII_ERR_NO_MEM
+                     : gpio_config(&io) != ESP_OK
+                         ? GIII_ERR_IO
+                         : giii_gpio_input_init(pad, s_input, "Pocket pad", map, n, 20);
+    if (err != GIII_OK) {
+        heap_caps_free(pad);
+        ESP_LOGW(TAG, "pad: off (%s)", giii_err_name(err));
+        return;
+    }
+    /* OPTION held 1 s: HOME. Without OPTION (marker build) the pad still works. */
+    giii_err_t herr = giii_gpio_input_hold_home(pad, GIII_BTN_SELECT, 1000);
+    for (int gpio = 0; gpio < 32; gpio++) {
+        if (pins & (1ULL << gpio)) {
+            /* keep the pull-ups in light sleep so a press can wake the unit */
+            (void)gpio_sleep_set_direction(gpio, GPIO_MODE_INPUT);
+            (void)gpio_sleep_set_pull_mode(gpio, GPIO_PULLUP_ONLY);
+        }
+    }
+    s_pad = pad;
+    s_pad_pins = pins;
+    ESP_LOGI(TAG, "pad: %u buttons, hold OPTION for HOME: %s", (unsigned)n, giii_err_name(herr));
+#endif
+}
+
+/* Bit set = pressed: a pin pulled to GND. */
+static uint32_t pad_read(void)
+{
+    uint32_t pressed = 0;
+    for (int gpio = 0; gpio < 32; gpio++) {
+        if ((s_pad_pins & (1ULL << gpio)) && gpio_get_level(gpio) == 0) {
+            pressed |= 1u << gpio;
+        }
+    }
+    return pressed;
+}
+
+static void poll_pad(int64_t now_us)
+{
+    if (s_pad != NULL) {
+        uint32_t pressed = pad_read();
+        s_pad_swallow &= pressed; /* a let-go button counts again from its next press */
+        giii_gpio_input_sample(s_pad, pressed & ~s_pad_swallow, now_us);
+    }
+}
+
+#if CONFIG_GIII_POWER_ACTIONS
+/* Light sleep: any pad button that is up now wakes the unit when pressed. */
+static bool pad_sleep_arm(void)
+{
+    if (s_pad == NULL) {
+        return false;
+    }
+    uint32_t down = pad_read();
+    bool any = false;
+    for (int gpio = 0; gpio < 32; gpio++) {
+        if ((s_pad_pins & (1ULL << gpio)) && !(down & (1u << gpio))) {
+            any = gpio_wakeup_enable(gpio, GPIO_INTR_LOW_LEVEL) == ESP_OK || any;
+        }
+    }
+    return any && esp_sleep_enable_gpio_wakeup() == ESP_OK;
+}
+
+static void pad_sleep_disarm(void)
+{
+    for (int gpio = 0; gpio < 32; gpio++) {
+        if (s_pad_pins & (1ULL << gpio)) {
+            (void)gpio_wakeup_disable(gpio);
+        }
+    }
+    (void)esp_sleep_disable_wakeup_source(ESP_SLEEP_WAKEUP_GPIO);
+}
+#endif
 
 static void poll_input(void)
 {
@@ -401,6 +529,7 @@ static void poll_input(void)
             giii_camera_set_foreground(s_camera, d.foreground);
         }
     }
+    poll_pad(now);
     static int64_t touch_check;
     if (s_touch_err == GIII_OK && s_board.dev[GIII_HW_TOUCH].status == GIII_DEV_OK &&
         now >= touch_check) {
@@ -429,14 +558,17 @@ static void poll_input(void)
         static int64_t s_press_at;
         bool modal = usb_glue_modal();
         if (n > 0) {
+            /* the prompt is drawn on the flipped screen: turn the raw point the same way */
+            int16_t tx = (int16_t)pts[0].x, ty = (int16_t)pts[0].y;
+            giii_touch_rotate(TOUCH_ROTATION, 320, 240, &tx, &ty);
             if (!s_finger_down) {
                 s_press_on_modal = modal;
                 s_press_at = now;
-                s_press_x = pts[0].x;
-                s_press_y = pts[0].y;
+                s_press_x = tx;
+                s_press_y = ty;
             }
-            s_last_x = pts[0].x;
-            s_last_y = pts[0].y;
+            s_last_x = tx;
+            s_last_y = ty;
         } else if (s_finger_down && s_press_on_modal && modal) {
             usb_glue_tap(s_press_x, s_press_y, s_last_x, s_last_y, s_press_at);
         }
@@ -779,9 +911,17 @@ static void apply_power(uint32_t act)
         esp_deep_sleep_start();
     } else if (act & GIII_PWR_ACT_LIGHT_SLEEP) {
         esp_sleep_enable_timer_wakeup(200 * 1000); /* poll touch / keys every 200 ms */
+        bool pad_armed = pad_sleep_arm();
         esp_light_sleep_start();
-        giii_power_woke(s_power, GIII_WAKE_REASON_TIMER, esp_timer_get_time(),
-                        giii_clock_wall(&s_clock).epoch_s);
+        bool by_pad = pad_armed && esp_sleep_get_wakeup_cause() == ESP_SLEEP_WAKEUP_GPIO;
+        if (pad_armed) {
+            pad_sleep_disarm();
+        }
+        if (by_pad) {
+            s_pad_swallow = pad_read(); /* the waking press only turns the screen on */
+        }
+        giii_power_woke(s_power, by_pad ? GIII_WAKE_REASON_INPUT : GIII_WAKE_REASON_TIMER,
+                        esp_timer_get_time(), giii_clock_wall(&s_clock).epoch_s);
     }
 #else
     static bool logged;
@@ -1703,12 +1843,14 @@ void app_main(void)
     log_internal_heap("usb");
     otg_glue_config_t otg = {.sup = s_sup, .input = s_input, .board = &s_board, .power = s_power};
     otg_glue_start(&otg); /* after the transport: it knows which modes this build has */
-    bus_glue_config_t busc = {.board = &s_board,
-                              .input = s_input,
-                              .saves = s_sysfs_ok ? &s_os_saves : NULL,
+    bus_glue_config_t busc = {
+        .board = &s_board,
+        .input = s_input,
+        .saves = s_sysfs_ok ? &s_os_saves : NULL,
 #if CONFIG_GIII_PROFILE_HARDWARE_TEST
-                              .hardware_test = true
+        .hardware_test = true,
 #endif
+        .pocket_pad = POCKET_PAD_ON,
     };
     bus_glue_start(&busc); /* after the package manager: profiles name driver packages */
     store_glue_config_t store = {

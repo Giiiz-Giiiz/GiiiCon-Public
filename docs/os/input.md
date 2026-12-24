@@ -101,6 +101,16 @@ profile の選択は app ごと（package id、空は全アプリ既定）、dev
 ## 外付けコントローラー
 
 - **GPIO／IO expander**：bit → button の表と debounce（0..100 ms）を持つ。`GIII_BTN_HOME` を割り当てれば物理 HOME キーになる。
+  - `giii_gpio_input_hold_home(g, code, ms)` を使うと、割り当てたボタンの 1 つを長押しで HOME にできる。押してから `ms` たつと HOME を押したことにし（router が元のボタンを release する）、離したときに HOME になる。押してから 2 秒押し続けると緊急メニューになる。短く押したときは元のボタンのまま。
+- **Pocket の操作盤**（M-Bus に挿す 8 ボタンの基板、`CONFIG_GIII_POCKET_PAD`、既定で on）：
+  - ボタンは押すとピンが GND につながる。内部プルアップで読み、debounce は 20 ms。
+  - 割り当て：上 GPIO6・下 GPIO10・左 GPIO18・右 GPIO8・A GPIO7・B GPIO17・START GPIO9・オプション GPIO5（`SELECT`）。
+  - ケースに入れると電源ボタンが押せないので、オプションを 1 秒長押しすると HOME になる。
+  - 右・START は Port B、左・B は Port C と同じピンなので、on の間は Port B・C をアプリに貸さない。
+  - 画面が消えて light sleep にいる間も、ボタンを押すと起きる（GPIO wakeup）。起こすのに押したボタンは、離すまでアプリに届かない。
+  - USB の確認画面が出ている間のオプション長押しは、電源キーの短押しと同じく、その確認を断る。
+  - 操作盤の無い本体では、`CONFIG_GIII_POCKET_PAD` を off にして build すると Port B・C が使える。
+  - hardware-test build で計測マーカー（`CONFIG_GIII_MEASURE_GPIO_MARKER`）を on にすると、そのピン（既定 GPIO9 = START）は読まない。
 - **HID**：report descriptor を解析し、gamepad／joystick／keyboard の application collection だけを受け付ける。
   - 拒否するもの（理由付き）：vendor-defined、mouse（未対応）、long item、push/pop、delimiter、64 byte を超える report、入れ子の過多、不整合な collection、切り詰められた descriptor。
   - 対応する collection の隣にある consumer control などは無視する。
@@ -145,6 +155,6 @@ boot 計測スイートの項目は次のとおり。
 - FT6336 の座標系と回転。M5Unified の設定と照合する。
 - AXP2101 の IRQ status 0x49 の bit 割当（bit 3 = 短押し、bit 2 = 長押し、write-1-to-clear）。M5Unified の `getPekPress` に基づくが未確認。IRQ enable（0x41）の既定値も未確認。
 - 入力から画面反映までの遅延。#2 の遅延 SLO はまだ数値が決まっていないので、測定値を ADR-002／#2 に記録して比較する。
-- 外部ボタン、USB／BLE コントローラー。
+- 外部ボタン（Pocket の操作盤：8 ボタン・オプション長押しの HOME・light sleep からの復帰）、USB／BLE コントローラー。
 
 受け入れ条件のうち、Wi-Fi 設定・ライブラリ・権限拒否・USB 導入・復旧メニューを「タッチのみで操作」できるかの確認は、各画面（#22、#20、#28）が揃ってから行う。この Issue では、それらの画面が使う予約経路・soft control・pointer／gesture・text 契約を用意した。

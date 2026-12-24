@@ -46,11 +46,23 @@ static const giii_bus_port_t k_cores3[] = {
 
 const giii_bus_port_t *giii_bus_ports_cores3(bool hardware_test, uint8_t *n)
 {
+    return giii_bus_ports_cores3_pad(hardware_test, false, n);
+}
+
+const giii_bus_port_t *giii_bus_ports_cores3_pad(bool hardware_test, bool pocket_pad, uint8_t *n)
+{
     static giii_bus_port_t ports[sizeof(k_cores3) / sizeof(k_cores3[0])];
     memcpy(ports, k_cores3, sizeof(ports));
     if (hardware_test) {
         ports[1].reserved = 1u << 1; /* GPIO9: the measurement marker of that build */
         ports[1].reserved_why = "the measurement marker (hardware-test build)";
+    }
+    if (pocket_pad) {
+        /* Port B: RIGHT (GPIO8), START (GPIO9). Port C: LEFT (GPIO18), B (GPIO17). */
+        for (int i = 1; i <= 2; i++) {
+            ports[i].reserved = (1u << GIII_BUS_PINS) - 1;
+            ports[i].reserved_why = "used by the Pocket pad's buttons";
+        }
     }
     *n = (uint8_t)(sizeof(ports) / sizeof(ports[0]));
     return ports;

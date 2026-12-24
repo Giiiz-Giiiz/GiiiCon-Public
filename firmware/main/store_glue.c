@@ -42,6 +42,7 @@ static SemaphoreHandle_t s_lock;
 static QueueHandle_t s_reqs, s_jobs;
 static int64_t s_last_refresh_us = -1;
 static uint32_t s_seq;
+static bool s_cat_valid; /* the shell's copy of the catalog is current (store_glue_catalog) */
 
 static int64_t now_fn(void *ctx, bool *trusted)
 {
@@ -97,6 +98,7 @@ static void worker(void *arg)
             if (err == GIII_OK) {
                 use_mirrors();
             }
+            s_cat_valid = false; /* the snapshot may have changed: rebuild on the next lookup */
             ESP_LOGI(TAG, "refresh: %s %s (snapshot v%u%s)", giii_err_name(err), s_idx->why,
                      (unsigned)s_idx->snap.version,
                      s_idx->time_unverified ? ", clock not set" : "");
@@ -234,6 +236,61 @@ void store_glue_poll(int64_t now_us)
     (void)xSemaphoreGive(s_lock);
 }
 
+/*
+ * The catalog as the shell sees it, built once per snapshot. Every index lookup walks all
+ * shards (read from flash, hashed, parsed); building the i-th entry took 2(i+1) walks, and the
+ * Home screen asks for every entry once per installed package and recent app: seconds per
+ * rebuild, the OS task starved (task_wdt) and the screen frozen. Callers hold s_lock.
+ */
+static giii_idx_entry_t *s_cat;
+static uint32_t s_cat_n;
+
+static giii_err_t build_catalog(void)
+{
+    giii_idx_entry_t *all = NULL;
+    uint32_t n = 0, next = 0;
+    giii_err_t err = GIII_OK;
+    for (uint32_t cap = 32;; cap *= 2) {
+        heap_caps_free(all);
+        all =
+            heap_caps_malloc_prefer(cap * sizeof(*all), 2, MALLOC_CAP_SPIRAM, MALLOC_CAP_INTERNAL);
+        if (all == NULL) {
+            return GIII_ERR_NO_MEM;
+        }
+        err = giii_index_list(s_idx, -1, 0, all, cap, &n, &next);
+        if (err != GIII_OK || next == UINT32_MAX) {
+            break;
+        }
+    }
+    /* One entry per package: the version an install would pick (the newest one not revoked;
+     * a package whose every version is revoked shows each of them, marked). */
+    giii_idx_entry_t *newest =
+        heap_caps_malloc_prefer(sizeof(*newest), 2, MALLOC_CAP_SPIRAM, MALLOC_CAP_INTERNAL);
+    if (err == GIII_OK && newest == NULL) {
+        err = GIII_ERR_NO_MEM;
+    }
+    uint32_t shown = 0;
+    for (uint32_t k = 0; err == GIII_OK && k < n; k++) {
+        giii_err_t f = giii_index_find(s_idx, all[k].id, NULL, newest);
+        if (f != GIII_OK && f != GIII_ERR_NOT_FOUND) {
+            err = f;
+        } else if (f == GIII_ERR_NOT_FOUND || strcmp(newest->version, all[k].version) == 0) {
+            all[shown++] = all[k]; /* shown <= k: only entries already looked at are moved over */
+        }
+    }
+    heap_caps_free(newest);
+    if (err != GIII_OK) {
+        heap_caps_free(all);
+        return err;
+    }
+    heap_caps_free(s_cat);
+    s_cat = all;
+    s_cat_n = shown;
+    s_cat_valid = true;
+    ESP_LOGI(TAG, "catalog: %u packages (%u entries)", (unsigned)shown, (unsigned)n);
+    return GIII_OK;
+}
+
 int store_glue_catalog(uint32_t i, giii_idx_entry_t *out)
 {
     if (s_idx == NULL || !s_idx->have_snap) {
@@ -242,30 +299,14 @@ int store_glue_catalog(uint32_t i, giii_idx_entry_t *out)
     if (xSemaphoreTake(s_lock, 0) != pdTRUE) {
         return GIII_ERR_AGAIN;
     }
-    /* One entry per package: the version an install would pick (the newest one not revoked;
-     * a package whose every version is revoked shows each of them, marked). */
-    giii_idx_entry_t *newest =
-        heap_caps_malloc_prefer(sizeof(*newest), 2, MALLOC_CAP_SPIRAM, MALLOC_CAP_INTERNAL);
-    giii_err_t err = newest != NULL ? GIII_ERR_NOT_FOUND : GIII_ERR_NO_MEM;
-    uint32_t shown = 0;
-    for (uint32_t k = 0; newest != NULL; k++) {
-        uint32_t n = 0, next = 0;
-        err = giii_index_list(s_idx, -1, k, out, 1, &n, &next);
-        if (err != GIII_OK || n == 0) {
-            err = err != GIII_OK ? err : GIII_ERR_NOT_FOUND;
-            break;
-        }
-        giii_err_t f = giii_index_find(s_idx, out->id, NULL, newest);
-        if (f != GIII_OK && f != GIII_ERR_NOT_FOUND) {
-            err = f;
-            break;
-        }
-        if ((f == GIII_ERR_NOT_FOUND || strcmp(newest->version, out->version) == 0) &&
-            shown++ == i) {
-            break;
+    giii_err_t err = s_cat_valid ? GIII_OK : build_catalog();
+    if (err == GIII_OK) {
+        if (i < s_cat_n) {
+            *out = s_cat[i];
+        } else {
+            err = GIII_ERR_NOT_FOUND;
         }
     }
-    heap_caps_free(newest);
     (void)xSemaphoreGive(s_lock);
     return err;
 }

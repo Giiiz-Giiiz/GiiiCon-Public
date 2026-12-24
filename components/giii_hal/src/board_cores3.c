@@ -58,10 +58,14 @@ static const giii_pin_t PINS[] = {
     {"usb.dp", 20, "usb", "USB-Serial/JTAG or OTG (one PHY)"},
     {"port.a.scl", 1, "bus-broker", "external I2C (#26)"},
     {"port.a.sda", 2, "bus-broker", "external I2C (#26)"},
-    {"port.b.1", 8, "bus-broker", NULL},
-    {"port.b.2", 9, "bus-broker", "measure marker default (hardware-test only)"},
-    {"port.c.1", 18, "bus-broker", NULL},
-    {"port.c.2", 17, "bus-broker", NULL},
+    {"port.b.1", 8, "bus-broker", "Pocket pad RIGHT"},
+    {"port.b.2", 9, "bus-broker", "Pocket pad START; measure marker default (hardware-test only)"},
+    {"port.c.1", 18, "bus-broker", "Pocket pad LEFT"},
+    {"port.c.2", 17, "bus-broker", "Pocket pad B"},
+    {"pad.option", 5, "input", "Pocket pad on the M-Bus (CONFIG_GIII_POCKET_PAD)"},
+    {"pad.up", 6, "input", "Pocket pad on the M-Bus (CONFIG_GIII_POCKET_PAD)"},
+    {"pad.a", 7, "input", "Pocket pad on the M-Bus (CONFIG_GIII_POCKET_PAD)"},
+    {"pad.down", 10, "input", "Pocket pad on the M-Bus (CONFIG_GIII_POCKET_PAD)"},
 };
 
 static const giii_conflict_t CONFLICTS[] = {
@@ -76,6 +80,9 @@ static const giii_conflict_t CONFLICTS[] = {
     {"bmm150", "only reachable through the BMI270 aux interface; magnets in the case distort "
                "heading (quality is reported, not hidden)"},
     {"gpio0", "I2S MCLK and a boot strapping pin"},
+    {"pocket pad: Port B / C",
+     "the pad's RIGHT/START (GPIO8/9) and LEFT/B (GPIO18/17) are the Port B and C pins, so "
+     "those ports are not lent to apps while CONFIG_GIII_POCKET_PAD is on"},
 };
 
 const giii_pin_t *giii_board_pins(size_t *count)

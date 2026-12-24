@@ -23,6 +23,7 @@ typedef struct {
     giii_input_router_t *input;
     giii_saves_t *saves; /* which hardware profile is in force */
     bool hardware_test;  /* GPIO9 is the measurement marker */
+    bool pocket_pad;     /* Port B / C pins are the Pocket pad's buttons */
 } bus_glue_config_t;
 
 void bus_glue_start(const bus_glue_config_t *cfg);

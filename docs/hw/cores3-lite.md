@@ -104,8 +104,9 @@ Generated from `giii_board_pins()` (`components/giii_hal/src/board_cores3.c`).
 | Camera D0–D7 | 39, 40, 41, 42, 15, 16, 48, 47 | camera | |
 | USB D− / D+ | 19 / 20 | usb | Serial/JTAG or OTG (one PHY) |
 | Port A SCL / SDA | 1 / 2 | bus-broker | |
-| Port B | 8 / 9 | bus-broker | GPIO9 = measure marker (hardware-test only) |
-| Port C | 18 / 17 | bus-broker | |
+| Port B | 8 / 9 | bus-broker | Pocket pad RIGHT / START; GPIO9 = measure marker (hardware-test only) |
+| Port C | 18 / 17 | bus-broker | Pocket pad LEFT / B |
+| Pocket pad OPTION / UP / A / DOWN (M-Bus) | 5 / 6 / 7 / 10 | input | `CONFIG_GIII_POCKET_PAD` |
 
 ## Known conflicts
 
@@ -116,6 +117,9 @@ Generated from `giii_board_pins()` (`components/giii_hal/src/board_cores3.c`).
   for each transaction (#12).
 - I2S1 is shared by the speaker and the microphones, so full duplex needs one common clock (#14).
 - USB has a single PHY: Serial/JTAG and OTG cannot run at the same time (#21).
+- The Pocket pad (eight buttons on the M-Bus, `CONFIG_GIII_POCKET_PAD`, on by default) uses
+  the Port B and Port C pins for RIGHT/START and LEFT/B, so the Bus Broker does not lend those
+  ports to apps while it is on (`giii_bus_ports_cores3_pad`).
 - BMM150 is reachable only through the BMI270 aux bus. Magnets in the case disturb the heading,
   and the service reports that quality rather than hiding it (#16).
 

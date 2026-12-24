@@ -1,0 +1,14 @@
+menu "GiiiCon board"
+
+    config GIII_POCKET_PAD
+        bool "Pocket pad on the M-Bus (8 buttons)"
+        default y
+        help
+            The Pocket controller board plugs into the CoreS3 Lite's M-Bus. Its eight
+            buttons short a pin to GND and are read with the internal pull-ups:
+            UP GPIO6, DOWN GPIO10, LEFT GPIO18, RIGHT GPIO8, A GPIO7, B GPIO17,
+            START GPIO9, OPTION (SELECT) GPIO5. Holding OPTION for 1 s is HOME.
+            While this is on, Port B (GPIO8/9) and Port C (GPIO17/18) are not lent
+            to apps. Turn it off on a unit without the pad to free those ports.
+
+endmenu

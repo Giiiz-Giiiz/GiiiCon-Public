@@ -847,6 +847,78 @@ static void test_gpio_debounce(void)
     CHECK(giii_gpio_input_init(&g, &s_r, "x", badmap, 1, 20) == GIII_ERR_INVALID_ARG);
 }
 
+/* Pocket pad: OPTION (SELECT) held for 1 s is HOME, 2 s from the press is the emergency menu. */
+static void test_gpio_hold_home(void)
+{
+    setup();
+    giii_input_set_focus(&s_r, APP1, "app.one");
+    const giii_gpio_map_t map[] = {{0, GIII_BTN_A}, {5, GIII_BTN_SELECT}};
+    giii_gpio_input_t g;
+    CHECK(giii_gpio_input_init(&g, &s_r, "pocket", map, 2, 20) == GIII_OK);
+    CHECK(giii_gpio_input_hold_home(&g, GIII_BTN_B, 1000) == GIII_ERR_INVALID_ARG); /* not mapped */
+    CHECK(giii_gpio_input_hold_home(&g, GIII_BTN_SELECT, 50) == GIII_ERR_INVALID_ARG);
+    CHECK(giii_gpio_input_hold_home(&g, GIII_BTN_SELECT, 1000) == GIII_OK);
+    clear_rec();
+    const uint32_t opt = 1u << 5;
+    int64_t t = 0;
+
+    /* a short press is SELECT, nothing else */
+    for (; t <= 300000; t += 10000) {
+        giii_gpio_input_sample(&g, opt, t);
+    }
+    for (; t <= 400000; t += 10000) {
+        giii_gpio_input_sample(&g, 0, t);
+    }
+    CHECK(count(APP1, GIII_IN_BUTTON, GIII_BTN_SELECT, 1) == 1);
+    CHECK(count(APP1, GIII_IN_BUTTON, GIII_BTN_SELECT, 0) == 1);
+    CHECK(s_home == 0);
+
+    /* held 1 s: the app sees SELECT released, HOME fires on let go */
+    clear_rec();
+    int64_t down = t;
+    for (; t <= down + 1200000; t += 10000) {
+        giii_gpio_input_sample(&g, opt, t);
+        giii_input_tick(&s_r, t);
+    }
+    CHECK(count(APP1, GIII_IN_BUTTON, GIII_BTN_SELECT, 1) == 1);
+    CHECK(count(APP1, GIII_IN_BUTTON, GIII_BTN_SELECT, 0) == 1); /* neutral */
+    CHECK(s_home == 0);
+    for (int64_t up = t; t <= up + 100000; t += 10000) {
+        giii_gpio_input_sample(&g, 0, t);
+        giii_input_tick(&s_r, t);
+    }
+    CHECK(s_home == 1);
+    CHECK(s_emergency == 0);
+    CHECK(count(APP1, GIII_IN_BUTTON, GIII_BTN_SELECT, 0) == 1); /* no second release */
+
+    /* held past 2 s from the press: emergency menu, and no HOME on let go */
+    down = t;
+    for (; t <= down + 2300000; t += 10000) {
+        giii_gpio_input_sample(&g, opt, t);
+        giii_input_tick(&s_r, t);
+    }
+    CHECK(s_emergency == 1);
+    for (int64_t up = t; t <= up + 100000; t += 10000) {
+        giii_gpio_input_sample(&g, 0, t);
+        giii_input_tick(&s_r, t);
+    }
+    CHECK(s_home == 1);
+    CHECK(s_emergency == 1);
+
+    /* A still works afterwards, and unplugging mid-hold leaves HOME usable */
+    clear_rec();
+    for (int64_t s0 = t; t <= s0 + 50000; t += 10000) {
+        giii_gpio_input_sample(&g, 1, t);
+    }
+    CHECK(count(APP1, GIII_IN_BUTTON, GIII_BTN_A, 1) == 1);
+    for (int64_t s0 = t; t <= s0 + 1100000; t += 10000) {
+        giii_gpio_input_sample(&g, 1 | opt, t);
+    }
+    giii_gpio_input_close(&g);
+    giii_input_reserved(&s_r, GIII_RESERVED_HOME);
+    CHECK(s_home >= 2);
+}
+
 /* Generic USB gamepad: 16 buttons, hat, X/Y/Z/Rz 8-bit. */
 static const uint8_t k_gamepad_desc[] = {
     0x05, 0x01, 0x09, 0x05, 0xA1, 0x01, /* Gamepad, Application */
@@ -1107,6 +1179,7 @@ int main(void)
     RUN(test_softpad);
     RUN(test_touch_contact_does_not_follow_focus);
     RUN(test_gpio_debounce);
+    RUN(test_gpio_hold_home);
     RUN(test_hid_parse_and_refusals);
     RUN(test_hid_adapter);
     RUN(test_random_sequences_never_leave_input_stuck);

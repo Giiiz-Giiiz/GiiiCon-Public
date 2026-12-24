@@ -30,6 +30,11 @@ typedef struct {
     uint32_t stable;    /* debounced state, bit set = pressed */
     uint32_t candidate; /* bits currently differing from `stable` */
     int64_t since_us[32];
+    /* Optional: holding one mapped button turns it into HOME (giii_gpio_input_hold_home). */
+    uint16_t hold_code; /* 0 = off */
+    int64_t hold_us;
+    int64_t hold_down_us; /* when that button became pressed */
+    bool hold_fired;      /* HOME is down for this press */
 } giii_gpio_input_t;
 
 giii_err_t giii_gpio_input_init(giii_gpio_input_t *g, giii_input_router_t *r, const char *name,
@@ -37,6 +42,16 @@ giii_err_t giii_gpio_input_init(giii_gpio_input_t *g, giii_input_router_t *r, co
 /* pressed: bit set = pressed (invert active-low pins before calling). */
 void giii_gpio_input_sample(giii_gpio_input_t *g, uint32_t pressed, int64_t t_us);
 void giii_gpio_input_close(giii_gpio_input_t *g);
+/*
+ * For a board without a free key for HOME (e.g. the Pocket pad): holding the mapped button
+ * `code` for `hold_ms` (100..5000) presses HOME, timed from when `code` was pressed. The
+ * router then releases `code` for the app (neutral), HOME fires when the button is let go,
+ * and the emergency menu opens if it is still held after the router's emergency hold
+ * (2 s from the first press). A shorter press is `code` as usual. code 0 turns it off.
+ * Turning it off or closing the adapter while HOME is down lets HOME go, which fires HOME
+ * (the router has no way to take a press back).
+ */
+giii_err_t giii_gpio_input_hold_home(giii_gpio_input_t *g, uint16_t code, uint16_t hold_ms);
 
 /* --- HID ------------------------------------------------------------------------- */
 

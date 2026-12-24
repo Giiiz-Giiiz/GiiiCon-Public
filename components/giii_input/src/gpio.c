@@ -50,12 +50,63 @@ void giii_gpio_input_sample(giii_gpio_input_t *g, uint32_t pressed, int64_t t_us
             g->candidate &= ~bit;
             g->stable ^= bit;
             giii_input_button(g->router, g->dev, g->map[i].code, raw, t_us);
+            if (g->map[i].code == g->hold_code && g->hold_code != 0) {
+                if (raw) {
+                    g->hold_down_us = t_us;
+                    g->hold_fired = false;
+                } else if (g->hold_fired) {
+                    g->hold_fired = false;
+                    giii_input_button(g->router, g->dev, GIII_BTN_HOME, false, t_us);
+                }
+            }
+        }
+    }
+    if (g->hold_code != 0 && !g->hold_fired) {
+        for (uint8_t i = 0; i < g->n; i++) {
+            if (g->map[i].code == g->hold_code && (g->stable & (1u << g->map[i].bit)) != 0 &&
+                t_us - g->hold_down_us >= g->hold_us) {
+                /* Timed from the press, so the emergency hold counts from there too. */
+                g->hold_fired = true;
+                giii_input_button(g->router, g->dev, GIII_BTN_HOME, true, g->hold_down_us);
+                break;
+            }
         }
     }
 }
 
+giii_err_t giii_gpio_input_hold_home(giii_gpio_input_t *g, uint16_t code, uint16_t hold_ms)
+{
+    if (g == NULL) {
+        return GIII_ERR_INVALID_ARG;
+    }
+    if (code == 0) {
+        if (g->hold_fired && g->dev != 0) {
+            giii_input_button(g->router, g->dev, GIII_BTN_HOME, false, g->hold_down_us);
+        }
+        g->hold_code = 0;
+        g->hold_fired = false;
+        return GIII_OK;
+    }
+    bool mapped = false;
+    for (uint8_t i = 0; i < g->n; i++) {
+        mapped = mapped || g->map[i].code == code;
+    }
+    if (!mapped || code == GIII_BTN_HOME || hold_ms < 100 || hold_ms > 5000) {
+        return GIII_ERR_INVALID_ARG;
+    }
+    g->hold_code = code;
+    g->hold_us = (int64_t)hold_ms * 1000;
+    g->hold_fired = false;
+    return GIII_OK;
+}
+
 void giii_gpio_input_close(giii_gpio_input_t *g)
 {
+    if (g->dev != 0 && g->hold_fired) {
+        /* do not leave the router's HOME held when the board goes away */
+        g->hold_fired = false;
+        giii_input_button(g->router, g->dev, GIII_BTN_HOME, false, g->hold_down_us);
+    }
     if (g->dev != 0) {
         giii_input_disconnect(g->router, g->dev);
         g->dev = 0;

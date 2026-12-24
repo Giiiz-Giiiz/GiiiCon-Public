@@ -419,7 +419,8 @@ void bus_glue_start(const bus_glue_config_t *cfg)
     static const giii_bus_ops_t ops = {i2c_xfer, i2c_recover, gpio_cfg, gpio_rd, gpio_wr, uart_op,
                                        uart_cl,  uart_wr,     uart_rd,  power,   now_us,  NULL};
     uint8_t n;
-    const giii_bus_port_t *ports = giii_bus_ports_cores3(cfg->hardware_test, &n);
+    const giii_bus_port_t *ports =
+        giii_bus_ports_cores3_pad(cfg->hardware_test, cfg->pocket_pad, &n);
     giii_bus_init(&s->bus, &ops, ports, n, POWER_BUDGET_MA);
     giii_devreg_init(&s->devs);
     (void)giii_devreg_add(&s->devs, GIII_DEVSRC_BUILTIN, "touch", "input.touch", "", GIII_OWNER_OS);
