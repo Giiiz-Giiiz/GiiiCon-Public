@@ -27,8 +27,7 @@ M5Stack CoreS3 Lite を、アプリやゲームを入れ替えて遊べる携帯
 
 ## 本体に入れる
 
-ビルド済みの一式は [Releases](https://github.com/Giiiz-Giiiz/GiiiCon-Public/releases) に置きます。
-まだ公開していない間は、下の「OS を build する」の手順で自分で build してください。
+[Releases](https://github.com/Giiiz-Giiiz/GiiiCon-Public/releases) から最新の一式を取ってきます。
 `profile` は、ふだん使うなら **development** を選んでください（release は配布候補で、今は開発用の鍵で
 署名した更新を受け付けません）。
 
